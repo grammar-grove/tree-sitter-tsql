@@ -118,7 +118,7 @@ Block comment boundaries
 /*/ */
 /* a * b / c **/
 /* x **
- /* y * */
+ y * */
 SELECT a
 
 ---
@@ -130,6 +130,53 @@ SELECT a
   (comment)
   (comment)
   (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))))))))))
+
+=====================================
+Nested block comments
+=====================================
+
+/* outer /* inner */ still a comment */
+SELECT a /* x /* y /* z */ */ */ FROM b -- /* not opened
+SELECT c
+
+---
+
+(tsql_file
+  (comment)
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (comment)
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))
+    (comment)
     (sql_clauses
       (dml_clause
         (select_statement_standalone

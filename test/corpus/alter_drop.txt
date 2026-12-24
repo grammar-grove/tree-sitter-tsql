@@ -1,0 +1,100 @@
+=====================================
+Drop objects and indexes
+=====================================
+
+DROP TABLE IF EXISTS #tmp, dbo.old;
+DROP PROC dbo.p
+DROP INDEX ix_a ON dbo.orders
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (drop_statement
+        (object_name
+          (id_))
+        (object_name
+          (id_)
+          (id_))))
+    (sql_clauses
+      (drop_statement
+        (object_name
+          (id_)
+          (id_))))
+    (sql_clauses
+      (drop_statement
+        (drop_index
+          (id_)
+          (object_name
+            (id_)
+            (id_)))))))
+
+=====================================
+Alter table add
+=====================================
+
+ALTER TABLE dbo.orders ADD note nvarchar(100) NULL, CONSTRAINT ck CHECK (total > 0);
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (alter_table
+        (object_name
+          (id_)
+          (id_))
+        (add_clause
+          (column_definition
+            (id_)
+            (type_name
+              (id_)
+              (type_arguments
+                (number)))
+            (column_option
+              (null_)))
+          (table_constraint
+            (id_)
+            (parenthesized_expression)))))))
+
+=====================================
+Alter table drop, alter column and check constraint
+=====================================
+
+ALTER TABLE orders DROP COLUMN IF EXISTS note, CONSTRAINT ck
+ALTER TABLE orders ALTER COLUMN total decimal(10, 2) NOT NULL
+ALTER TABLE orders WITH NOCHECK CHECK CONSTRAINT ALL
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (alter_table
+        (object_name
+          (id_))
+        (drop_clause
+          (drop_item
+            (id_))
+          (drop_item
+            (id_)))))
+    (sql_clauses
+      (alter_table
+        (object_name
+          (id_))
+        (alter_column_clause
+          (column_definition
+            (id_)
+            (type_name
+              (id_)
+              (type_arguments
+                (number)
+                (number)))
+            (column_option
+              (null_))))))
+    (sql_clauses
+      (alter_table
+        (object_name
+          (id_))
+        (check_constraint_clause)))))

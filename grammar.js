@@ -9,6 +9,7 @@ const configuration_functions = require("./grammar/functions/configuration_funct
 const conversion_functions = require("./grammar/functions/conversion_functions.js");
 const data_type = require("./grammar/data_types.js");
 const ddl = require("./grammar/ddl.js");
+const dml = require("./grammar/dml.js");
 const tokens = require("./grammar/tokens.js");
 
 /// <reference types="tree-sitter-cli/dsl" />
@@ -46,6 +47,9 @@ module.exports = grammar({
   name: "TSQL",
 
   extras: ($) => [/\s/, $.comment],
+
+  // Block comments nest, which a token pattern cannot express. ~keep
+  externals: ($) => [$.comment],
 
   conflicts: ($) => [[$.batch]],
 
@@ -142,14 +146,15 @@ module.exports = grammar({
     // https://github.com/antlr/grammars-v4/blob/master/sql/tsql/TSqlParser.g4#L46-L51
     ...ddl,
 
-    // Block comments do not nest.
-    comment: ($) => token(choice(seq("--", /[^\r\n]*/), /\/\*([^*]|\*+[^*\/])*\*+\//)),
+    ...dml,
 
     sql_clauses: ($) =>
       choice(
         seq($.dml_clause, optional(SEMI)),
         seq($.another_statement, optional(SEMI)),
         seq($.create_table, optional(SEMI)),
+        seq($.alter_table, optional(SEMI)),
+        seq($.drop_statement, optional(SEMI)),
         //TODO https://github.com/antlr/grammars-v4/blob/master/sql/tsql/TSqlParser.g4#L53-L61
       ),
 
@@ -237,6 +242,8 @@ module.exports = grammar({
     dml_clause: ($) =>
       choice(
         $.select_statement_standalone,
+        $.insert_statement,
+        $.update_statement,
         //TODO https://github.com/antlr/grammars-v4/blob/master/sql/tsql/TSqlParser.g4#L63-L70
       ),
 
@@ -250,6 +257,7 @@ module.exports = grammar({
       prec.left(
         seq(
           $.query_expression,
+          optional($.order_by_clause),
           optional(SEMI),
           //TODO https://github.com/antlr/grammars-v4/blob/master/sql/tsql/TSqlParser.g4#L2186
         ),
@@ -262,12 +270,16 @@ module.exports = grammar({
       ),
 
     query_specification: ($) =>
-      seq(
-        $.select,
-        $.select_list,
-        optional(seq(token(/FROM/i), $.table_sources)),
-        optional($.groupby),
-        //TODO https://github.com/antlr/grammars-v4/blob/master/sql/tsql/TSqlParser.g4#L4010-L4023
+      prec.right(
+        seq(
+          $.select,
+          $.select_list,
+          optional(seq(token(/FROM/i), $.table_sources)),
+          optional($.where_clause),
+          optional($.groupby),
+          optional($.having_clause),
+          //TODO https://github.com/antlr/grammars-v4/blob/master/sql/tsql/TSqlParser.g4#L4010-L4023
+        ),
       ),
 
     select: ($) => token(/SELECT/i),
@@ -298,7 +310,7 @@ module.exports = grammar({
     assignment_operator: ($) =>
       choice(token("+="), token("-="), token("*="), token("/="), token("%="), token("&="), token("^="), token("|=")),
 
-    asterisk: ($) => token(/\*/),
+    asterisk: ($) => seq(optional(seq(field("table", $.id_), DOT)), token(/\*/)),
 
     //https://learn.microsoft.com/en-us/sql/t-sql/queries/select-clause-transact-sql?view=sql-server-ver16
     //https://github.com/antlr/grammars-v4/blob/master/sql/tsql/TSqlParser.g4#L4133
@@ -335,22 +347,20 @@ module.exports = grammar({
       ),
 
     //https://github.com/antlr/grammars-v4/blob/master/sql/tsql/TSqlParser.g4#L4910
-    as_column_alias: ($) => seq(optional($.as), $.column_alias),
+    as_column_alias: ($) => seq(optional($.as), alias($._unkeyworded_column_alias, $.column_alias)),
     as: ($) => token(/AS/i),
 
     //https://github.com/antlr/grammars-v4/blob/master/sql/tsql/TSqlParser.g4#L4990
     column_alias: ($) => choice($.id_, $.string_lit),
 
-    table_sources: ($) =>
-      choice(
-        $.table_source,
-        //TODO https://github.com/antlr/grammars-v4/blob/master/sql/tsql/TSqlParser.g4#L4150-L4153
-      ),
+    //https://github.com/antlr/grammars-v4/blob/master/sql/tsql/TSqlParser.g4#L4150-L4153
+    table_sources: ($) => prec.right(seq($.table_source, repeat(seq(token(","), $.table_source)))),
 
     //TODO https://github.com/antlr/grammars-v4/blob/master/sql/tsql/TSqlParser.g4#L4160C4-L4163
-    table_source: ($) => seq($.table_source_item),
+    table_source: ($) => prec.right(seq($.table_source_item, repeat($.join_clause))),
 
-    table_source_item: ($) => choice($.full_table_name),
+    table_source_item: ($) =>
+      prec.right(seq(choice($.full_table_name, $.LOCAL_ID_, $.subquery), optional($.table_alias))),
 
     //TODO CORPUS
     table_name: ($) =>
@@ -383,7 +393,11 @@ module.exports = grammar({
       ),
 
     //TODO https://github.com/antlr/grammars-v4/blob/master/sql/tsql/TSqlParser.g4#L5155-L5160
-    full_column_name: ($) => seq($.id_),
+    full_column_name: ($) =>
+      seq(
+        optional(choice(seq(field("schema", $.id_), DOT, field("table", $.id_), DOT), seq(field("table", $.id_), DOT))),
+        field("column", $.id_),
+      ),
 
     //TODO CORPUS
     expression: ($) =>
@@ -391,6 +405,10 @@ module.exports = grammar({
         $.primitive_expression,
         $.full_column_name,
         $.function_call,
+        $.binary_expression,
+        $.unary_expression,
+        $.bracketed_expression,
+        $.subquery,
         //TODO https://github.com/antlr/grammars-v4/blob/master/sql/tsql/TSqlParser.g4#L3900-L3917
       ),
 
@@ -591,6 +609,12 @@ module.exports = grammar({
     keyword: ($) => choice(token(/GO/i)),
 
     integer: ($) => INT,
+
+    // Aliases without the keywords `id_` admits, so that `GO` on its own line ends the batch. These rules stay after
+    // `id_`: an earlier use of the identifier tokens would let them win over keywords. ~keep
+    table_alias: ($) => seq(optional($.as), alias(choice(ID, SQUARE_BRACKET_ID, QUOTED_ID), $.id_)),
+
+    _unkeyworded_column_alias: ($) => choice(alias(choice(ID, SQUARE_BRACKET_ID, QUOTED_ID), $.id_), $.string_lit),
 
     placeholder: ($) => alias("TODO", $.dummy),
   },

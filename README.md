@@ -13,11 +13,13 @@ commit.
 
 ## Coverage
 
-The grammar covers a subset of T-SQL: simple `SELECT`, `EXECUTE`, `USE`, `SET ... ON|OFF`, `GO`, `CREATE TABLE`, and
-`CREATE`/`ALTER` of views, procedures and functions. Other statements give parse errors.
+The grammar covers a subset of T-SQL: `SELECT` (joins, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, subqueries),
+`INSERT`, `UPDATE`, `DROP`, `ALTER TABLE`, `EXECUTE`, `USE`, `SET ... ON|OFF`, `GO`, `CREATE TABLE`, and
+`CREATE`/`ALTER` of views, procedures and functions. Other statements and clauses (such as `DELETE`, `TOP`,
+`DISTINCT`, `UNION`, `CASE` and table hints) give parse errors.
 
 A view, procedure or function body is one `body` node that runs to the next `GO` or the end of the file, as the batch
-does in SQL Server. The statements inside it are not parsed. Block comments do not nest.
+does in SQL Server. The statements inside it are not parsed. Block comments nest.
 
 ## Use
 

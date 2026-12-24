@@ -132,12 +132,32 @@ module.exports = {
 
   column_alias_list: ($) => parens(commaSep1(alias($._unkeyworded_column_alias, $.column_alias))),
 
-  // Without `WITH`, only the common lock hints are told apart from the arguments of a table function. ~keep
+  // Without `WITH`, the table hint words are told apart from the arguments of a table function. ~keep
   table_hints: ($) =>
     choice(seq(kw("WITH"), parens(commaSep1($.table_hint))), parens(alias($._lock_hint, $.table_hint))),
 
   _lock_hint: (_) =>
-    choice(kw("NOLOCK"), kw("READUNCOMMITTED"), kw("UPDLOCK"), kw("ROWLOCK"), kw("TABLOCK"), kw("HOLDLOCK")),
+    choice(
+      kw("FORCESCAN"),
+      kw("FORCESEEK"),
+      kw("HOLDLOCK"),
+      kw("NOEXPAND"),
+      kw("NOLOCK"),
+      kw("NOWAIT"),
+      kw("PAGLOCK"),
+      kw("READCOMMITTED"),
+      kw("READCOMMITTEDLOCK"),
+      kw("READPAST"),
+      kw("READUNCOMMITTED"),
+      kw("REPEATABLEREAD"),
+      kw("ROWLOCK"),
+      kw("SERIALIZABLE"),
+      kw("SNAPSHOT"),
+      kw("TABLOCK"),
+      kw("TABLOCKX"),
+      kw("UPDLOCK"),
+      kw("XLOCK"),
+    ),
 
   table_hint: ($) =>
     choice(

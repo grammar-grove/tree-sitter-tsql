@@ -6350,6 +6350,14 @@
     "named": false
   },
   {
+    "type": "FORCESCAN",
+    "named": false
+  },
+  {
+    "type": "FORCESEEK",
+    "named": false
+  },
+  {
     "type": "FOREIGN",
     "named": false
   },
@@ -6646,6 +6654,10 @@
     "named": false
   },
   {
+    "type": "NOEXPAND",
+    "named": false
+  },
+  {
     "type": "NOLOCK",
     "named": false
   },
@@ -6762,6 +6774,10 @@
     "named": false
   },
   {
+    "type": "PAGLOCK",
+    "named": false
+  },
+  {
     "type": "PARSE",
     "named": false
   },
@@ -6866,7 +6882,19 @@
     "named": false
   },
   {
+    "type": "READCOMMITTED",
+    "named": false
+  },
+  {
+    "type": "READCOMMITTEDLOCK",
+    "named": false
+  },
+  {
     "type": "READONLY",
+    "named": false
+  },
+  {
+    "type": "READPAST",
     "named": false
   },
   {
@@ -6915,6 +6943,10 @@
   },
   {
     "type": "REPEATABLE",
+    "named": false
+  },
+  {
+    "type": "REPEATABLEREAD",
     "named": false
   },
   {
@@ -7154,6 +7186,10 @@
     "named": false
   },
   {
+    "type": "TABLOCKX",
+    "named": false
+  },
+  {
     "type": "TAPE",
     "named": false
   },
@@ -7355,6 +7391,10 @@
   },
   {
     "type": "WRITETEXT",
+    "named": false
+  },
+  {
+    "type": "XLOCK",
     "named": false
   },
   {

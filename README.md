@@ -39,6 +39,8 @@ covered yet and give parse errors.
   of a statement gives a parse error: only the substituted text can be parsed.
 - `WINDOW`, `THROW`, `ENABLE` and `DISABLE` need `AS` to be an alias: without it they begin a clause or a statement.
 - `OPENJSON` is not accepted as a column name.
+- The date part of `DATEADD`, `DATEDIFF` and the like parses as a column name: the call is an ordinary one.
+- `GO` is recognised by the word, not by standing alone on its line.
 
 ## Use
 

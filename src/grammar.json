@@ -11047,11 +11047,101 @@
           "type": "ALIAS",
           "content": {
             "type": "PATTERN",
+            "value": "FORCESCAN",
+            "flags": "i"
+          },
+          "named": false,
+          "value": "FORCESCAN"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
+            "value": "FORCESEEK",
+            "flags": "i"
+          },
+          "named": false,
+          "value": "FORCESEEK"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
+            "value": "HOLDLOCK",
+            "flags": "i"
+          },
+          "named": false,
+          "value": "HOLDLOCK"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
+            "value": "NOEXPAND",
+            "flags": "i"
+          },
+          "named": false,
+          "value": "NOEXPAND"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
             "value": "NOLOCK",
             "flags": "i"
           },
           "named": false,
           "value": "NOLOCK"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
+            "value": "NOWAIT",
+            "flags": "i"
+          },
+          "named": false,
+          "value": "NOWAIT"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
+            "value": "PAGLOCK",
+            "flags": "i"
+          },
+          "named": false,
+          "value": "PAGLOCK"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
+            "value": "READCOMMITTED",
+            "flags": "i"
+          },
+          "named": false,
+          "value": "READCOMMITTED"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
+            "value": "READCOMMITTEDLOCK",
+            "flags": "i"
+          },
+          "named": false,
+          "value": "READCOMMITTEDLOCK"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
+            "value": "READPAST",
+            "flags": "i"
+          },
+          "named": false,
+          "value": "READPAST"
         },
         {
           "type": "ALIAS",
@@ -11067,11 +11157,11 @@
           "type": "ALIAS",
           "content": {
             "type": "PATTERN",
-            "value": "UPDLOCK",
+            "value": "REPEATABLEREAD",
             "flags": "i"
           },
           "named": false,
-          "value": "UPDLOCK"
+          "value": "REPEATABLEREAD"
         },
         {
           "type": "ALIAS",
@@ -11087,6 +11177,26 @@
           "type": "ALIAS",
           "content": {
             "type": "PATTERN",
+            "value": "SERIALIZABLE",
+            "flags": "i"
+          },
+          "named": false,
+          "value": "SERIALIZABLE"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
+            "value": "SNAPSHOT",
+            "flags": "i"
+          },
+          "named": false,
+          "value": "SNAPSHOT"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
             "value": "TABLOCK",
             "flags": "i"
           },
@@ -11097,11 +11207,31 @@
           "type": "ALIAS",
           "content": {
             "type": "PATTERN",
-            "value": "HOLDLOCK",
+            "value": "TABLOCKX",
             "flags": "i"
           },
           "named": false,
-          "value": "HOLDLOCK"
+          "value": "TABLOCKX"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
+            "value": "UPDLOCK",
+            "flags": "i"
+          },
+          "named": false,
+          "value": "UPDLOCK"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
+            "value": "XLOCK",
+            "flags": "i"
+          },
+          "named": false,
+          "value": "XLOCK"
         }
       ]
     },

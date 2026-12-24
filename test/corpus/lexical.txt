@@ -108,3 +108,38 @@ GO
         (id_))
       (body))
     (go_statement)))
+
+=====================================
+Block comment boundaries
+=====================================
+
+/**/
+/***/
+/*/ */
+/* a * b / c **/
+/* x **
+ /* y * */
+SELECT a
+
+---
+
+(tsql_file
+  (comment)
+  (comment)
+  (comment)
+  (comment)
+  (comment)
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))))))))))

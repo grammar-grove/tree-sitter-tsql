@@ -143,7 +143,7 @@ module.exports = grammar({
     ...ddl,
 
     // Block comments do not nest.
-    comment: ($) => token(choice(seq("--", /[^\r\n]*/), seq("/*", /[^*]*\*+([^/*][^*]*\*+)*/, "/"))),
+    comment: ($) => token(choice(seq("--", /[^\r\n]*/), /\/\*([^*]|\*+[^*\/])*\*+\//)),
 
     sql_clauses: ($) =>
       choice(

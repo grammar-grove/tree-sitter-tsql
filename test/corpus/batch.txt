@@ -93,8 +93,3 @@ GO
           (execute_parameter
             (constant)))))
     (go_statement)))
-
-=====================================
-batch_level_statement example
-:skip
-=====================================

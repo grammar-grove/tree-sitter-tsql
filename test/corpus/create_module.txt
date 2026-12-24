@@ -1,0 +1,190 @@
+=====================================
+Create view
+=====================================
+
+CREATE OR ALTER VIEW dbo.v_orders (id, total) WITH SCHEMABINDING AS
+SELECT o.id, SUM(o.total) FROM dbo.orders o WHERE o.total > 0 GROUP BY o.id;
+GO
+
+---
+
+(tsql_file
+  (batch
+    (create_view
+      (object_name
+        (id_)
+        (id_))
+      (column_list
+        (id_)
+        (id_))
+      (module_options
+        (module_option
+          (id_)))
+      (body))
+    (go_statement)))
+
+=====================================
+Create procedure with parameters and a body
+=====================================
+
+CREATE PROCEDURE [dbo].[usp_get]
+  @id int,
+  @name nvarchar(50) = N'x',
+  @total money OUTPUT
+WITH RECOMPILE, EXECUTE AS OWNER
+AS
+BEGIN
+  SET NOCOUNT ON;
+  SELECT @total = SUM(x) FROM t WHERE [go] = 'GO' AND goods > 1 -- GO
+END
+GO
+
+---
+
+(tsql_file
+  (batch
+    (create_procedure
+      (object_name
+        (id_)
+        (id_))
+      (parameter
+        (LOCAL_ID_)
+        (type_name
+          (id_)))
+      (parameter
+        (LOCAL_ID_)
+        (type_name
+          (id_)
+          (type_arguments
+            (number)))
+        (string_lit))
+      (parameter
+        (LOCAL_ID_)
+        (type_name
+          (id_))
+        (OUTPUT))
+      (module_options
+        (module_option
+          (id_))
+        (module_option
+          (execute)
+          (id_)))
+      (body
+        (comment)))
+    (go_statement)))
+
+=====================================
+Alter procedure at the end of the file
+=====================================
+
+ALTER PROC p (@a AS int = -1) AS
+SELECT @a
+
+---
+
+(tsql_file
+  (batch
+    (create_procedure
+      (object_name
+        (id_))
+      (parameter
+        (LOCAL_ID_)
+        (type_name
+          (id_))
+        (operator)
+        (number))
+      (body))))
+
+=====================================
+Create scalar function
+=====================================
+
+CREATE FUNCTION dbo.f(@x int) RETURNS int WITH RETURNS NULL ON NULL INPUT
+AS
+BEGIN
+  RETURN @x * 2
+END
+GO
+
+---
+
+(tsql_file
+  (batch
+    (create_function
+      (object_name
+        (id_)
+        (id_))
+      (parameter
+        (LOCAL_ID_)
+        (type_name
+          (id_)))
+      (type_name
+        (id_))
+      (module_options
+        (module_option
+          (null_)
+          (null_)))
+      (body))
+    (go_statement)))
+
+=====================================
+Create inline table-valued function
+=====================================
+
+CREATE FUNCTION f() RETURNS TABLE AS RETURN (SELECT 1 AS one)
+GO
+
+---
+
+(tsql_file
+  (batch
+    (create_function
+      (object_name
+        (id_))
+      (table_type)
+      (body))
+    (go_statement)))
+
+=====================================
+Create multi-statement table-valued function
+=====================================
+
+CREATE OR ALTER FUNCTION f(@s varchar(max))
+RETURNS @r TABLE (id int IDENTITY, v varchar(10) NOT NULL)
+BEGIN
+  INSERT @r (v) VALUES (@s)
+  RETURN
+END
+GO
+
+---
+
+(tsql_file
+  (batch
+    (create_function
+      (object_name
+        (id_))
+      (parameter
+        (LOCAL_ID_)
+        (type_name
+          (id_)
+          (type_arguments
+            (id_))))
+      (table_type
+        (LOCAL_ID_)
+        (table_element_list
+          (column_definition
+            (id_)
+            (type_name
+              (id_))
+            (column_option))
+          (column_definition
+            (id_)
+            (type_name
+              (id_)
+              (type_arguments
+                (number)))
+            (column_option
+              (null_)))))
+      (body))
+    (go_statement)))

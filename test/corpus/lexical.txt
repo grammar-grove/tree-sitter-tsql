@@ -1,0 +1,110 @@
+=====================================
+Comments
+=====================================
+
+-- line comment
+SELECT a /* block
+ * comment **/ FROM b -- trailing
+
+---
+
+(tsql_file
+  (comment)
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (comment)
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_))))))))))))
+  (comment))
+
+=====================================
+Single letter, bracketed, quoted and non-ASCII identifiers
+=====================================
+
+SELECT a, [Order Details 2], "quoted name", ñame FROM [a]]b]
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+=====================================
+Session options and use before a procedure
+=====================================
+
+USE [shop]
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE p AS SELECT 1
+GO
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (use_statement
+          (id_))))
+    (go_statement))
+  (batch
+    (sql_clauses
+      (another_statement
+        (set_statement
+          (id_))))
+    (go_statement))
+  (batch
+    (create_procedure
+      (object_name
+        (id_))
+      (body))
+    (go_statement)))

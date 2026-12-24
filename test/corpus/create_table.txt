@@ -1,0 +1,202 @@
+=====================================
+Create table with column options
+=====================================
+
+CREATE TABLE [dbo].[Order Details] (
+  [OrderID] [int] IDENTITY(1,1) NOT NULL,
+  Name nvarchar(100) COLLATE Latin1_General_CI_AS NULL CONSTRAINT df_name DEFAULT N'none',
+  Price decimal(18, 2) NOT NULL DEFAULT 0 CHECK (Price >= 0),
+  Created datetime2(7) DEFAULT getdate(),
+  Total AS (Price * 2) PERSISTED,
+  Parent int REFERENCES dbo.Parent (Id) ON DELETE CASCADE ON UPDATE SET NULL
+);
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (create_table
+        (object_name
+          (id_)
+          (id_))
+        (table_element_list
+          (column_definition
+            (id_)
+            (type_name
+              (id_))
+            (column_option
+              (parenthesized_expression))
+            (column_option
+              (null_)))
+          (column_definition
+            (id_)
+            (type_name
+              (id_)
+              (type_arguments
+                (number)))
+            (column_option
+              (id_))
+            (column_option
+              (null_))
+            (column_option
+              (id_))
+            (column_option
+              (default)
+              (string_lit)))
+          (column_definition
+            (id_)
+            (type_name
+              (id_)
+              (type_arguments
+                (number)
+                (number)))
+            (column_option
+              (null_))
+            (column_option
+              (default)
+              (number))
+            (column_option
+              (parenthesized_expression)))
+          (column_definition
+            (id_)
+            (type_name
+              (id_)
+              (type_arguments
+                (number)))
+            (column_option
+              (default)
+              (object_name
+                (id_))
+              (parenthesized_expression)))
+          (column_definition
+            (id_)
+            (parenthesized_expression)
+            (column_option))
+          (column_definition
+            (id_)
+            (type_name
+              (id_))
+            (column_option
+              (references_clause
+                (object_name
+                  (id_)
+                  (id_))
+                (column_list
+                  (id_))
+                (referential_action)
+                (referential_action
+                  (null_))))))))))
+
+=====================================
+Create table with constraints, indexes and filegroups
+=====================================
+
+CREATE TABLE shop.dbo.lines (
+  a int,
+  b int,
+  CONSTRAINT PK_lines PRIMARY KEY CLUSTERED (a ASC, b DESC) WITH (PAD_INDEX = OFF) ON [PRIMARY],
+  FOREIGN KEY (b) REFERENCES other (id) NOT FOR REPLICATION,
+  UNIQUE NONCLUSTERED (b),
+  CONSTRAINT df DEFAULT -1 FOR b,
+  INDEX ix NONCLUSTERED (a),
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (create_table
+        (object_name
+          (id_)
+          (id_)
+          (id_))
+        (table_element_list
+          (column_definition
+            (id_)
+            (type_name
+              (id_)))
+          (column_definition
+            (id_)
+            (type_name
+              (id_)))
+          (table_constraint
+            (id_)
+            (column_list
+              (id_)
+              (asc_)
+              (id_)
+              (desc_))
+            (index_option
+              (parenthesized_expression))
+            (index_option
+              (id_)))
+          (table_constraint
+            (column_list
+              (id_))
+            (references_clause
+              (object_name
+                (id_))
+              (column_list
+                (id_))))
+          (table_constraint
+            (column_list
+              (id_)))
+          (table_constraint
+            (id_)
+            (default)
+            (operator)
+            (number)
+            (id_))
+          (index_definition
+            (id_)
+            (column_list
+              (id_))))
+        (table_option
+          (id_))
+        (table_option
+          (id_))))))
+
+=====================================
+Create table followed by another statement
+=====================================
+
+CREATE TABLE #t (period int, v xml)
+SELECT v FROM #t
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (create_table
+        (object_name
+          (id_))
+        (table_element_list
+          (column_definition
+            (id_)
+            (type_name
+              (id_)))
+          (column_definition
+            (id_)
+            (type_name
+              (id_))))))
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))

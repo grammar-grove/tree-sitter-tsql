@@ -1,0 +1,27 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "TSQL",
+      "camelcase": "Tsql",
+      "scope": "source.tsql",
+      "path": ".",
+      "file-types": ["sql", "tsql"],
+      "tags": "queries/tags.scm",
+      "injection-regex": "^tsql$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "BSD-2-Clause AND MIT",
+    "description": "T-SQL grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "George Takumi Crary"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-tsql"
+    }
+  }
+}

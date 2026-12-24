@@ -1,8 +1,0 @@
-digraph {
-  ranking_windowed_function
-    [style=filled
-    ,color=lightgreen
-    ,URL="https://github.com/Crary-Systems/tree-sitter-tsql/blob/main/test/corpus/ranking_windowed_function.txt"]
-
-  ranking_windowed_function -> over_clause
-}

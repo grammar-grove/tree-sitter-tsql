@@ -17,5 +17,29 @@ EXECUTE sp_help @objname=NULL;
                   (id_))))
             (execute_statement_arg
               (execute_statement_arg_named
+                (LOCAL_ID_)
                 (execute_parameter
                   (null_))))))))))
+
+========================================
+Set statistics and identity insert
+========================================
+
+SET STATISTICS IO ON
+SET IDENTITY_INSERT dbo.part OFF
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (set_statement
+          (statistics_option))))
+    (sql_clauses
+      (another_statement
+        (set_statement
+          (id_)
+          (object_name
+            (id_)
+            (id_)))))))

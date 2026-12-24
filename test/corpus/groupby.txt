@@ -20,9 +20,9 @@ GROUP BY BAR
                     (expression_elem
                       (expression
                         (function_call
-                          (aggregate_functions
-                            (count_)
-                            (asterisk))))))
+                          (object_name
+                            (id_))
+                          (asterisk)))))
                   (select_list_elem
                     (expression_elem
                       (expression
@@ -62,9 +62,9 @@ GROUP BY BBB, CCC
                     (expression_elem
                       (expression
                         (function_call
-                          (aggregate_functions
-                            (count_)
-                            (asterisk))))))
+                          (object_name
+                            (id_))
+                          (asterisk)))))
                   (select_list_elem
                     (expression_elem
                       (expression

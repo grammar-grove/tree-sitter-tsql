@@ -19,19 +19,18 @@ FROM [StackOverflowTiny].[dbo].[PostTypes]
                     (expression_elem
                       (expression
                         (function_call
-                          (aggregate_functions
-                            (sum_)
-                            (all_distinct_expression
-                              (expression
-                                (full_column_name
-                                  (id_))))
-                            (over_clause
-                              (row_or_range_clause
-                                (window_frame_extent
-                                  (window_frame_bound
-                                    (window_frame_preceding))
-                                  (window_frame_bound
-                                    (window_frame_following)))))))))))
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (over_clause
+                            (row_or_range_clause
+                              (window_frame_extent
+                                (window_frame_bound
+                                  (window_frame_preceding))
+                                (window_frame_bound
+                                  (window_frame_following))))))))))
                 (table_sources
                   (table_source
                     (table_source_item
@@ -64,19 +63,19 @@ FROM [StackOverflowTiny].[dbo].[PostTypes]
                     (expression_elem
                       (expression
                         (function_call
-                          (aggregate_functions
-                            (sum_)
-                            (all_distinct_expression
-                              (expression
-                                (full_column_name
-                                  (id_))))
-                            (over_clause
-                              (row_or_range_clause
-                                (window_frame_extent
-                                  (window_frame_bound
-                                    (window_frame_preceding))
-                                  (window_frame_bound
-                                    (window_frame_following)))))))))))
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (over_clause
+                            (row_or_range_clause
+                              (window_frame_extent
+                                (window_frame_bound
+                                  (window_frame_preceding))
+                                (window_frame_bound
+                                  (window_frame_following
+                                    (decimal_)))))))))))
                 (table_sources
                   (table_source
                     (table_source_item

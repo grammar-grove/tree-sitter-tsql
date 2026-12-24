@@ -1,19 +1,21 @@
-const { parens } = require("./utils.js");
-
-// Keywords use the same pattern as the other rules of this grammar, so each word stays one token. ~keep
-const kw = (word) => alias(new RegExp(word, "i"), word);
-const commaSep1 = (rule) => seq(rule, repeat(seq(",", rule)));
-const ifExists = () => seq(kw("IF"), kw("EXISTS"));
+const { kw, commaSep1, parens } = require("./utils.js");
 
 module.exports = {
+  dml_clause: ($) => choice($.select_statement_standalone, $.insert_statement, $.update_statement, $.delete_statement),
+
   insert_statement: ($) =>
     prec.right(
       seq(
+        optional($.with_clause),
         kw("INSERT"),
+        optional($.top_clause),
         optional(kw("INTO")),
         field("table", $._target),
+        optional($.table_hints),
         optional(alias($._insert_columns, $.column_list)),
+        optional($.output_clause),
         choice($.values_clause, $.query_expression, seq($.default, kw("VALUES")), $.execute_statement),
+        optional($.option_clause),
       ),
     ),
 
@@ -28,12 +30,42 @@ module.exports = {
   update_statement: ($) =>
     prec.right(
       seq(
+        optional($.with_clause),
         kw("UPDATE"),
+        optional($.top_clause),
         field("table", $._target),
+        optional($.table_hints),
         kw("SET"),
         commaSep1($.update_elem),
+        optional($.output_clause),
         optional(seq(kw("FROM"), $.table_sources)),
         optional($.where_clause),
+        optional($.option_clause),
+      ),
+    ),
+
+  delete_statement: ($) =>
+    prec.right(
+      seq(
+        optional($.with_clause),
+        kw("DELETE"),
+        optional($.top_clause),
+        optional(kw("FROM")),
+        field("table", $._target),
+        optional($.table_hints),
+        optional($.output_clause),
+        optional(seq(kw("FROM"), $.table_sources)),
+        optional($.where_clause),
+        optional($.option_clause),
+      ),
+    ),
+
+  output_clause: ($) =>
+    prec.right(
+      seq(
+        kw("OUTPUT"),
+        $.select_list,
+        optional(seq(kw("INTO"), field("into", $._target), optional(alias($._insert_columns, $.column_list)))),
       ),
     ),
 
@@ -44,7 +76,16 @@ module.exports = {
       field("value", $.expression),
     ),
 
-  where_clause: ($) => seq(kw("WHERE"), $.search_condition),
+  assignment_operator: (_) => choice("+=", "-=", "*=", "/=", "%=", "&=", "^=", "|="),
+
+  where_clause: ($) =>
+    seq(
+      kw("WHERE"),
+      choice(
+        $.search_condition,
+        seq(kw("CURRENT"), kw("OF"), optional(kw("GLOBAL")), field("cursor", choice($.id_, $.LOCAL_ID_))),
+      ),
+    ),
 
   having_clause: ($) => seq(kw("HAVING"), $.search_condition),
 
@@ -59,7 +100,11 @@ module.exports = {
 
   predicate: ($) =>
     choice(
-      seq($.expression, $.comparison_operator, $.expression),
+      seq(
+        $.expression,
+        $.comparison_operator,
+        choice($.expression, seq(choice(kw("ALL"), kw("ANY"), kw("SOME")), $.subquery)),
+      ),
       seq($.expression, kw("IS"), optional(kw("NOT")), $.null_),
       seq($.expression, optional(kw("NOT")), kw("IN"), choice($.subquery, parens(commaSep1($.expression)))),
       prec.right(
@@ -70,30 +115,6 @@ module.exports = {
     ),
 
   comparison_operator: (_) => choice("=", "<>", "!=", "<", ">", "<=", ">=", "!<", "!>"),
-
-  binary_expression: ($) =>
-    choice(
-      prec.left(2, seq($.expression, choice("*", "/", "%"), $.expression)),
-      prec.left(1, seq($.expression, choice("+", "-", "&", "|", "^"), $.expression)),
-    ),
-
-  unary_expression: ($) => prec(3, seq(choice("-", "+", "~"), $.expression)),
-
-  bracketed_expression: ($) => parens($.expression),
-
-  subquery: ($) => parens($.query_expression),
-
-  join_clause: ($) =>
-    choice(
-      seq(
-        optional(choice(kw("INNER"), seq(choice(kw("LEFT"), kw("RIGHT"), kw("FULL")), optional(kw("OUTER"))))),
-        kw("JOIN"),
-        $.table_source_item,
-        kw("ON"),
-        $.search_condition,
-      ),
-      seq(kw("CROSS"), kw("JOIN"), $.table_source_item),
-    ),
 
   drop_statement: ($) =>
     prec.right(
@@ -114,13 +135,15 @@ module.exports = {
               kw("SYNONYM"),
               kw("TYPE"),
             ),
-            optional(ifExists()),
+            optional($._if_exists),
             commaSep1($.object_name),
           ),
-          seq(kw("INDEX"), optional(ifExists()), commaSep1($.drop_index)),
+          seq(kw("INDEX"), optional($._if_exists), commaSep1($.drop_index)),
         ),
       ),
     ),
+
+  _if_exists: (_) => seq(kw("IF"), kw("EXISTS")),
 
   drop_index: ($) =>
     choice(seq(field("name", $.id_), kw("ON"), field("table", $.object_name)), field("name", $.object_name)),
@@ -139,7 +162,7 @@ module.exports = {
 
   drop_clause: ($) => prec.right(seq(kw("DROP"), commaSep1($.drop_item))),
 
-  drop_item: ($) => seq(optional(choice(kw("CONSTRAINT"), kw("COLUMN"))), optional(ifExists()), field("name", $.id_)),
+  drop_item: ($) => seq(optional(choice(kw("CONSTRAINT"), kw("COLUMN"))), optional($._if_exists), field("name", $.id_)),
 
   alter_column_clause: ($) => prec.right(seq(kw("ALTER"), kw("COLUMN"), $.column_definition)),
 

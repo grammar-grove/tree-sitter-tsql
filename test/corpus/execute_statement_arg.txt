@@ -5,19 +5,24 @@ sp_configure @configname='default language', @configvalue=0
 ---
 
 (tsql_file
-  (execute_body_batch
-    (func_proc_name_server_database_schema
-      (func_proc_name_database_schema
-        (func_proc_name_schema
-          (id_))))
-    (execute_statement_arg
-      (execute_statement_arg_named
-        (execute_parameter
-          (constant))))
-    (execute_statement_arg
-      (execute_statement_arg_named
-        (execute_parameter
-          (constant))))))
+  (batch
+    (execute_body_batch
+      (func_proc_name_server_database_schema
+        (func_proc_name_database_schema
+          (func_proc_name_schema
+            (id_))))
+      (execute_statement_arg
+        (execute_statement_arg_named
+          (LOCAL_ID_)
+          (execute_parameter
+            (constant
+              (string_lit)))))
+      (execute_statement_arg
+        (execute_statement_arg_named
+          (LOCAL_ID_)
+          (execute_parameter
+            (constant
+              (decimal_))))))))
 
 =====================================
 Execute Stmt Arg Mixed Named Continue
@@ -26,19 +31,23 @@ sp_configure 'default language', @configvalue=0
 ---
 
 (tsql_file
-  (execute_body_batch
-    (func_proc_name_server_database_schema
-      (func_proc_name_database_schema
-        (func_proc_name_schema
-          (id_))))
-    (execute_statement_arg
-      (execute_statement_arg_unnamed
-        (execute_parameter
-          (constant))))
-    (execute_statement_arg
-      (execute_statement_arg_named
-        (execute_parameter
-          (constant))))))
+  (batch
+    (execute_body_batch
+      (func_proc_name_server_database_schema
+        (func_proc_name_database_schema
+          (func_proc_name_schema
+            (id_))))
+      (execute_statement_arg
+        (execute_statement_arg_unnamed
+          (execute_parameter
+            (constant
+              (string_lit)))))
+      (execute_statement_arg
+        (execute_statement_arg_named
+          (LOCAL_ID_)
+          (execute_parameter
+            (constant
+              (decimal_))))))))
 
 =====================================
 Execute Stmt Arg Unnamed
@@ -47,16 +56,19 @@ sp_configure 'default language', 0
 ---
 
 (tsql_file
-  (execute_body_batch
-    (func_proc_name_server_database_schema
-      (func_proc_name_database_schema
-        (func_proc_name_schema
-          (id_))))
-    (execute_statement_arg
-      (execute_statement_arg_unnamed
-        (execute_parameter
-          (constant))))
-    (execute_statement_arg
-      (execute_statement_arg_unnamed
-        (execute_parameter
-          (constant))))))
+  (batch
+    (execute_body_batch
+      (func_proc_name_server_database_schema
+        (func_proc_name_database_schema
+          (func_proc_name_schema
+            (id_))))
+      (execute_statement_arg
+        (execute_statement_arg_unnamed
+          (execute_parameter
+            (constant
+              (string_lit)))))
+      (execute_statement_arg
+        (execute_statement_arg_unnamed
+          (execute_parameter
+            (constant
+              (decimal_))))))))

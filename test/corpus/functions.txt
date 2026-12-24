@@ -1,0 +1,860 @@
+========================================
+Built-in and user functions share one node
+========================================
+
+SELECT len(sku), upper(sku), getdate(), stock.dbo.price_of(sku, 2), isnull(qty, 0) FROM part
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_)
+                            (id_)
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_))))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_)))))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+========================================
+Aggregates with a qualifier and a star
+========================================
+
+SELECT count(*), count(DISTINCT bin), sum(ALL qty) FROM part
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (asterisk)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_))))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+========================================
+Reserved words that name functions
+========================================
+
+SELECT LEFT(sku, 2), RIGHT(sku, 2), COALESCE(a, b), NULLIF(a, 0) FROM part
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_))))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_))))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (expression
+                            (full_column_name
+                              (id_)))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_)))))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+========================================
+Values without parentheses
+========================================
+
+SELECT CURRENT_TIMESTAMP, SYSTEM_USER, USER FROM part
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (niladic_function))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (niladic_function))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (niladic_function)))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+========================================
+Columns named like functions and types
+========================================
+
+SELECT date, name, type, count, rank, level FROM part
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+========================================
+Cast, try cast and convert
+========================================
+
+SELECT CAST(qty AS decimal(9, 2)), TRY_CAST(note AS nvarchar(max)), CONVERT(varchar(10), made, 120), TRY_CONVERT(int, note) FROM part
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (cast_expression
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (as)
+                          (type_name
+                            (id_)
+                            (type_arguments
+                              (number)
+                              (number)))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (cast_expression
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (as)
+                          (type_name
+                            (id_)
+                            (type_arguments
+                              (id_)))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (convert_expression
+                          (type_name
+                            (id_)
+                            (type_arguments
+                              (number)))
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_))))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (convert_expression
+                          (type_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_))))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+========================================
+Conditional functions
+========================================
+
+SELECT IIF(qty > 0, 'in', 'out'), PARSE(note AS money USING 'de-DE') FROM part
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (iif_expression
+                          (search_condition
+                            (predicate
+                              (expression
+                                (full_column_name
+                                  (id_)))
+                              (comparison_operator)
+                              (expression
+                                (primitive_expression
+                                  (primitive_constant
+                                    (decimal_))))))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (string_lit))))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (string_lit))))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (cast_expression
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (as)
+                          (type_name
+                            (id_))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (string_lit)))))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+========================================
+Window functions
+========================================
+
+SELECT row_number() OVER (PARTITION BY bin ORDER BY qty DESC), sum(qty) OVER (ORDER BY made ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), lag(qty) IGNORE NULLS OVER (ORDER BY made) FROM part
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (over_clause
+                            (partition_by_clause
+                              (expression_list_
+                                (expression
+                                  (full_column_name
+                                    (id_)))))
+                            (order_by_clause
+                              (order_by_expression
+                                (expression
+                                  (full_column_name
+                                    (id_)))
+                                (desc_))))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (over_clause
+                            (order_by_clause
+                              (order_by_expression
+                                (expression
+                                  (full_column_name
+                                    (id_)))))
+                            (row_or_range_clause
+                              (window_frame_extent
+                                (window_frame_bound
+                                  (window_frame_preceding
+                                    (decimal_)))
+                                (window_frame_bound
+                                  (window_frame_preceding)))))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (over_clause
+                            (order_by_clause
+                              (order_by_expression
+                                (expression
+                                  (full_column_name
+                                    (id_)))))))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+========================================
+Ordered set and sequence functions
+========================================
+
+SELECT string_agg(sku, ',') WITHIN GROUP (ORDER BY sku), NEXT VALUE FOR dbo.ticket FROM part
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (string_lit))))
+                          (order_by_clause
+                            (order_by_expression
+                              (expression
+                                (full_column_name
+                                  (id_)))))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (next_value_expression
+                          (object_name
+                            (id_)
+                            (id_)))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+========================================
+Type methods and the partition function
+========================================
+
+SELECT shape.STArea(), geometry::Point(1, 2, 0), $PARTITION.by_year(made), doc.value('(/a)[1]', 'int') FROM part
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_)
+                            (id_))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (method_name
+                            (id_)
+                            (id_))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_))))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_))))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_))))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (method_name
+                            (pseudo_column)
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_)
+                            (id_))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (string_lit))))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (string_lit)))))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+========================================
+ODBC escape
+========================================
+
+SELECT {fn ucase(sku)}, {fn CURRENT_DATE()} FROM part
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (odbc_function
+                          (function_call
+                            (object_name
+                              (id_))
+                            (expression
+                              (full_column_name
+                                (id_))))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (odbc_function
+                          (niladic_function))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+========================================
+Case expressions
+========================================
+
+SELECT CASE WHEN qty > 9 THEN 'many' WHEN qty > 0 THEN 'few' ELSE 'none' END, CASE bin WHEN 1 THEN 'a' END FROM part
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (case_expression
+                          (searched_when
+                            (search_condition
+                              (predicate
+                                (expression
+                                  (full_column_name
+                                    (id_)))
+                                (comparison_operator)
+                                (expression
+                                  (primitive_expression
+                                    (primitive_constant
+                                      (decimal_))))))
+                            (expression
+                              (primitive_expression
+                                (primitive_constant
+                                  (string_lit)))))
+                          (searched_when
+                            (search_condition
+                              (predicate
+                                (expression
+                                  (full_column_name
+                                    (id_)))
+                                (comparison_operator)
+                                (expression
+                                  (primitive_expression
+                                    (primitive_constant
+                                      (decimal_))))))
+                            (expression
+                              (primitive_expression
+                                (primitive_constant
+                                  (string_lit)))))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (string_lit))))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (case_expression
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (simple_when
+                            (expression
+                              (primitive_expression
+                                (primitive_constant
+                                  (decimal_))))
+                            (expression
+                              (primitive_expression
+                                (primitive_constant
+                                  (string_lit))))))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+========================================
+Collation and time zone
+========================================
+
+SELECT sku COLLATE Latin1_General_CS_AS, made AT TIME ZONE 'UTC' FROM part ORDER BY sku COLLATE Latin1_General_BIN DESC
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (expression
+                          (full_column_name
+                            (id_)))
+                        (collation_
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (expression
+                          (full_column_name
+                            (id_)))
+                        (expression
+                          (primitive_expression
+                            (primitive_constant
+                              (string_lit))))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))
+            (order_by_clause
+              (order_by_expression
+                (expression
+                  (expression
+                    (full_column_name
+                      (id_)))
+                  (collation_
+                    (id_)))
+                (desc_)))))))))
+
+========================================
+Literals
+========================================
+
+SELECT 1, 1.5, .5, 2e-3, 0xAF, $12.50, N'ab''c', NULL
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (primitive_expression
+                          (primitive_constant
+                            (decimal_))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (primitive_expression
+                          (primitive_constant
+                            (float_))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (primitive_expression
+                          (primitive_constant
+                            (float_))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (primitive_expression
+                          (primitive_constant
+                            (real_))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (primitive_expression
+                          (primitive_constant
+                            (binary))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (primitive_expression
+                          (primitive_constant
+                            (money_
+                              (float_)))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (primitive_expression
+                          (primitive_constant
+                            (string_lit))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (primitive_expression
+                          (null_))))))))))))))

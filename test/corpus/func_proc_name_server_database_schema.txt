@@ -5,18 +5,21 @@ Full 4 Part Linked Server Func Proc
 ---
 
 (tsql_file
-  (execute_body_batch
-    (func_proc_name_server_database_schema
-      (id_
-        (delimited_name))
-      (id_
-        (delimited_name))
-      (id_)
-      (id_))
-    (execute_statement_arg
-      (execute_statement_arg_named
-        (execute_parameter
-          (constant))))))
+  (batch
+    (execute_body_batch
+      (func_proc_name_server_database_schema
+        (id_
+          (delimited_name))
+        (id_
+          (delimited_name))
+        (id_)
+        (id_))
+      (execute_statement_arg
+        (execute_statement_arg_named
+          (LOCAL_ID_)
+          (execute_parameter
+            (constant
+              (string_lit))))))))
 
 =====================================
 3 Part Func Proc
@@ -25,17 +28,20 @@ Full 4 Part Linked Server Func Proc
 ---
 
 (tsql_file
-  (execute_body_batch
-    (func_proc_name_server_database_schema
-      (func_proc_name_database_schema
-        (id_
-          (delimited_name))
-        (id_)
-        (id_)))
-    (execute_statement_arg
-      (execute_statement_arg_named
-        (execute_parameter
-          (constant))))))
+  (batch
+    (execute_body_batch
+      (func_proc_name_server_database_schema
+        (func_proc_name_database_schema
+          (id_
+            (delimited_name))
+          (id_)
+          (id_)))
+      (execute_statement_arg
+        (execute_statement_arg_named
+          (LOCAL_ID_)
+          (execute_parameter
+            (constant
+              (string_lit))))))))
 
 =====================================
 2 Part Func Proc
@@ -44,16 +50,19 @@ dbo.sp_autostats @tblname = 'BuildVersion'
 ---
 
 (tsql_file
-  (execute_body_batch
-    (func_proc_name_server_database_schema
-      (func_proc_name_database_schema
-        (func_proc_name_schema
-          (id_)
-          (id_))))
-    (execute_statement_arg
-      (execute_statement_arg_named
-        (execute_parameter
-          (constant))))))
+  (batch
+    (execute_body_batch
+      (func_proc_name_server_database_schema
+        (func_proc_name_database_schema
+          (func_proc_name_schema
+            (id_)
+            (id_))))
+      (execute_statement_arg
+        (execute_statement_arg_named
+          (LOCAL_ID_)
+          (execute_parameter
+            (constant
+              (string_lit))))))))
 
 =====================================
 1 Part Func Proc
@@ -62,12 +71,15 @@ sp_autostats @tblname = 'BuildVersion'
 ---
 
 (tsql_file
-  (execute_body_batch
-    (func_proc_name_server_database_schema
-      (func_proc_name_database_schema
-        (func_proc_name_schema
-          (id_))))
-    (execute_statement_arg
-      (execute_statement_arg_named
-        (execute_parameter
-          (constant))))))
+  (batch
+    (execute_body_batch
+      (func_proc_name_server_database_schema
+        (func_proc_name_database_schema
+          (func_proc_name_schema
+            (id_))))
+      (execute_statement_arg
+        (execute_statement_arg_named
+          (LOCAL_ID_)
+          (execute_parameter
+            (constant
+              (string_lit))))))))

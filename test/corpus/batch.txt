@@ -94,10 +94,14 @@ GO
           (id_)))
       (execute_statement_arg
         (execute_statement_arg_named
+          (LOCAL_ID_)
           (execute_parameter
-            (constant))))
+            (constant
+              (string_lit)))))
       (execute_statement_arg
         (execute_statement_arg_named
+          (LOCAL_ID_)
           (execute_parameter
-            (constant)))))
+            (constant
+              (string_lit))))))
     (go_statement)))

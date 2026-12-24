@@ -1,0 +1,84 @@
+========================================
+A statement on the next line is not a table alias
+========================================
+
+SELECT sku FROM part
+COMMIT
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))
+    (sql_clauses
+      (another_statement
+        (transaction_statement)))))
+
+========================================
+Begin, save, commit and roll back
+========================================
+
+BEGIN TRANSACTION
+UPDATE part SET qty = 0
+SAVE TRAN half
+ROLLBACK TRAN half
+BEGIN TRAN t1 WITH MARK 'nightly'
+COMMIT TRANSACTION t1;
+ROLLBACK
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (transaction_statement)))
+    (sql_clauses
+      (dml_clause
+        (update_statement
+          (full_table_name
+            (id_))
+          (update_elem
+            (full_column_name
+              (id_))
+            (expression
+              (primitive_expression
+                (primitive_constant
+                  (decimal_))))))))
+    (sql_clauses
+      (another_statement
+        (transaction_statement
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (transaction_statement
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (transaction_statement
+          (id_)
+          (string_lit))))
+    (sql_clauses
+      (another_statement
+        (transaction_statement
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (transaction_statement)))))

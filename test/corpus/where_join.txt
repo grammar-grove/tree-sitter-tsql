@@ -147,9 +147,9 @@ GROUP BY o.id HAVING count(*) > 1 ORDER BY o.id DESC
                     (predicate
                       (expression
                         (function_call
-                          (aggregate_functions
-                            (count_)
-                            (asterisk))))
+                          (object_name
+                            (id_))
+                          (asterisk)))
                       (comparison_operator)
                       (expression
                         (primitive_expression
@@ -243,12 +243,11 @@ SELECT x.a FROM (SELECT a FROM t) x, y WHERE (x.a + 1) * 2 != (SELECT max(b) FRO
                                   (expression_elem
                                     (expression
                                       (function_call
-                                        (aggregate_functions
-                                          (max_)
-                                          (all_distinct_expression
-                                            (expression
-                                              (full_column_name
-                                                (id_))))))))))
+                                        (object_name
+                                          (id_))
+                                        (expression
+                                          (full_column_name
+                                            (id_))))))))
                               (table_sources
                                 (table_source
                                   (table_source_item

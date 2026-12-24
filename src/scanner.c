@@ -8,6 +8,7 @@ enum TokenType {
     BRACKET_NAME,
     QUOTED_NAME,
     ERROR_SENTINEL,
+    NEVER,
 };
 
 void *tree_sitter_tsql_external_scanner_create(void) { return NULL; }

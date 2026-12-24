@@ -30,8 +30,7 @@ EXEC (@sql) AS LOGIN = 'sa'
           (execute_body
             (execute_var_string
               (LOCAL_ID_))
-            (AS)
-            (LOGIN)
+            (as)
             (string_lit)))))))
 
 =====================================
@@ -49,5 +48,4 @@ EXEC ('sp_help') at AdventureWorks
           (execute_body
             (execute_var_string
               (string_lit))
-            (AT_KEYWORD)
             (id_)))))))

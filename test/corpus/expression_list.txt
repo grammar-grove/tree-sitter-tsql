@@ -18,14 +18,11 @@ SELECT FOO(BAR, BAZ)
                     (expression_elem
                       (expression
                         (function_call
-                          (scalar_function_name
-                            (func_proc_name_database_schema
-                              (func_proc_name_schema
-                                (id_))))
-                          (expression_list_
-                            (expression
-                              (full_column_name
-                                (id_)))
-                            (expression
-                              (full_column_name
-                                (id_)))))))))))))))))
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (expression
+                            (full_column_name
+                              (id_))))))))))))))))

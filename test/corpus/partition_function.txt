@@ -18,15 +18,15 @@ SELECT [StackOverflowTiny].$PARTITION.RangePF1 (10);
                     (expression_elem
                       (expression
                         (function_call
-                          (partition_function
+                          (method_name
                             (id_
                               (delimited_name))
-                            (dollar_partition_)
-                            (id_)
-                            (expression
-                              (primitive_expression
-                                (primitive_constant
-                                  (decimal_))))))))))))))))))
+                            (pseudo_column)
+                            (id_))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_)))))))))))))))))
 
 =================================================
 Partition Function NoDatabase
@@ -48,10 +48,10 @@ SELECT $PARTITION.RangePF1 (10);
                     (expression_elem
                       (expression
                         (function_call
-                          (partition_function
-                            (dollar_partition_)
-                            (id_)
-                            (expression
-                              (primitive_expression
-                                (primitive_constant
-                                  (decimal_))))))))))))))))))
+                          (method_name
+                            (pseudo_column)
+                            (id_))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_)))))))))))))))))

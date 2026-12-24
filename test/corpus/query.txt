@@ -1,0 +1,502 @@
+========================================
+Top with and without parentheses
+========================================
+
+SELECT TOP (10) PERCENT WITH TIES sku FROM part ORDER BY qty
+SELECT TOP 5 sku FROM part
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (top_clause
+                  (expression
+                    (primitive_expression
+                      (primitive_constant
+                        (decimal_)))))
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))
+            (order_by_clause
+              (order_by_expression
+                (expression
+                  (full_column_name
+                    (id_)))))))))
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (top_clause
+                  (expression
+                    (primitive_expression
+                      (primitive_constant
+                        (decimal_)))))
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+========================================
+Distinct and set operators
+========================================
+
+SELECT DISTINCT sku FROM a UNION ALL SELECT sku FROM b EXCEPT SELECT sku FROM c INTERSECT SELECT sku FROM d ORDER BY sku
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_expression
+                (query_expression
+                  (query_specification
+                    (select)
+                    (select_list
+                      (select_list_elem
+                        (expression_elem
+                          (expression
+                            (full_column_name
+                              (id_))))))
+                    (table_sources
+                      (table_source
+                        (table_source_item
+                          (full_table_name
+                            (id_)))))))
+                (query_expression
+                  (query_specification
+                    (select)
+                    (select_list
+                      (select_list_elem
+                        (expression_elem
+                          (expression
+                            (full_column_name
+                              (id_))))))
+                    (table_sources
+                      (table_source
+                        (table_source_item
+                          (full_table_name
+                            (id_))))))))
+              (query_expression
+                (query_expression
+                  (query_specification
+                    (select)
+                    (select_list
+                      (select_list_elem
+                        (expression_elem
+                          (expression
+                            (full_column_name
+                              (id_))))))
+                    (table_sources
+                      (table_source
+                        (table_source_item
+                          (full_table_name
+                            (id_)))))))
+                (query_expression
+                  (query_specification
+                    (select)
+                    (select_list
+                      (select_list_elem
+                        (expression_elem
+                          (expression
+                            (full_column_name
+                              (id_))))))
+                    (table_sources
+                      (table_source
+                        (table_source_item
+                          (full_table_name
+                            (id_)))))))))
+            (order_by_clause
+              (order_by_expression
+                (expression
+                  (full_column_name
+                    (id_)))))))))))
+
+========================================
+Cross apply and outer apply
+========================================
+
+SELECT p.sku, m.at FROM part p CROSS APPLY (SELECT max(made) FROM move WHERE move.sku = p.sku) m OUTER APPLY dbo.bins_of(p.sku) AS b
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_))
+                      (table_alias
+                        (id_)))
+                    (join_clause
+                      (table_source_item
+                        (subquery
+                          (query_expression
+                            (query_specification
+                              (select)
+                              (select_list
+                                (select_list_elem
+                                  (expression_elem
+                                    (expression
+                                      (function_call
+                                        (object_name
+                                          (id_))
+                                        (expression
+                                          (full_column_name
+                                            (id_))))))))
+                              (table_sources
+                                (table_source
+                                  (table_source_item
+                                    (full_table_name
+                                      (id_)))))
+                              (where_clause
+                                (search_condition
+                                  (predicate
+                                    (expression
+                                      (full_column_name
+                                        (id_)
+                                        (id_)))
+                                    (comparison_operator)
+                                    (expression
+                                      (full_column_name
+                                        (id_)
+                                        (id_)))))))))
+                        (table_alias
+                          (id_))))
+                    (join_clause
+                      (table_source_item
+                        (function_call
+                          (object_name
+                            (id_)
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)
+                              (id_))))
+                        (table_alias
+                          (as)
+                          (id_))))))))))))))
+
+========================================
+Table hints
+========================================
+
+SELECT sku FROM part AS p WITH (NOLOCK, INDEX(ix_sku)) JOIN bin (UPDLOCK) ON bin.id = p.bin
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_))
+                      (table_alias
+                        (as)
+                        (id_))
+                      (table_hints
+                        (table_hint)
+                        (table_hint
+                          (id_))))
+                    (join_clause
+                      (table_source_item
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))))
+                      (search_condition
+                        (predicate
+                          (expression
+                            (full_column_name
+                              (id_)
+                              (id_)))
+                          (comparison_operator)
+                          (expression
+                            (full_column_name
+                              (id_)
+                              (id_))))))))))))))))
+
+========================================
+Table function and derived values
+========================================
+
+SELECT v.n FROM dbo.series(1, 9) s, (VALUES (1), (2)) AS v(n)
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (function_call
+                        (object_name
+                          (id_)
+                          (id_))
+                        (expression
+                          (primitive_expression
+                            (primitive_constant
+                              (decimal_))))
+                        (expression
+                          (primitive_expression
+                            (primitive_constant
+                              (decimal_)))))
+                      (table_alias
+                        (id_))))
+                  (table_source
+                    (table_source_item
+                      (derived_values
+                        (values_clause
+                          (row_value
+                            (expression
+                              (primitive_expression
+                                (primitive_constant
+                                  (decimal_)))))
+                          (row_value
+                            (expression
+                              (primitive_expression
+                                (primitive_constant
+                                  (decimal_)))))))
+                      (table_alias
+                        (as)
+                        (id_))
+                      (column_alias_list
+                        (column_alias
+                          (id_))))))))))))))
+
+========================================
+Common table expression, paging and options
+========================================
+
+WITH low (sku) AS (SELECT sku FROM part WHERE qty < 2) SELECT sku FROM low ORDER BY sku OFFSET 10 ROWS FETCH NEXT 5 ROWS ONLY OPTION (RECOMPILE)
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (with_clause
+            (common_table_expression
+              (id_)
+              (column_list
+                (id_))
+              (as)
+              (query_expression
+                (query_specification
+                  (select)
+                  (select_list
+                    (select_list_elem
+                      (expression_elem
+                        (expression
+                          (full_column_name
+                            (id_))))))
+                  (table_sources
+                    (table_source
+                      (table_source_item
+                        (full_table_name
+                          (id_)))))
+                  (where_clause
+                    (search_condition
+                      (predicate
+                        (expression
+                          (full_column_name
+                            (id_)))
+                        (comparison_operator)
+                        (expression
+                          (primitive_expression
+                            (primitive_constant
+                              (decimal_)))))))))))
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))
+            (order_by_clause
+              (order_by_expression
+                (expression
+                  (full_column_name
+                    (id_)))))
+            (offset_clause
+              (expression
+                (primitive_expression
+                  (primitive_constant
+                    (decimal_))))
+              (expression
+                (primitive_expression
+                  (primitive_constant
+                    (decimal_)))))
+            (option_clause
+              (parenthesized_expression))))))))
+
+========================================
+Select into
+========================================
+
+SELECT sku INTO #low FROM part
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (full_table_name
+                  (id_))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+========================================
+Quantified comparison
+========================================
+
+SELECT sku FROM part WHERE qty >= ALL (SELECT qty FROM part)
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))
+                (where_clause
+                  (search_condition
+                    (predicate
+                      (expression
+                        (full_column_name
+                          (id_)))
+                      (comparison_operator)
+                      (subquery
+                        (query_expression
+                          (query_specification
+                            (select)
+                            (select_list
+                              (select_list_elem
+                                (expression_elem
+                                  (expression
+                                    (full_column_name
+                                      (id_))))))
+                            (table_sources
+                              (table_source
+                                (table_source_item
+                                  (full_table_name
+                                    (id_)))))))))))))))))))

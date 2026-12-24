@@ -39,14 +39,18 @@ select foo.bar(@baz,@quux)
                 (select)
                 (select_list
                   (select_list_elem
-                    (udt_elem
-                      (id_)
-                      (id_)
-                      (udt_method_arguments
-                        (execute_var_string
-                          (LOCAL_ID_))
-                        (execute_var_string
-                          (LOCAL_ID_))))))))))))))
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_)
+                            (id_))
+                          (expression
+                            (primitive_expression
+                              (LOCAL_ID_)))
+                          (expression
+                            (primitive_expression
+                              (LOCAL_ID_))))))))))))))))
 
 =================================================
 Select List Elem LocalID Expr

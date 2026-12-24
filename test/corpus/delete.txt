@@ -1,0 +1,144 @@
+========================================
+Delete with where
+========================================
+
+DELETE FROM dbo.part WHERE qty = 0;
+DELETE part
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (delete_statement
+          (full_table_name
+            (id_)
+            (id_))
+          (where_clause
+            (search_condition
+              (predicate
+                (expression
+                  (full_column_name
+                    (id_)))
+                (comparison_operator)
+                (expression
+                  (primitive_expression
+                    (primitive_constant
+                      (decimal_))))))))))
+    (sql_clauses
+      (dml_clause
+        (delete_statement
+          (full_table_name
+            (id_)))))))
+
+========================================
+Delete from a join
+========================================
+
+DELETE p FROM part AS p INNER JOIN scrap s ON s.sku = p.sku
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (delete_statement
+          (full_table_name
+            (id_))
+          (table_sources
+            (table_source
+              (table_source_item
+                (full_table_name
+                  (id_))
+                (table_alias
+                  (as)
+                  (id_)))
+              (join_clause
+                (table_source_item
+                  (full_table_name
+                    (id_))
+                  (table_alias
+                    (id_)))
+                (search_condition
+                  (predicate
+                    (expression
+                      (full_column_name
+                        (id_)
+                        (id_)))
+                    (comparison_operator)
+                    (expression
+                      (full_column_name
+                        (id_)
+                        (id_)))))))))))))
+
+========================================
+Delete top with output
+========================================
+
+DELETE TOP (100) FROM part OUTPUT deleted.sku, deleted.qty INTO @gone (sku, qty) WHERE made < '2020-01-01'
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (delete_statement
+          (top_clause
+            (expression
+              (primitive_expression
+                (primitive_constant
+                  (decimal_)))))
+          (full_table_name
+            (id_))
+          (output_clause
+            (select_list
+              (select_list_elem
+                (expression_elem
+                  (expression
+                    (full_column_name
+                      (id_)
+                      (id_)))))
+              (select_list_elem
+                (expression_elem
+                  (expression
+                    (full_column_name
+                      (id_)
+                      (id_))))))
+            (LOCAL_ID_)
+            (column_list
+              (full_column_name
+                (id_))
+              (full_column_name
+                (id_))))
+          (where_clause
+            (search_condition
+              (predicate
+                (expression
+                  (full_column_name
+                    (id_)))
+                (comparison_operator)
+                (expression
+                  (primitive_expression
+                    (primitive_constant
+                      (string_lit))))))))))))
+
+========================================
+Delete current of a cursor
+========================================
+
+DELETE FROM part WHERE CURRENT OF part_cursor
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (delete_statement
+          (full_table_name
+            (id_))
+          (where_clause
+            (id_)))))))

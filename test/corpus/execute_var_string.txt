@@ -56,7 +56,8 @@ EXECUTE sp_executesql @BAR, N'@XOUT INT OUTPUT', @XOUT OUTPUT;
               (execute_statement_arg
                 (execute_statement_arg_unnamed
                   (execute_parameter
-                    (constant))))
+                    (constant
+                      (string_lit)))))
               (execute_statement_arg
                 (execute_statement_arg_unnamed
                   (execute_parameter

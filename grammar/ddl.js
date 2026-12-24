@@ -1,9 +1,5 @@
-const { parens } = require("./utils.js");
+const { kw, commaSep1, parens } = require("./utils.js");
 const tokens = require("./tokens.js");
-
-// Keywords use the same pattern as the other rules of this grammar, so each word stays one token. ~keep
-const kw = (word) => alias(new RegExp(word, "i"), word);
-const commaSep1 = (rule) => seq(rule, repeat(seq(",", rule)));
 
 // CREATE [OR ALTER] | ALTER. A module statement redefines the whole object either way. ~keep
 const moduleVerb = ($) => choice(seq(kw("CREATE"), optional(seq(kw("OR"), kw("ALTER")))), kw("ALTER"));
@@ -234,18 +230,26 @@ module.exports = {
 
   use_statement: ($) => seq(kw("USE"), field("database", $.id_)),
 
-  set_statement: ($) => seq(kw("SET"), field("option", $.id_), field("value", choice(kw("ON"), kw("OFF")))),
+  statistics_option: (_) => seq(kw("STATISTICS"), choice(kw("IO"), kw("TIME"), kw("XML"), kw("PROFILE"))),
+
+  set_statement: ($) =>
+    seq(
+      kw("SET"),
+      field("option", choice($.id_, alias(kw("IDENTITY_INSERT"), $.id_), $.statistics_option)),
+      optional(field("table", $.object_name)),
+      field("value", choice(kw("ON"), kw("OFF"))),
+    ),
 
   // Last, so that every keyword above wins a tie against the identifier token. ~keep
   _group: ($) => seq("(", repeat($._loose_token), ")"),
 
   _loose_token: ($) =>
     choice(
-      token(tokens.WORD),
-      token(tokens.LOCAL_ID),
+      reserved("none", $._identifier),
+      alias($.LOCAL_ID_, "local_id"),
       token(tokens.SQUARE_BRACKET_ID),
       token(tokens.QUOTED_ID),
-      token(tokens.STRING),
+      alias($.string_lit, "string"),
       token(tokens.NUMBER),
       token(tokens.OPERATOR),
       ",",

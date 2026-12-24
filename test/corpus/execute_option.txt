@@ -16,9 +16,5 @@ EXECUTE sp_help WITH RECOMPILE, RESULT SETS UNDEFINED
               (func_proc_name_database_schema
                 (func_proc_name_schema
                   (id_))))
-            (WITH)
-            (execute_option
-              (RECOMPILE))
-            (execute_option
-              (RESULT_SETS)
-              (UNDEFINED))))))))
+            (execute_option)
+            (execute_option)))))))

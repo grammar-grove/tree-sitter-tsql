@@ -1,15 +1,6 @@
-const COMMA = token(",");
+// A keyword is one case-insensitive token, matched as a whole word. ~keep
+const kw = (word) => alias(new RegExp(word, "i"), word);
+const commaSep1 = (rule) => seq(rule, repeat(seq(",", rule)));
 const parens = (...rule) => seq("(", ...rule, ")");
-const parensComma = (...args) => parens(comma_separated(...args));
-const braces = (...rule) => seq("{", ...rule, "}");
 
-function comma_separated(...rules) {
-  return seq(...rules.flatMap((rule, index) => (index === 0 ? [rule] : [",", rule])));
-}
-
-module.exports = {
-  COMMA,
-  parens,
-  parensComma,
-  braces,
-};
+module.exports = { kw, commaSep1, parens };

@@ -1,21 +1,11 @@
 [
   {
-    "type": "AS",
+    "type": "OUTPUT",
     "named": true,
     "fields": {}
   },
   {
-    "type": "LOCAL_ID_",
-    "named": true,
-    "fields": {}
-  },
-  {
-    "type": "RESULT_SETS",
-    "named": true,
-    "fields": {}
-  },
-  {
-    "type": "WITH",
+    "type": "PLUS",
     "named": true,
     "fields": {}
   },
@@ -41,162 +31,6 @@
         },
         {
           "type": "table_constraint",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "aggregate_functions",
-    "named": true,
-    "fields": {
-      "agg_func": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "avg_",
-            "named": true
-          },
-          {
-            "type": "max_",
-            "named": true
-          },
-          {
-            "type": "min_",
-            "named": true
-          },
-          {
-            "type": "stdev_",
-            "named": true
-          },
-          {
-            "type": "stdevp_",
-            "named": true
-          },
-          {
-            "type": "sum_",
-            "named": true
-          },
-          {
-            "type": "var_",
-            "named": true
-          },
-          {
-            "type": "varp_",
-            "named": true
-          }
-        ]
-      },
-      "cnt": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "count_",
-            "named": true
-          },
-          {
-            "type": "count_big_",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "all_distinct_expression",
-          "named": true
-        },
-        {
-          "type": "approx_count_distinct_",
-          "named": true
-        },
-        {
-          "type": "approx_percentile_cont_",
-          "named": true
-        },
-        {
-          "type": "approx_percentile_disc_",
-          "named": true
-        },
-        {
-          "type": "asterisk",
-          "named": true
-        },
-        {
-          "type": "checksum_agg_",
-          "named": true
-        },
-        {
-          "type": "expression",
-          "named": true
-        },
-        {
-          "type": "expression_list_",
-          "named": true
-        },
-        {
-          "type": "grouping_",
-          "named": true
-        },
-        {
-          "type": "grouping_id_",
-          "named": true
-        },
-        {
-          "type": "order_by_",
-          "named": true
-        },
-        {
-          "type": "order_by_expression",
-          "named": true
-        },
-        {
-          "type": "over_clause",
-          "named": true
-        },
-        {
-          "type": "seperator",
-          "named": true
-        },
-        {
-          "type": "string_agg_",
-          "named": true
-        },
-        {
-          "type": "within_group_",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "all_",
-    "named": true,
-    "fields": {}
-  },
-  {
-    "type": "all_distinct_expression",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "all_",
-          "named": true
-        },
-        {
-          "type": "distinct_",
-          "named": true
-        },
-        {
-          "type": "expression",
           "named": true
         }
       ]
@@ -256,85 +90,6 @@
     }
   },
   {
-    "type": "analytic_windowed_functions",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "cume_dist_",
-          "named": true
-        },
-        {
-          "type": "expression",
-          "named": true
-        },
-        {
-          "type": "first_value_",
-          "named": true
-        },
-        {
-          "type": "ignore_nulls_",
-          "named": true
-        },
-        {
-          "type": "lag_",
-          "named": true
-        },
-        {
-          "type": "lag_lead_args",
-          "named": true
-        },
-        {
-          "type": "last_value_",
-          "named": true
-        },
-        {
-          "type": "lead_",
-          "named": true
-        },
-        {
-          "type": "order_by_clause",
-          "named": true
-        },
-        {
-          "type": "over_",
-          "named": true
-        },
-        {
-          "type": "over_clause",
-          "named": true
-        },
-        {
-          "type": "partition_by_clause",
-          "named": true
-        },
-        {
-          "type": "percent_rank_",
-          "named": true
-        },
-        {
-          "type": "percentile_cont_",
-          "named": true
-        },
-        {
-          "type": "percentile_disc_",
-          "named": true
-        },
-        {
-          "type": "respect_nulls_",
-          "named": true
-        },
-        {
-          "type": "within_group_",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "another_statement",
     "named": true,
     "fields": {},
@@ -348,6 +103,10 @@
         },
         {
           "type": "set_statement",
+          "named": true
+        },
+        {
+          "type": "transaction_statement",
           "named": true
         },
         {
@@ -390,6 +149,16 @@
     "type": "asterisk",
     "named": true,
     "fields": {
+      "schema": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "id_",
+            "named": true
+          }
+        ]
+      },
       "table": {
         "multiple": false,
         "required": false,
@@ -453,49 +222,6 @@
     }
   },
   {
-    "type": "bit_manipulation_functions",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "bit_count_",
-          "named": true
-        },
-        {
-          "type": "expression",
-          "named": true
-        },
-        {
-          "type": "get_bit_",
-          "named": true
-        },
-        {
-          "type": "left_shift_",
-          "named": true
-        },
-        {
-          "type": "left_shift_operator_",
-          "named": true
-        },
-        {
-          "type": "right_shift_",
-          "named": true
-        },
-        {
-          "type": "right_shift_operator_",
-          "named": true
-        },
-        {
-          "type": "set_bit_",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "body",
     "named": true,
     "fields": {}
@@ -516,10 +242,10 @@
     }
   },
   {
-    "type": "built_in_functions",
+    "type": "case_expression",
     "named": true,
     "fields": {
-      "assembly_name": {
+      "else": {
         "multiple": false,
         "required": false,
         "types": [
@@ -529,307 +255,7 @@
           }
         ]
       },
-      "catalog_name": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "column": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "column_id": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "database": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "database_id": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "database_name": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "database_principal": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "file_id": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "file_name": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "filegroup_id": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "filegroup_name": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "id": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "index_ID": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "index_id": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "index_or_statistics_name": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "key_ID": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "key_id": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "lock_mode": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "lock_owner": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "name": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "object_ID": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "object_id": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "object_name": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "object_piece": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "object_type": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "property": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "property_name": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "resource_name": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "sequence_name": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "table_name",
-            "named": true
-          }
-        ]
-      },
-      "table": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "table_id": {
+      "input": {
         "multiple": false,
         "required": false,
         "types": [
@@ -845,143 +271,41 @@
       "required": true,
       "types": [
         {
-          "type": "app_name_",
+          "type": "searched_when",
           "named": true
         },
         {
-          "type": "applock_mode_",
+          "type": "simple_when",
           "named": true
-        },
+        }
+      ]
+    }
+  },
+  {
+    "type": "cast_expression",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
         {
-          "type": "applock_test_",
-          "named": true
-        },
-        {
-          "type": "assemblyproperty_",
-          "named": true
-        },
-        {
-          "type": "col_length_",
-          "named": true
-        },
-        {
-          "type": "col_name_",
-          "named": true
-        },
-        {
-          "type": "columnproperty_",
-          "named": true
-        },
-        {
-          "type": "databasepropertyex_",
-          "named": true
-        },
-        {
-          "type": "db_id_",
-          "named": true
-        },
-        {
-          "type": "db_name_",
+          "type": "as",
           "named": true
         },
         {
           "type": "expression",
-          "named": true
-        },
-        {
-          "type": "file_id_",
-          "named": true
-        },
-        {
-          "type": "file_idex_",
-          "named": true
-        },
-        {
-          "type": "file_name_",
-          "named": true
-        },
-        {
-          "type": "filegroup_id_",
-          "named": true
-        },
-        {
-          "type": "filegroup_name_",
-          "named": true
-        },
-        {
-          "type": "filegroupproperty_",
-          "named": true
-        },
-        {
-          "type": "fileproperty_",
-          "named": true
-        },
-        {
-          "type": "filepropertyex_",
-          "named": true
-        },
-        {
-          "type": "fulltextcatalogproperty_",
-          "named": true
-        },
-        {
-          "type": "fulltextserviceproperty_",
-          "named": true
-        },
-        {
-          "type": "indexcol_",
-          "named": true
-        },
-        {
-          "type": "indexkey_property_",
-          "named": true
-        },
-        {
-          "type": "indexproperty_",
-          "named": true
-        },
-        {
-          "type": "next_value_for_",
-          "named": true
-        },
-        {
-          "type": "object_definition_",
-          "named": true
-        },
-        {
-          "type": "object_id_",
-          "named": true
-        },
-        {
-          "type": "object_name_",
-          "named": true
-        },
-        {
-          "type": "object_schema_name_",
-          "named": true
-        },
-        {
-          "type": "objectproperty_",
-          "named": true
-        },
-        {
-          "type": "objectpropertyex_",
-          "named": true
-        },
-        {
-          "type": "order_by_clause",
-          "named": true
-        },
-        {
-          "type": "original_db_name_",
-          "named": true
-        },
-        {
-          "type": "over_",
-          "named": true
-        },
-        {
-          "type": "parsename_",
           "named": true
         }
       ]
@@ -1019,29 +343,6 @@
     }
   },
   {
-    "type": "collation_functions",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "collationproperty_",
-          "named": true
-        },
-        {
-          "type": "expression",
-          "named": true
-        },
-        {
-          "type": "tertiary_weights_",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "column_alias",
     "named": true,
     "fields": {},
@@ -1055,6 +356,21 @@
         },
         {
           "type": "string_lit",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "column_alias_list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "column_alias",
           "named": true
         }
       ]
@@ -1244,12 +560,46 @@
     }
   },
   {
+    "type": "common_table_expression",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "id_",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "as",
+          "named": true
+        },
+        {
+          "type": "column_list",
+          "named": true
+        },
+        {
+          "type": "query_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "comparison_operator",
     "named": true,
     "fields": {}
   },
   {
-    "type": "configuration_functions",
+    "type": "constant",
     "named": true,
     "fields": {},
     "children": {
@@ -1257,93 +607,53 @@
       "required": true,
       "types": [
         {
-          "type": "datefirst_",
+          "type": "decimal_",
           "named": true
         },
         {
-          "type": "dbts_",
+          "type": "float_",
           "named": true
         },
         {
-          "type": "langid_",
+          "type": "real_",
           "named": true
         },
         {
-          "type": "language_",
-          "named": true
-        },
-        {
-          "type": "lock_timeout_",
-          "named": true
-        },
-        {
-          "type": "max_connections_",
-          "named": true
-        },
-        {
-          "type": "max_precision_",
-          "named": true
-        },
-        {
-          "type": "nestlevel_",
-          "named": true
-        },
-        {
-          "type": "options_",
-          "named": true
-        },
-        {
-          "type": "remserver_",
-          "named": true
-        },
-        {
-          "type": "servername_",
-          "named": true
-        },
-        {
-          "type": "servicename_",
-          "named": true
-        },
-        {
-          "type": "spid_",
-          "named": true
-        },
-        {
-          "type": "textsize_",
-          "named": true
-        },
-        {
-          "type": "version_",
+          "type": "string_lit",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "constant",
+    "type": "convert_expression",
     "named": true,
-    "fields": {}
-  },
-  {
-    "type": "conversion_functions",
-    "named": true,
-    "fields": {},
+    "fields": {
+      "style": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_name",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
-        {
-          "type": "AS",
-          "named": true
-        },
-        {
-          "type": "cast_",
-          "named": true
-        },
-        {
-          "type": "data_type",
-          "named": true
-        },
         {
           "type": "expression",
           "named": true
@@ -1520,132 +830,78 @@
     }
   },
   {
-    "type": "data_type",
+    "type": "decimal_",
     "named": true,
-    "fields": {},
+    "fields": {}
+  },
+  {
+    "type": "delete_statement",
+    "named": true,
+    "fields": {
+      "table": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "LOCAL_ID_",
+            "named": true
+          },
+          {
+            "type": "full_table_name",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
-          "type": "bigint_",
+          "type": "option_clause",
           "named": true
         },
         {
-          "type": "binary_",
+          "type": "output_clause",
           "named": true
         },
         {
-          "type": "bit_",
+          "type": "table_hints",
           "named": true
         },
         {
-          "type": "char_",
+          "type": "table_sources",
           "named": true
         },
         {
-          "type": "date_",
+          "type": "top_clause",
           "named": true
         },
         {
-          "type": "datetime2_",
+          "type": "where_clause",
           "named": true
         },
         {
-          "type": "datetime_",
-          "named": true
-        },
-        {
-          "type": "datetimeoffset_",
-          "named": true
-        },
-        {
-          "type": "decimal_",
-          "named": true
-        },
-        {
-          "type": "decimalty_",
-          "named": true
-        },
-        {
-          "type": "floatty_",
-          "named": true
-        },
-        {
-          "type": "image_",
-          "named": true
-        },
-        {
-          "type": "int_",
-          "named": true
-        },
-        {
-          "type": "max_",
-          "named": true
-        },
-        {
-          "type": "moneyty_",
-          "named": true
-        },
-        {
-          "type": "nchar_",
-          "named": true
-        },
-        {
-          "type": "ntext_",
-          "named": true
-        },
-        {
-          "type": "numeric_",
-          "named": true
-        },
-        {
-          "type": "nvarchar_",
-          "named": true
-        },
-        {
-          "type": "realty_",
-          "named": true
-        },
-        {
-          "type": "smalldatetime_",
-          "named": true
-        },
-        {
-          "type": "smallint_",
-          "named": true
-        },
-        {
-          "type": "smallmoney_",
-          "named": true
-        },
-        {
-          "type": "text_",
-          "named": true
-        },
-        {
-          "type": "time_",
-          "named": true
-        },
-        {
-          "type": "tinyint_",
-          "named": true
-        },
-        {
-          "type": "varbinary_",
-          "named": true
-        },
-        {
-          "type": "varchar_",
+          "type": "with_clause",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "decimal_",
+    "type": "derived_values",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "values_clause",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "dml_clause",
@@ -1655,6 +911,10 @@
       "multiple": false,
       "required": true,
       "types": [
+        {
+          "type": "delete_statement",
+          "named": true
+        },
         {
           "type": "insert_statement",
           "named": true
@@ -1780,23 +1040,7 @@
       "required": true,
       "types": [
         {
-          "type": "AS",
-          "named": true
-        },
-        {
-          "type": "AT_KEYWORD",
-          "named": true
-        },
-        {
-          "type": "LOGIN",
-          "named": true
-        },
-        {
-          "type": "USER",
-          "named": true
-        },
-        {
-          "type": "WITH",
+          "type": "as",
           "named": true
         },
         {
@@ -1844,29 +1088,7 @@
   {
     "type": "execute_option",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "NONE",
-          "named": true
-        },
-        {
-          "type": "RECOMPILE",
-          "named": true
-        },
-        {
-          "type": "RESULT_SETS",
-          "named": true
-        },
-        {
-          "type": "UNDEFINED",
-          "named": true
-        }
-      ]
-    }
+    "fields": {}
   },
   {
     "type": "execute_parameter",
@@ -1949,6 +1171,16 @@
     "type": "execute_statement_arg_named",
     "named": true,
     "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "LOCAL_ID_",
+            "named": true
+          }
+        ]
+      },
       "value": {
         "multiple": false,
         "required": true,
@@ -1994,10 +1226,6 @@
           "named": true
         },
         {
-          "type": "execute_var_string",
-          "named": true
-        },
-        {
           "type": "string_lit",
           "named": true
         }
@@ -2009,7 +1237,7 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
@@ -2021,11 +1249,47 @@
           "named": true
         },
         {
+          "type": "case_expression",
+          "named": true
+        },
+        {
+          "type": "cast_expression",
+          "named": true
+        },
+        {
+          "type": "collation_",
+          "named": true
+        },
+        {
+          "type": "convert_expression",
+          "named": true
+        },
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
           "type": "full_column_name",
           "named": true
         },
         {
           "type": "function_call",
+          "named": true
+        },
+        {
+          "type": "iif_expression",
+          "named": true
+        },
+        {
+          "type": "next_value_expression",
+          "named": true
+        },
+        {
+          "type": "niladic_function",
+          "named": true
+        },
+        {
+          "type": "odbc_function",
           "named": true
         },
         {
@@ -2105,17 +1369,26 @@
     }
   },
   {
-    "type": "float_",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "full_column_name",
     "named": true,
     "fields": {
       "column": {
         "multiple": false,
         "required": true,
+        "types": [
+          {
+            "type": "id_",
+            "named": true
+          },
+          {
+            "type": "pseudo_column",
+            "named": true
+          }
+        ]
+      },
+      "database": {
+        "multiple": false,
+        "required": false,
         "types": [
           {
             "type": "id_",
@@ -2322,73 +1595,40 @@
   {
     "type": "function_call",
     "named": true,
-    "fields": {},
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "method_name",
+            "named": true
+          },
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
-        {
-          "type": "aggregate_functions",
-          "named": true
-        },
-        {
-          "type": "analytic_windowed_functions",
-          "named": true
-        },
         {
           "type": "asterisk",
           "named": true
         },
         {
-          "type": "binary_checksum_",
+          "type": "expression",
           "named": true
         },
         {
-          "type": "bit_manipulation_functions",
+          "type": "order_by_clause",
           "named": true
         },
         {
-          "type": "built_in_functions",
-          "named": true
-        },
-        {
-          "type": "checksum_",
-          "named": true
-        },
-        {
-          "type": "collation_functions",
-          "named": true
-        },
-        {
-          "type": "configuration_functions",
-          "named": true
-        },
-        {
-          "type": "conversion_functions",
-          "named": true
-        },
-        {
-          "type": "expression_list_",
-          "named": true
-        },
-        {
-          "type": "hierarchyid_static_method",
-          "named": true
-        },
-        {
-          "type": "odbc_scalar_functions",
-          "named": true
-        },
-        {
-          "type": "partition_function",
-          "named": true
-        },
-        {
-          "type": "ranking_windowed_function",
-          "named": true
-        },
-        {
-          "type": "scalar_function_name",
+          "type": "over_clause",
           "named": true
         }
       ]
@@ -2456,6 +1696,11 @@
     }
   },
   {
+    "type": "groupby_",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "having_clause",
     "named": true,
     "fields": {},
@@ -2465,72 +1710,6 @@
       "types": [
         {
           "type": "search_condition",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "hierarchyid_static_method",
-    "named": true,
-    "fields": {
-      "input": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "expression",
-          "named": true
-        },
-        {
-          "type": "get_descendant_",
-          "named": true
-        },
-        {
-          "type": "get_reparented_value_",
-          "named": true
-        },
-        {
-          "type": "getancestor_",
-          "named": true
-        },
-        {
-          "type": "getlevel_",
-          "named": true
-        },
-        {
-          "type": "getroot_",
-          "named": true
-        },
-        {
-          "type": "hierachyid_",
-          "named": true
-        },
-        {
-          "type": "id_",
-          "named": true
-        },
-        {
-          "type": "is_descendant_of_",
-          "named": true
-        },
-        {
-          "type": "parse_",
-          "named": true
-        },
-        {
-          "type": "tostring_",
           "named": true
         }
       ]
@@ -2556,9 +1735,23 @@
     }
   },
   {
-    "type": "ignore_nulls_",
+    "type": "iif_expression",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "search_condition",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "index_definition",
@@ -2653,11 +1846,31 @@
           "named": true
         },
         {
+          "type": "option_clause",
+          "named": true
+        },
+        {
+          "type": "output_clause",
+          "named": true
+        },
+        {
           "type": "query_expression",
           "named": true
         },
         {
+          "type": "table_hints",
+          "named": true
+        },
+        {
+          "type": "top_clause",
+          "named": true
+        },
+        {
           "type": "values_clause",
+          "named": true
+        },
+        {
+          "type": "with_clause",
           "named": true
         }
       ]
@@ -2693,50 +1906,44 @@
     "fields": {}
   },
   {
-    "type": "lag_lead_args",
+    "type": "method_name",
     "named": true,
     "fields": {
-      "default": {
+      "database": {
         "multiple": false,
         "required": false,
         "types": [
           {
-            "type": "expression",
+            "type": "id_",
             "named": true
           }
         ]
       },
-      "offset": {
+      "name": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "id_",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "id_",
+            "named": true
+          },
+          {
+            "type": "pseudo_column",
             "named": true
           }
         ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "expression",
-          "named": true
-        }
-      ]
     }
-  },
-  {
-    "type": "left_",
-    "named": true,
-    "fields": {}
-  },
-  {
-    "type": "local_id_",
-    "named": true,
-    "fields": {}
   },
   {
     "type": "module_option",
@@ -2804,6 +2011,10 @@
       "required": true,
       "types": [
         {
+          "type": "decimal_",
+          "named": true
+        },
+        {
           "type": "float_",
           "named": true
         },
@@ -2815,7 +2026,26 @@
     }
   },
   {
-    "type": "next_value_for_",
+    "type": "next_value_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "object_name",
+          "named": true
+        },
+        {
+          "type": "over_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "niladic_function",
     "named": true,
     "fields": {}
   },
@@ -2861,7 +2091,26 @@
     }
   },
   {
-    "type": "odbc_scalar_functions",
+    "type": "odbc_function",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "function_call",
+          "named": true
+        },
+        {
+          "type": "niladic_function",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "offset_clause",
     "named": true,
     "fields": {},
     "children": {
@@ -2869,75 +2118,7 @@
       "required": true,
       "types": [
         {
-          "type": "bit_length_",
-          "named": true
-        },
-        {
-          "type": "concat_",
-          "named": true
-        },
-        {
-          "type": "curdate_",
-          "named": true
-        },
-        {
-          "type": "current_date_",
-          "named": true
-        },
-        {
-          "type": "current_time_",
-          "named": true
-        },
-        {
-          "type": "curtime_",
-          "named": true
-        },
-        {
-          "type": "dayname_",
-          "named": true
-        },
-        {
-          "type": "dayofmonth_",
-          "named": true
-        },
-        {
-          "type": "dayofweek_",
-          "named": true
-        },
-        {
           "type": "expression",
-          "named": true
-        },
-        {
-          "type": "hour_",
-          "named": true
-        },
-        {
-          "type": "minute_",
-          "named": true
-        },
-        {
-          "type": "monthname_",
-          "named": true
-        },
-        {
-          "type": "octet_length_",
-          "named": true
-        },
-        {
-          "type": "quarter_",
-          "named": true
-        },
-        {
-          "type": "second_",
-          "named": true
-        },
-        {
-          "type": "truncate_",
-          "named": true
-        },
-        {
-          "type": "week_",
           "named": true
         }
       ]
@@ -2947,6 +2128,21 @@
     "type": "operator",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "option_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "order_by_clause",
@@ -2997,22 +2193,41 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "output_clause",
+    "named": true,
+    "fields": {
+      "into": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "LOCAL_ID_",
+            "named": true
+          },
+          {
+            "type": "full_table_name",
+            "named": true
+          }
+        ]
+      }
     },
     "children": {
-      "multiple": false,
-      "required": false,
+      "multiple": true,
+      "required": true,
       "types": [
         {
-          "type": "collation_",
+          "type": "column_list",
+          "named": true
+        },
+        {
+          "type": "select_list",
           "named": true
         }
       ]
     }
-  },
-  {
-    "type": "over_",
-    "named": true,
-    "fields": {}
   },
   {
     "type": "over_clause",
@@ -3148,46 +2363,6 @@
     }
   },
   {
-    "type": "partition_function",
-    "named": true,
-    "fields": {
-      "database": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "id_",
-            "named": true
-          }
-        ]
-      },
-      "func_name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "id_",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "dollar_partition_",
-          "named": true
-        },
-        {
-          "type": "expression",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "period_definition",
     "named": true,
     "fields": {},
@@ -3300,9 +2475,13 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "query_expression",
+          "named": true
+        },
         {
           "type": "query_specification",
           "named": true
@@ -3313,7 +2492,18 @@
   {
     "type": "query_specification",
     "named": true,
-    "fields": {},
+    "fields": {
+      "into": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "full_table_name",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,
@@ -3339,51 +2529,15 @@
           "named": true
         },
         {
+          "type": "top_clause",
+          "named": true
+        },
+        {
           "type": "where_clause",
           "named": true
         }
       ]
     }
-  },
-  {
-    "type": "ranking_windowed_function",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "dense_rank_",
-          "named": true
-        },
-        {
-          "type": "expression",
-          "named": true
-        },
-        {
-          "type": "ntile_",
-          "named": true
-        },
-        {
-          "type": "over_clause",
-          "named": true
-        },
-        {
-          "type": "rank_",
-          "named": true
-        },
-        {
-          "type": "row_number_",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "real_",
-    "named": true,
-    "fields": {}
   },
   {
     "type": "references_clause",
@@ -3435,16 +2589,6 @@
     }
   },
   {
-    "type": "respect_nulls_",
-    "named": true,
-    "fields": {}
-  },
-  {
-    "type": "right_",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "row_or_range_clause",
     "named": true,
     "fields": {},
@@ -3475,29 +2619,6 @@
     }
   },
   {
-    "type": "scalar_function_name",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "func_proc_name_database_schema",
-          "named": true
-        },
-        {
-          "type": "left_",
-          "named": true
-        },
-        {
-          "type": "right_",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "search_condition",
     "named": true,
     "fields": {},
@@ -3514,6 +2635,32 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "searched_when",
+    "named": true,
+    "fields": {
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "search_condition",
+            "named": true
+          }
+        ]
+      },
+      "result": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -3563,10 +2710,6 @@
         {
           "type": "expression_elem",
           "named": true
-        },
-        {
-          "type": "udt_elem",
-          "named": true
         }
       ]
     }
@@ -3579,6 +2722,14 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "offset_clause",
+          "named": true
+        },
+        {
+          "type": "option_clause",
+          "named": true
+        },
         {
           "type": "order_by_clause",
           "named": true
@@ -3595,30 +2746,15 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
           "type": "select_statement",
           "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "seperator",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "local_id_",
-          "named": true
         },
         {
-          "type": "string_lit",
+          "type": "with_clause",
           "named": true
         }
       ]
@@ -3635,6 +2771,20 @@
           {
             "type": "id_",
             "named": true
+          },
+          {
+            "type": "statistics_option",
+            "named": true
+          }
+        ]
+      },
+      "table": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
           }
         ]
       },
@@ -3649,6 +2799,32 @@
           {
             "type": "ON",
             "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "simple_when",
+    "named": true,
+    "fields": {
+      "result": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
           }
         ]
       }
@@ -3684,6 +2860,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "statistics_option",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "subquery",
@@ -3827,32 +3008,12 @@
     }
   },
   {
-    "type": "table_name",
+    "type": "table_hint",
     "named": true,
     "fields": {
-      "database": {
+      "name": {
         "multiple": false,
         "required": false,
-        "types": [
-          {
-            "type": "id_",
-            "named": true
-          }
-        ]
-      },
-      "schema": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "id_",
-            "named": true
-          }
-        ]
-      },
-      "table": {
-        "multiple": false,
-        "required": true,
         "types": [
           {
             "type": "id_",
@@ -3860,6 +3021,43 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "id_",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "table_hints",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "table_hint",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -3917,7 +3115,19 @@
           "named": true
         },
         {
+          "type": "column_alias_list",
+          "named": true
+        },
+        {
+          "type": "derived_values",
+          "named": true
+        },
+        {
           "type": "full_table_name",
+          "named": true
+        },
+        {
+          "type": "function_call",
           "named": true
         },
         {
@@ -3926,6 +3136,10 @@
         },
         {
           "type": "table_alias",
+          "named": true
+        },
+        {
+          "type": "table_hints",
           "named": true
         }
       ]
@@ -3973,6 +3187,51 @@
     }
   },
   {
+    "type": "top_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "transaction_statement",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "LOCAL_ID_",
+            "named": true
+          },
+          {
+            "type": "id_",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "string_lit",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "tsql_file",
     "named": true,
     "root": true,
@@ -3983,14 +3242,6 @@
       "types": [
         {
           "type": "batch",
-          "named": true
-        },
-        {
-          "type": "execute_body_batch",
-          "named": true
-        },
-        {
-          "type": "go_statement",
           "named": true
         }
       ]
@@ -4046,61 +3297,6 @@
       "types": [
         {
           "type": "type_arguments",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "udt_elem",
-    "named": true,
-    "fields": {
-      "non_static_attr": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "id_",
-            "named": true
-          }
-        ]
-      },
-      "udt_column_name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "id_",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "as_column_alias",
-          "named": true
-        },
-        {
-          "type": "udt_method_arguments",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "udt_method_arguments",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "execute_var_string",
           "named": true
         }
       ]
@@ -4185,7 +3381,23 @@
       "required": true,
       "types": [
         {
+          "type": "option_clause",
+          "named": true
+        },
+        {
+          "type": "output_clause",
+          "named": true
+        },
+        {
+          "type": "table_hints",
+          "named": true
+        },
+        {
           "type": "table_sources",
+          "named": true
+        },
+        {
+          "type": "top_clause",
           "named": true
         },
         {
@@ -4194,6 +3406,10 @@
         },
         {
           "type": "where_clause",
+          "named": true
+        },
+        {
+          "type": "with_clause",
           "named": true
         }
       ]
@@ -4233,10 +3449,25 @@
   {
     "type": "where_clause",
     "named": true,
-    "fields": {},
+    "fields": {
+      "cursor": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "LOCAL_ID_",
+            "named": true
+          },
+          {
+            "type": "id_",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": false,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "search_condition",
@@ -4286,17 +3517,47 @@
   {
     "type": "window_frame_following",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "decimal_",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "window_frame_preceding",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "decimal_",
+          "named": true
+        }
+      ]
+    }
   },
   {
-    "type": "within_group_",
+    "type": "with_clause",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "common_table_expression",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "!<",
@@ -4439,12 +3700,28 @@
     "named": false
   },
   {
+    "type": "ANY",
+    "named": false
+  },
+  {
+    "type": "APPLY",
+    "named": false
+  },
+  {
     "type": "AS",
     "named": false
   },
   {
-    "type": "AT_KEYWORD",
-    "named": true
+    "type": "AT",
+    "named": false
+  },
+  {
+    "type": "AUTHORIZATION",
+    "named": false
+  },
+  {
+    "type": "BACKUP",
+    "named": false
   },
   {
     "type": "BEGIN",
@@ -4452,6 +3729,22 @@
   },
   {
     "type": "BETWEEN",
+    "named": false
+  },
+  {
+    "type": "BREAK",
+    "named": false
+  },
+  {
+    "type": "BROWSE",
+    "named": false
+  },
+  {
+    "type": "BULK",
+    "named": false
+  },
+  {
+    "type": "BY",
     "named": false
   },
   {
@@ -4463,11 +3756,31 @@
     "named": false
   },
   {
+    "type": "CASE",
+    "named": false
+  },
+  {
+    "type": "CAST",
+    "named": false
+  },
+  {
     "type": "CHECK",
     "named": false
   },
   {
+    "type": "CHECKPOINT",
+    "named": false
+  },
+  {
+    "type": "CLOSE",
+    "named": false
+  },
+  {
     "type": "CLUSTERED",
+    "named": false
+  },
+  {
+    "type": "COALESCE",
     "named": false
   },
   {
@@ -4483,7 +3796,31 @@
     "named": false
   },
   {
+    "type": "COMMIT",
+    "named": false
+  },
+  {
+    "type": "COMPUTE",
+    "named": false
+  },
+  {
     "type": "CONSTRAINT",
+    "named": false
+  },
+  {
+    "type": "CONTAINS",
+    "named": false
+  },
+  {
+    "type": "CONTAINSTABLE",
+    "named": false
+  },
+  {
+    "type": "CONTINUE",
+    "named": false
+  },
+  {
+    "type": "CONVERT",
     "named": false
   },
   {
@@ -4495,7 +3832,43 @@
     "named": false
   },
   {
+    "type": "CURRENT",
+    "named": false
+  },
+  {
+    "type": "CURRENT_DATE",
+    "named": false
+  },
+  {
+    "type": "CURRENT_TIME",
+    "named": false
+  },
+  {
+    "type": "CURRENT_TIMESTAMP",
+    "named": false
+  },
+  {
+    "type": "CURRENT_USER",
+    "named": false
+  },
+  {
+    "type": "CURSOR",
+    "named": false
+  },
+  {
     "type": "DATABASE",
+    "named": false
+  },
+  {
+    "type": "DBCC",
+    "named": false
+  },
+  {
+    "type": "DEALLOCATE",
+    "named": false
+  },
+  {
+    "type": "DECLARE",
     "named": false
   },
   {
@@ -4503,11 +3876,39 @@
     "named": false
   },
   {
+    "type": "DENY",
+    "named": false
+  },
+  {
+    "type": "DISK",
+    "named": false
+  },
+  {
+    "type": "DISTINCT",
+    "named": false
+  },
+  {
+    "type": "DISTRIBUTED",
+    "named": false
+  },
+  {
+    "type": "DOUBLE",
+    "named": false
+  },
+  {
     "type": "DROP",
     "named": false
   },
   {
+    "type": "DUMP",
+    "named": false
+  },
+  {
     "type": "EDGE",
+    "named": false
+  },
+  {
+    "type": "ELSE",
     "named": false
   },
   {
@@ -4519,7 +3920,23 @@
     "named": false
   },
   {
+    "type": "ERRLVL",
+    "named": false
+  },
+  {
     "type": "ESCAPE",
+    "named": false
+  },
+  {
+    "type": "EXCEPT",
+    "named": false
+  },
+  {
+    "type": "EXEC",
+    "named": false
+  },
+  {
+    "type": "EXECUTE",
     "named": false
   },
   {
@@ -4527,7 +3944,19 @@
     "named": false
   },
   {
+    "type": "EXIT",
+    "named": false
+  },
+  {
     "type": "EXTERNAL",
+    "named": false
+  },
+  {
+    "type": "FETCH",
+    "named": false
+  },
+  {
+    "type": "FILE",
     "named": false
   },
   {
@@ -4543,11 +3972,31 @@
     "named": false
   },
   {
+    "type": "FIRST",
+    "named": false
+  },
+  {
+    "type": "FN",
+    "named": false
+  },
+  {
+    "type": "FOLLOWING",
+    "named": false
+  },
+  {
     "type": "FOR",
     "named": false
   },
   {
     "type": "FOREIGN",
+    "named": false
+  },
+  {
+    "type": "FREETEXT",
+    "named": false
+  },
+  {
+    "type": "FREETEXTTABLE",
     "named": false
   },
   {
@@ -4567,6 +4016,30 @@
     "named": false
   },
   {
+    "type": "GLOBAL",
+    "named": false
+  },
+  {
+    "type": "GO",
+    "named": false
+  },
+  {
+    "type": "GOTO",
+    "named": false
+  },
+  {
+    "type": "GRANT",
+    "named": false
+  },
+  {
+    "type": "GROUP",
+    "named": false
+  },
+  {
+    "type": "HASH",
+    "named": false
+  },
+  {
     "type": "HAVING",
     "named": false
   },
@@ -4575,11 +4048,31 @@
     "named": false
   },
   {
+    "type": "HOLDLOCK",
+    "named": false
+  },
+  {
     "type": "IDENTITY",
     "named": false
   },
   {
+    "type": "IDENTITYCOL",
+    "named": false
+  },
+  {
+    "type": "IDENTITY_INSERT",
+    "named": false
+  },
+  {
     "type": "IF",
+    "named": false
+  },
+  {
+    "type": "IGNORE",
+    "named": false
+  },
+  {
+    "type": "IIF",
     "named": false
   },
   {
@@ -4603,7 +4096,15 @@
     "named": false
   },
   {
+    "type": "INTERSECT",
+    "named": false
+  },
+  {
     "type": "INTO",
+    "named": false
+  },
+  {
+    "type": "IO",
     "named": false
   },
   {
@@ -4619,6 +4120,10 @@
     "named": false
   },
   {
+    "type": "KILL",
+    "named": false
+  },
+  {
     "type": "LEFT",
     "named": false
   },
@@ -4627,11 +4132,39 @@
     "named": false
   },
   {
-    "type": "LOGIN",
+    "type": "LINENO",
+    "named": false
+  },
+  {
+    "type": "LOAD",
+    "named": false
+  },
+  {
+    "type": "LOCAL_ID_",
     "named": true
   },
   {
+    "type": "LOGIN",
+    "named": false
+  },
+  {
+    "type": "LOOP",
+    "named": false
+  },
+  {
+    "type": "MARK",
+    "named": false
+  },
+  {
     "type": "MASKED",
+    "named": false
+  },
+  {
+    "type": "MERGE",
+    "named": false
+  },
+  {
+    "type": "NATIONAL",
     "named": false
   },
   {
@@ -4651,15 +4184,31 @@
     "named": false
   },
   {
+    "type": "NOLOCK",
+    "named": false
+  },
+  {
     "type": "NONCLUSTERED",
     "named": false
   },
   {
     "type": "NONE",
-    "named": true
+    "named": false
   },
   {
     "type": "NOT",
+    "named": false
+  },
+  {
+    "type": "NULLIF",
+    "named": false
+  },
+  {
+    "type": "NULLS",
+    "named": false
+  },
+  {
+    "type": "OF",
     "named": false
   },
   {
@@ -4667,11 +4216,55 @@
     "named": false
   },
   {
+    "type": "OFFSET",
+    "named": false
+  },
+  {
+    "type": "OFFSETS",
+    "named": false
+  },
+  {
     "type": "ON",
     "named": false
   },
   {
+    "type": "ONLY",
+    "named": false
+  },
+  {
+    "type": "OPEN",
+    "named": false
+  },
+  {
+    "type": "OPENDATASOURCE",
+    "named": false
+  },
+  {
+    "type": "OPENQUERY",
+    "named": false
+  },
+  {
+    "type": "OPENROWSET",
+    "named": false
+  },
+  {
+    "type": "OPENXML",
+    "named": false
+  },
+  {
+    "type": "OPTION",
+    "named": false
+  },
+  {
     "type": "OR",
+    "named": false
+  },
+  {
+    "type": "ORDER",
+    "named": false
+  },
+  {
+    "type": "OUT",
     "named": false
   },
   {
@@ -4680,7 +4273,23 @@
   },
   {
     "type": "OUTPUT",
-    "named": true
+    "named": false
+  },
+  {
+    "type": "OVER",
+    "named": false
+  },
+  {
+    "type": "PARSE",
+    "named": false
+  },
+  {
+    "type": "PARTITION",
+    "named": false
+  },
+  {
+    "type": "PERCENT",
+    "named": false
   },
   {
     "type": "PERIOD",
@@ -4691,8 +4300,16 @@
     "named": false
   },
   {
-    "type": "PLUS",
-    "named": true
+    "type": "PIVOT",
+    "named": false
+  },
+  {
+    "type": "PLAN",
+    "named": false
+  },
+  {
+    "type": "PRECEDING",
+    "named": false
   },
   {
     "type": "PRECISION",
@@ -4700,6 +4317,10 @@
   },
   {
     "type": "PRIMARY",
+    "named": false
+  },
+  {
+    "type": "PRINT",
     "named": false
   },
   {
@@ -4711,19 +4332,71 @@
     "named": false
   },
   {
+    "type": "PROFILE",
+    "named": false
+  },
+  {
+    "type": "PUBLIC",
+    "named": false
+  },
+  {
+    "type": "RAISERROR",
+    "named": false
+  },
+  {
+    "type": "RANGE",
+    "named": false
+  },
+  {
+    "type": "READ",
+    "named": false
+  },
+  {
     "type": "READONLY",
     "named": false
   },
   {
+    "type": "READTEXT",
+    "named": false
+  },
+  {
+    "type": "READUNCOMMITTED",
+    "named": false
+  },
+  {
     "type": "RECOMPILE",
-    "named": true
+    "named": false
+  },
+  {
+    "type": "RECONFIGURE",
+    "named": false
   },
   {
     "type": "REFERENCES",
     "named": false
   },
   {
+    "type": "REMOTE",
+    "named": false
+  },
+  {
     "type": "REPLICATION",
+    "named": false
+  },
+  {
+    "type": "RESPECT",
+    "named": false
+  },
+  {
+    "type": "RESTORE",
+    "named": false
+  },
+  {
+    "type": "RESTRICT",
+    "named": false
+  },
+  {
+    "type": "RESULT",
     "named": false
   },
   {
@@ -4735,7 +4408,27 @@
     "named": false
   },
   {
+    "type": "REVERT",
+    "named": false
+  },
+  {
+    "type": "REVOKE",
+    "named": false
+  },
+  {
     "type": "RIGHT",
+    "named": false
+  },
+  {
+    "type": "ROLLBACK",
+    "named": false
+  },
+  {
+    "type": "ROW",
+    "named": false
+  },
+  {
+    "type": "ROWCOUNT",
     "named": false
   },
   {
@@ -4743,7 +4436,27 @@
     "named": false
   },
   {
+    "type": "ROWLOCK",
+    "named": false
+  },
+  {
+    "type": "ROWS",
+    "named": false
+  },
+  {
+    "type": "RULE",
+    "named": false
+  },
+  {
+    "type": "SAVE",
+    "named": false
+  },
+  {
     "type": "SCHEMA",
+    "named": false
+  },
+  {
+    "type": "SECURITYAUDIT",
     "named": false
   },
   {
@@ -4755,7 +4468,27 @@
     "named": false
   },
   {
+    "type": "SESSION_USER",
+    "named": false
+  },
+  {
     "type": "SET",
+    "named": false
+  },
+  {
+    "type": "SETS",
+    "named": false
+  },
+  {
+    "type": "SETUSER",
+    "named": false
+  },
+  {
+    "type": "SHUTDOWN",
+    "named": false
+  },
+  {
+    "type": "SOME",
     "named": false
   },
   {
@@ -4767,6 +4500,10 @@
     "named": false
   },
   {
+    "type": "STATISTICS",
+    "named": false
+  },
+  {
     "type": "SYNONYM",
     "named": false
   },
@@ -4775,7 +4512,19 @@
     "named": false
   },
   {
+    "type": "SYSTEM_USER",
+    "named": false
+  },
+  {
     "type": "TABLE",
+    "named": false
+  },
+  {
+    "type": "TABLESAMPLE",
+    "named": false
+  },
+  {
+    "type": "TABLOCK",
     "named": false
   },
   {
@@ -4783,7 +4532,59 @@
     "named": false
   },
   {
+    "type": "TEXTSIZE",
+    "named": false
+  },
+  {
+    "type": "THEN",
+    "named": false
+  },
+  {
+    "type": "TIES",
+    "named": false
+  },
+  {
+    "type": "TIME",
+    "named": false
+  },
+  {
+    "type": "TO",
+    "named": false
+  },
+  {
+    "type": "TOP",
+    "named": false
+  },
+  {
+    "type": "TRAN",
+    "named": false
+  },
+  {
+    "type": "TRANSACTION",
+    "named": false
+  },
+  {
     "type": "TRIGGER",
+    "named": false
+  },
+  {
+    "type": "TRUNCATE",
+    "named": false
+  },
+  {
+    "type": "TRY_CAST",
+    "named": false
+  },
+  {
+    "type": "TRY_CONVERT",
+    "named": false
+  },
+  {
+    "type": "TRY_PARSE",
+    "named": false
+  },
+  {
+    "type": "TSEQUAL",
     "named": false
   },
   {
@@ -4791,15 +4592,35 @@
     "named": false
   },
   {
+    "type": "UNBOUNDED",
+    "named": false
+  },
+  {
     "type": "UNDEFINED",
-    "named": true
+    "named": false
+  },
+  {
+    "type": "UNION",
+    "named": false
   },
   {
     "type": "UNIQUE",
     "named": false
   },
   {
+    "type": "UNPIVOT",
+    "named": false
+  },
+  {
     "type": "UPDATE",
+    "named": false
+  },
+  {
+    "type": "UPDATETEXT",
+    "named": false
+  },
+  {
+    "type": "UPDLOCK",
     "named": false
   },
   {
@@ -4808,7 +4629,11 @@
   },
   {
     "type": "USER",
-    "named": true
+    "named": false
+  },
+  {
+    "type": "USING",
+    "named": false
   },
   {
     "type": "VALUE",
@@ -4827,11 +4652,43 @@
     "named": false
   },
   {
+    "type": "WAITFOR",
+    "named": false
+  },
+  {
+    "type": "WHEN",
+    "named": false
+  },
+  {
     "type": "WHERE",
     "named": false
   },
   {
+    "type": "WHILE",
+    "named": false
+  },
+  {
     "type": "WITH",
+    "named": false
+  },
+  {
+    "type": "WITHIN",
+    "named": false
+  },
+  {
+    "type": "WORK",
+    "named": false
+  },
+  {
+    "type": "WRITETEXT",
+    "named": false
+  },
+  {
+    "type": "XML",
+    "named": false
+  },
+  {
+    "type": "ZONE",
     "named": false
   },
   {
@@ -4851,43 +4708,7 @@
     "named": false
   },
   {
-    "type": "app_name_",
-    "named": true
-  },
-  {
-    "type": "applock_mode_",
-    "named": true
-  },
-  {
-    "type": "applock_test_",
-    "named": true
-  },
-  {
-    "type": "approx_count_distinct_",
-    "named": true
-  },
-  {
-    "type": "approx_percentile_cont_",
-    "named": true
-  },
-  {
-    "type": "approx_percentile_disc_",
-    "named": true
-  },
-  {
     "type": "asc_",
-    "named": true
-  },
-  {
-    "type": "assemblyproperty_",
-    "named": true
-  },
-  {
-    "type": "avg_",
-    "named": true
-  },
-  {
-    "type": "bigint_",
     "named": true
   },
   {
@@ -4895,145 +4716,9 @@
     "named": true
   },
   {
-    "type": "binary_",
-    "named": true
-  },
-  {
-    "type": "binary_checksum_",
-    "named": true
-  },
-  {
-    "type": "bit_",
-    "named": true
-  },
-  {
-    "type": "bit_count_",
-    "named": true
-  },
-  {
-    "type": "bit_length_",
-    "named": true
-  },
-  {
-    "type": "cast_",
-    "named": true
-  },
-  {
-    "type": "char_",
-    "named": true
-  },
-  {
-    "type": "checksum_",
-    "named": true
-  },
-  {
-    "type": "checksum_agg_",
-    "named": true
-  },
-  {
-    "type": "col_length_",
-    "named": true
-  },
-  {
-    "type": "col_name_",
-    "named": true
-  },
-  {
-    "type": "collationproperty_",
-    "named": true
-  },
-  {
-    "type": "columnproperty_",
-    "named": true
-  },
-  {
     "type": "comment",
     "named": true,
     "extra": true
-  },
-  {
-    "type": "concat_",
-    "named": true
-  },
-  {
-    "type": "count_",
-    "named": true
-  },
-  {
-    "type": "count_big_",
-    "named": true
-  },
-  {
-    "type": "cume_dist_",
-    "named": true
-  },
-  {
-    "type": "curdate_",
-    "named": true
-  },
-  {
-    "type": "current_date_",
-    "named": true
-  },
-  {
-    "type": "current_time_",
-    "named": true
-  },
-  {
-    "type": "curtime_",
-    "named": true
-  },
-  {
-    "type": "databasepropertyex_",
-    "named": true
-  },
-  {
-    "type": "date_",
-    "named": true
-  },
-  {
-    "type": "datefirst_",
-    "named": true
-  },
-  {
-    "type": "datetime2_",
-    "named": true
-  },
-  {
-    "type": "datetime_",
-    "named": true
-  },
-  {
-    "type": "datetimeoffset_",
-    "named": true
-  },
-  {
-    "type": "dayname_",
-    "named": true
-  },
-  {
-    "type": "dayofmonth_",
-    "named": true
-  },
-  {
-    "type": "dayofweek_",
-    "named": true
-  },
-  {
-    "type": "db_id_",
-    "named": true
-  },
-  {
-    "type": "db_name_",
-    "named": true
-  },
-  {
-    "type": "dbts_",
-    "named": true
-  },
-  {
-    "type": "decimalty_",
-    "named": true
   },
   {
     "type": "default",
@@ -5044,19 +4729,7 @@
     "named": true
   },
   {
-    "type": "dense_rank_",
-    "named": true
-  },
-  {
     "type": "desc_",
-    "named": true
-  },
-  {
-    "type": "distinct_",
-    "named": true
-  },
-  {
-    "type": "dollar_partition_",
     "named": true
   },
   {
@@ -5064,247 +4737,15 @@
     "named": true
   },
   {
-    "type": "file_id_",
+    "type": "float_",
     "named": true
   },
   {
-    "type": "file_idex_",
-    "named": true
-  },
-  {
-    "type": "file_name_",
-    "named": true
-  },
-  {
-    "type": "filegroup_id_",
-    "named": true
-  },
-  {
-    "type": "filegroup_name_",
-    "named": true
-  },
-  {
-    "type": "filegroupproperty_",
-    "named": true
-  },
-  {
-    "type": "fileproperty_",
-    "named": true
-  },
-  {
-    "type": "filepropertyex_",
-    "named": true
-  },
-  {
-    "type": "first_value_",
-    "named": true
-  },
-  {
-    "type": "floatty_",
-    "named": true
-  },
-  {
-    "type": "fulltextcatalogproperty_",
-    "named": true
-  },
-  {
-    "type": "fulltextserviceproperty_",
-    "named": true
-  },
-  {
-    "type": "get_bit_",
-    "named": true
-  },
-  {
-    "type": "get_descendant_",
-    "named": true
-  },
-  {
-    "type": "get_reparented_value_",
-    "named": true
-  },
-  {
-    "type": "getancestor_",
-    "named": true
-  },
-  {
-    "type": "getlevel_",
-    "named": true
-  },
-  {
-    "type": "getroot_",
-    "named": true
-  },
-  {
-    "type": "groupby_",
-    "named": true
-  },
-  {
-    "type": "grouping_",
-    "named": true
-  },
-  {
-    "type": "grouping_id_",
-    "named": true
-  },
-  {
-    "type": "hierachyid_",
-    "named": true
-  },
-  {
-    "type": "hour_",
-    "named": true
-  },
-  {
-    "type": "image_",
-    "named": true
-  },
-  {
-    "type": "indexcol_",
-    "named": true
-  },
-  {
-    "type": "indexkey_property_",
-    "named": true
-  },
-  {
-    "type": "indexproperty_",
-    "named": true
-  },
-  {
-    "type": "int_",
-    "named": true
-  },
-  {
-    "type": "is_descendant_of_",
-    "named": true
-  },
-  {
-    "type": "lag_",
-    "named": true
-  },
-  {
-    "type": "langid_",
-    "named": true
-  },
-  {
-    "type": "language_",
-    "named": true
-  },
-  {
-    "type": "last_value_",
-    "named": true
-  },
-  {
-    "type": "lead_",
-    "named": true
-  },
-  {
-    "type": "left_shift_",
-    "named": true
-  },
-  {
-    "type": "left_shift_operator_",
-    "named": true
-  },
-  {
-    "type": "lock_timeout_",
-    "named": true
-  },
-  {
-    "type": "max_",
-    "named": true
-  },
-  {
-    "type": "max_connections_",
-    "named": true
-  },
-  {
-    "type": "max_precision_",
-    "named": true
-  },
-  {
-    "type": "min_",
-    "named": true
-  },
-  {
-    "type": "minute_",
-    "named": true
-  },
-  {
-    "type": "moneyty_",
-    "named": true
-  },
-  {
-    "type": "monthname_",
-    "named": true
-  },
-  {
-    "type": "nchar_",
-    "named": true
-  },
-  {
-    "type": "nestlevel_",
-    "named": true
-  },
-  {
-    "type": "ntext_",
-    "named": true
-  },
-  {
-    "type": "ntile_",
-    "named": true
+    "type": "local_id",
+    "named": false
   },
   {
     "type": "null_",
-    "named": true
-  },
-  {
-    "type": "numeric_",
-    "named": true
-  },
-  {
-    "type": "nvarchar_",
-    "named": true
-  },
-  {
-    "type": "object_definition_",
-    "named": true
-  },
-  {
-    "type": "object_id_",
-    "named": true
-  },
-  {
-    "type": "object_name_",
-    "named": true
-  },
-  {
-    "type": "object_schema_name_",
-    "named": true
-  },
-  {
-    "type": "objectproperty_",
-    "named": true
-  },
-  {
-    "type": "objectpropertyex_",
-    "named": true
-  },
-  {
-    "type": "octet_length_",
-    "named": true
-  },
-  {
-    "type": "options_",
-    "named": true
-  },
-  {
-    "type": "order_by_",
-    "named": true
-  },
-  {
-    "type": "original_db_name_",
     "named": true
   },
   {
@@ -5312,155 +4753,19 @@
     "named": true
   },
   {
-    "type": "parse_",
+    "type": "pseudo_column",
     "named": true
   },
   {
-    "type": "parsename_",
+    "type": "real_",
     "named": true
   },
   {
-    "type": "percent_rank_",
-    "named": true
-  },
-  {
-    "type": "percentile_cont_",
-    "named": true
-  },
-  {
-    "type": "percentile_disc_",
-    "named": true
-  },
-  {
-    "type": "quarter_",
-    "named": true
-  },
-  {
-    "type": "rank_",
-    "named": true
-  },
-  {
-    "type": "realty_",
-    "named": true
-  },
-  {
-    "type": "remserver_",
-    "named": true
-  },
-  {
-    "type": "right_shift_",
-    "named": true
-  },
-  {
-    "type": "right_shift_operator_",
-    "named": true
-  },
-  {
-    "type": "row_number_",
-    "named": true
-  },
-  {
-    "type": "second_",
-    "named": true
-  },
-  {
-    "type": "servername_",
-    "named": true
-  },
-  {
-    "type": "servicename_",
-    "named": true
-  },
-  {
-    "type": "set_bit_",
-    "named": true
-  },
-  {
-    "type": "smalldatetime_",
-    "named": true
-  },
-  {
-    "type": "smallint_",
-    "named": true
-  },
-  {
-    "type": "smallmoney_",
-    "named": true
-  },
-  {
-    "type": "spid_",
-    "named": true
-  },
-  {
-    "type": "stdev_",
-    "named": true
-  },
-  {
-    "type": "stdevp_",
-    "named": true
-  },
-  {
-    "type": "string_agg_",
-    "named": true
+    "type": "string",
+    "named": false
   },
   {
     "type": "string_lit",
-    "named": true
-  },
-  {
-    "type": "sum_",
-    "named": true
-  },
-  {
-    "type": "tertiary_weights_",
-    "named": true
-  },
-  {
-    "type": "text_",
-    "named": true
-  },
-  {
-    "type": "textsize_",
-    "named": true
-  },
-  {
-    "type": "time_",
-    "named": true
-  },
-  {
-    "type": "tinyint_",
-    "named": true
-  },
-  {
-    "type": "tostring_",
-    "named": true
-  },
-  {
-    "type": "truncate_",
-    "named": true
-  },
-  {
-    "type": "var_",
-    "named": true
-  },
-  {
-    "type": "varbinary_",
-    "named": true
-  },
-  {
-    "type": "varchar_",
-    "named": true
-  },
-  {
-    "type": "varp_",
-    "named": true
-  },
-  {
-    "type": "version_",
-    "named": true
-  },
-  {
-    "type": "week_",
     "named": true
   },
   {

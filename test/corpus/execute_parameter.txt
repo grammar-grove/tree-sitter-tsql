@@ -5,15 +5,16 @@ sp_datatype_info DEFAULT
 ---
 
 (tsql_file
-  (execute_body_batch
-    (func_proc_name_server_database_schema
-      (func_proc_name_database_schema
-        (func_proc_name_schema
-          (id_))))
-    (execute_statement_arg
-      (execute_statement_arg_unnamed
-        (execute_parameter
-          (default))))))
+  (batch
+    (execute_body_batch
+      (func_proc_name_server_database_schema
+        (func_proc_name_database_schema
+          (func_proc_name_schema
+            (id_))))
+      (execute_statement_arg
+        (execute_statement_arg_unnamed
+          (execute_parameter
+            (default)))))))
 
 =====================================
 Execute Parameter id_
@@ -22,15 +23,17 @@ sp_help @objname=spt_monitor
 ---
 
 (tsql_file
-  (execute_body_batch
-    (func_proc_name_server_database_schema
-      (func_proc_name_database_schema
-        (func_proc_name_schema
-          (id_))))
-    (execute_statement_arg
-      (execute_statement_arg_named
-        (execute_parameter
-          (id_))))))
+  (batch
+    (execute_body_batch
+      (func_proc_name_server_database_schema
+        (func_proc_name_database_schema
+          (func_proc_name_schema
+            (id_))))
+      (execute_statement_arg
+        (execute_statement_arg_named
+          (LOCAL_ID_)
+          (execute_parameter
+            (id_)))))))
 
 =====================================
 Execute Parameter LOCAL_ID NEEDS EXEC
@@ -51,6 +54,7 @@ EXEC sp_help @objname=@foo;
                   (id_))))
             (execute_statement_arg
               (execute_statement_arg_named
+                (LOCAL_ID_)
                 (execute_parameter
                   (LOCAL_ID_))))))))))
 
@@ -74,9 +78,12 @@ EXEC dbo.foo @foo='spt_monitor', @baz=@quux OUT;
                   (id_))))
             (execute_statement_arg
               (execute_statement_arg_named
+                (LOCAL_ID_)
                 (execute_parameter
-                  (constant)))
+                  (constant
+                    (string_lit))))
               (execute_statement_arg_named
+                (LOCAL_ID_)
                 (execute_parameter
                   (LOCAL_ID_)
                   (OUTPUT))))))))))
@@ -101,9 +108,12 @@ EXEC dbo.foo @foo='spt_monitor', @baz=@quux OUTPUT;
                   (id_))))
             (execute_statement_arg
               (execute_statement_arg_named
+                (LOCAL_ID_)
                 (execute_parameter
-                  (constant)))
+                  (constant
+                    (string_lit))))
               (execute_statement_arg_named
+                (LOCAL_ID_)
                 (execute_parameter
                   (LOCAL_ID_)
                   (OUTPUT))))))))))
@@ -127,5 +137,6 @@ EXEC sp_help @objname=NULL;
                   (id_))))
             (execute_statement_arg
               (execute_statement_arg_named
+                (LOCAL_ID_)
                 (execute_parameter
                   (null_))))))))))

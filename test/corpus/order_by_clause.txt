@@ -18,14 +18,14 @@ select RANK() OVER (ORDER BY foo)
                     (expression_elem
                       (expression
                         (function_call
-                          (ranking_windowed_function
-                            (rank_)
-                            (over_clause
-                              (order_by_clause
-                                (order_by_expression
-                                  (expression
-                                    (full_column_name
-                                      (id_))))))))))))))))))))
+                          (object_name
+                            (id_))
+                          (over_clause
+                            (order_by_clause
+                              (order_by_expression
+                                (expression
+                                  (full_column_name
+                                    (id_)))))))))))))))))))
 
 =================================================
 over_by_clause multi
@@ -47,24 +47,24 @@ select RANK() OVER (ORDER BY foo asc,bar desc,baz)
                     (expression_elem
                       (expression
                         (function_call
-                          (ranking_windowed_function
-                            (rank_)
-                            (over_clause
-                              (order_by_clause
-                                (order_by_expression
-                                  (expression
-                                    (full_column_name
-                                      (id_)))
-                                  (asc_))
-                                (order_by_expression
-                                  (expression
-                                    (full_column_name
-                                      (id_)))
-                                  (desc_))
-                                (order_by_expression
-                                  (expression
-                                    (full_column_name
-                                      (id_))))))))))))))))))))
+                          (object_name
+                            (id_))
+                          (over_clause
+                            (order_by_clause
+                              (order_by_expression
+                                (expression
+                                  (full_column_name
+                                    (id_)))
+                                (asc_))
+                              (order_by_expression
+                                (expression
+                                  (full_column_name
+                                    (id_)))
+                                (desc_))
+                              (order_by_expression
+                                (expression
+                                  (full_column_name
+                                    (id_)))))))))))))))))))
 
 =================================================
 over_by_clause COLLATE
@@ -87,11 +87,12 @@ FROM foo.baz.bar;
                     (expression_elem
                       (expression
                         (function_call
-                          (ranking_windowed_function
-                            (rank_)
-                            (over_clause
-                              (order_by_clause
-                                (order_by_expression
+                          (object_name
+                            (id_))
+                          (over_clause
+                            (order_by_clause
+                              (order_by_expression
+                                (expression
                                   (expression
                                     (full_column_name
                                       (id_)))

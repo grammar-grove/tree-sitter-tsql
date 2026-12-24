@@ -18,12 +18,12 @@ SELECT RANK() OVER (ROWS UNBOUNDED PRECEDING)
                     (expression_elem
                       (expression
                         (function_call
-                          (ranking_windowed_function
-                            (rank_)
-                            (over_clause
-                              (row_or_range_clause
-                                (window_frame_extent
-                                  (window_frame_preceding))))))))))))))))))
+                          (object_name
+                            (id_))
+                          (over_clause
+                            (row_or_range_clause
+                              (window_frame_extent
+                                (window_frame_preceding)))))))))))))))))
 
 =====================================
 Window Frame Preceding Decimal
@@ -45,12 +45,13 @@ SELECT RANK() OVER (ROWS 10 PRECEDING)
                     (expression_elem
                       (expression
                         (function_call
-                          (ranking_windowed_function
-                            (rank_)
-                            (over_clause
-                              (row_or_range_clause
-                                (window_frame_extent
-                                  (window_frame_preceding))))))))))))))))))
+                          (object_name
+                            (id_))
+                          (over_clause
+                            (row_or_range_clause
+                              (window_frame_extent
+                                (window_frame_preceding
+                                  (decimal_))))))))))))))))))
 
 =====================================
 Window Frame Preceding CURRENT
@@ -72,9 +73,9 @@ SELECT RANK() OVER (ROWS CURRENT ROW)
                     (expression_elem
                       (expression
                         (function_call
-                          (ranking_windowed_function
-                            (rank_)
-                            (over_clause
-                              (row_or_range_clause
-                                (window_frame_extent
-                                  (window_frame_preceding))))))))))))))))))
+                          (object_name
+                            (id_))
+                          (over_clause
+                            (row_or_range_clause
+                              (window_frame_extent
+                                (window_frame_preceding)))))))))))))))))

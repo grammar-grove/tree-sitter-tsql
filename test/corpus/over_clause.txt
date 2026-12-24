@@ -18,9 +18,9 @@ select RANK() OVER ()
                     (expression_elem
                       (expression
                         (function_call
-                          (ranking_windowed_function
-                            (rank_)
-                            (over_clause)))))))))))))))
+                          (object_name
+                            (id_))
+                          (over_clause))))))))))))))
 
 =================================================
 over_clause partition
@@ -42,17 +42,17 @@ select RANK() OVER (PARTITION BY foo, baz)
                     (expression_elem
                       (expression
                         (function_call
-                          (ranking_windowed_function
-                            (rank_)
-                            (over_clause
-                              (partition_by_clause
-                                (expression_list_
-                                  (expression
-                                    (full_column_name
-                                      (id_)))
-                                  (expression
-                                    (full_column_name
-                                      (id_))))))))))))))))))))
+                          (object_name
+                            (id_))
+                          (over_clause
+                            (partition_by_clause
+                              (expression_list_
+                                (expression
+                                  (full_column_name
+                                    (id_)))
+                                (expression
+                                  (full_column_name
+                                    (id_)))))))))))))))))))
 
 =================================================
 over_clause order by
@@ -74,14 +74,14 @@ select RANK() OVER (ORDER BY foo)
                     (expression_elem
                       (expression
                         (function_call
-                          (ranking_windowed_function
-                            (rank_)
-                            (over_clause
-                              (order_by_clause
-                                (order_by_expression
-                                  (expression
-                                    (full_column_name
-                                      (id_))))))))))))))))))))
+                          (object_name
+                            (id_))
+                          (over_clause
+                            (order_by_clause
+                              (order_by_expression
+                                (expression
+                                  (full_column_name
+                                    (id_)))))))))))))))))))
 
 =================================================
 over_clause row_or_range_clause
@@ -103,9 +103,9 @@ select RANK() OVER (ROWS UNBOUNDED PRECEDING)
                     (expression_elem
                       (expression
                         (function_call
-                          (ranking_windowed_function
-                            (rank_)
-                            (over_clause
-                              (row_or_range_clause
-                                (window_frame_extent
-                                  (window_frame_preceding))))))))))))))))))
+                          (object_name
+                            (id_))
+                          (over_clause
+                            (row_or_range_clause
+                              (window_frame_extent
+                                (window_frame_preceding)))))))))))))))))

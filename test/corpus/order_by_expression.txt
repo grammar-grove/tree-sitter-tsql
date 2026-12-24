@@ -18,14 +18,14 @@ select RANK() over (order by foo)
                     (expression_elem
                       (expression
                         (function_call
-                          (ranking_windowed_function
-                            (rank_)
-                            (over_clause
-                              (order_by_clause
-                                (order_by_expression
-                                  (expression
-                                    (full_column_name
-                                      (id_))))))))))))))))))))
+                          (object_name
+                            (id_))
+                          (over_clause
+                            (order_by_clause
+                              (order_by_expression
+                                (expression
+                                  (full_column_name
+                                    (id_)))))))))))))))))))
 
 =================================================
 order_by_expression asc
@@ -47,15 +47,15 @@ select RANK() over (order by foo asc)
                     (expression_elem
                       (expression
                         (function_call
-                          (ranking_windowed_function
-                            (rank_)
-                            (over_clause
-                              (order_by_clause
-                                (order_by_expression
-                                  (expression
-                                    (full_column_name
-                                      (id_)))
-                                  (asc_))))))))))))))))))
+                          (object_name
+                            (id_))
+                          (over_clause
+                            (order_by_clause
+                              (order_by_expression
+                                (expression
+                                  (full_column_name
+                                    (id_)))
+                                (asc_)))))))))))))))))
 
 =================================================
 order_by_expression desc
@@ -77,12 +77,12 @@ select RANK() over (order by foo desc)
                     (expression_elem
                       (expression
                         (function_call
-                          (ranking_windowed_function
-                            (rank_)
-                            (over_clause
-                              (order_by_clause
-                                (order_by_expression
-                                  (expression
-                                    (full_column_name
-                                      (id_)))
-                                  (desc_))))))))))))))))))
+                          (object_name
+                            (id_))
+                          (over_clause
+                            (order_by_clause
+                              (order_by_expression
+                                (expression
+                                  (full_column_name
+                                    (id_)))
+                                (desc_)))))))))))))))))

@@ -3,6 +3,7 @@ udt_elem dot method
 =====================================
 Select foo.bar(@baz)
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -26,6 +27,7 @@ udt_elem dot method full
 =====================================
 Select foo::bar(@baz) as quux
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -53,6 +55,7 @@ udt_elem dot method opt
 =====================================
 Select foo::bar as quux
 ---
+
 (tsql_file
   (batch
     (sql_clauses

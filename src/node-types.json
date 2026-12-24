@@ -2545,6 +2545,10 @@
       "required": false,
       "types": [
         {
+          "type": "delimited_name",
+          "named": true
+        },
+        {
           "type": "keyword",
           "named": true
         }
@@ -4307,6 +4311,10 @@
     "named": false
   },
   {
+    "type": "\"",
+    "named": false
+  },
+  {
     "type": "$",
     "named": false
   },
@@ -4827,6 +4835,14 @@
     "named": false
   },
   {
+    "type": "[",
+    "named": false
+  },
+  {
+    "type": "]",
+    "named": false
+  },
+  {
     "type": "^",
     "named": false
   },
@@ -5021,6 +5037,10 @@
   },
   {
     "type": "default",
+    "named": true
+  },
+  {
+    "type": "delimited_name",
     "named": true
   },
   {

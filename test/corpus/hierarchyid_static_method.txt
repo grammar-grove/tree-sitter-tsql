@@ -4,6 +4,7 @@ HIERARCHYID Static Method GetRoot
 SELECT HIERARCHYID::GetRoot()
 FROM FOO
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -33,6 +34,7 @@ HIERARCHYID Static Method Parse
 SELECT HIERARCHYID::Parse(bar)
 FROM FOO
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -98,6 +100,7 @@ HIERARCHYID Static Method GetLevel
 SELECT foo.GetLevel()
 FROM BAZ
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -127,6 +130,7 @@ HIERARCHYID Static Method IsDescendantOf
 SELECT foo.IsDescendantOf(bar)
 FROM BAZ
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -159,6 +163,7 @@ HIERARCHYID Static Method ToString
 SELECT foo.ToString()
 FROM BAZ
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -188,6 +193,7 @@ HIERARCHYID Static Method GetReparentedValue
 SELECT foo.GetReparentedValue(oldroot, newroot)
 FROM BAZ
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -223,6 +229,7 @@ HIERARCHYID Static Method GetDescendant
 SELECT foo.GetDescendant(foo, bar)
 FROM BAZ
 ---
+
 (tsql_file
   (batch
     (sql_clauses

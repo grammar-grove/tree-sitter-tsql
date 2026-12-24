@@ -3,6 +3,7 @@ Ranking Windowed Function Rank
 =================================================
 select RANK() OVER (ORDER BY foo)
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -31,6 +32,7 @@ Ranking Windowed Function Dense Rank
 =================================================
 select DENSE_RANK() OVER (ORDER BY foo)
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -59,6 +61,7 @@ Ranking Windowed Function Row Number
 =================================================
 select ROW_NUMBER() OVER (ORDER BY foo)
 ---
+
 (tsql_file
   (batch
     (sql_clauses

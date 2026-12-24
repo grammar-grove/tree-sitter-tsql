@@ -3,6 +3,7 @@ Simple Select fields from single shortname table
 =================================================
 select Id,[Type] FROM PostTypes
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -22,7 +23,8 @@ select Id,[Type] FROM PostTypes
                     (expression_elem
                       (expression
                         (full_column_name
-                          (id_))))))
+                          (id_
+                            (delimited_name)))))))
                 (table_sources
                   (table_source
                     (table_source_item

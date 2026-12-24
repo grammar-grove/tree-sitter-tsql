@@ -1,6 +1,6 @@
 {
   "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
-  "name": "TSQL",
+  "name": "tsql",
   "rules": {
     "tsql_file": {
       "type": "CHOICE",
@@ -13686,7 +13686,7 @@
         "value": "[0-9]+"
       }
     },
-    "id_": {
+    "_name": {
       "type": "CHOICE",
       "members": [
         {
@@ -13698,18 +13698,57 @@
           }
         },
         {
-          "type": "TOKEN",
-          "content": {
-            "type": "PATTERN",
-            "value": "\\[([^\\]]|\\]\\])+\\]"
-          }
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "["
+            },
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_bracket_name"
+              },
+              "named": true,
+              "value": "delimited_name"
+            },
+            {
+              "type": "STRING",
+              "value": "]"
+            }
+          ]
         },
         {
-          "type": "TOKEN",
-          "content": {
-            "type": "PATTERN",
-            "value": "\"([^\"]|\"\")+\""
-          }
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "\""
+            },
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_quoted_name"
+              },
+              "named": true,
+              "value": "delimited_name"
+            },
+            {
+              "type": "STRING",
+              "value": "\""
+            }
+          ]
+        }
+      ]
+    },
+    "id_": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_name"
         },
         {
           "type": "SYMBOL",
@@ -13755,31 +13794,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "TOKEN",
-                "content": {
-                  "type": "PATTERN",
-                  "value": "[\\p{L}_#][\\p{L}\\p{N}_#$@]*",
-                  "flags": "u"
-                }
-              },
-              {
-                "type": "TOKEN",
-                "content": {
-                  "type": "PATTERN",
-                  "value": "\\[([^\\]]|\\]\\])+\\]"
-                }
-              },
-              {
-                "type": "TOKEN",
-                "content": {
-                  "type": "PATTERN",
-                  "value": "\"([^\"]|\"\")+\""
-                }
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "_name"
           },
           "named": true,
           "value": "id_"
@@ -13792,31 +13808,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "TOKEN",
-                "content": {
-                  "type": "PATTERN",
-                  "value": "[\\p{L}_#][\\p{L}\\p{N}_#$@]*",
-                  "flags": "u"
-                }
-              },
-              {
-                "type": "TOKEN",
-                "content": {
-                  "type": "PATTERN",
-                  "value": "\\[([^\\]]|\\]\\])+\\]"
-                }
-              },
-              {
-                "type": "TOKEN",
-                "content": {
-                  "type": "PATTERN",
-                  "value": "\"([^\"]|\"\")+\""
-                }
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "_name"
           },
           "named": true,
           "value": "id_"
@@ -13896,6 +13889,18 @@
     {
       "type": "SYMBOL",
       "name": "comment"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_bracket_name"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_quoted_name"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_error_sentinel"
     }
   ],
   "inline": [],

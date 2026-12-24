@@ -3,6 +3,7 @@ Select List Elem Asterisk
 =================================================
 select * from PostTypes
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -26,6 +27,7 @@ Select List Elem UDT Elem
 =================================================
 select foo.bar(@baz,@quux)
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -51,6 +53,7 @@ Select List Elem LocalID Expr
 =================================================
 select @foo=baz
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -72,6 +75,7 @@ Select List Elem expression_elem
 =================================================
 select 3
 ---
+
 (tsql_file
   (batch
     (sql_clauses

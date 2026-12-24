@@ -3,6 +3,7 @@ Dollar partition simple
 =================================================
 SELECT $PARTITION.foo(10);
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -30,6 +31,7 @@ Dollar partition full
 =================================================
 SELECT AdventureWorks.$PARTITION.foo(10);
 ---
+
 (tsql_file
   (batch
     (sql_clauses

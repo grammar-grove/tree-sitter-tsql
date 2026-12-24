@@ -3,6 +3,7 @@ Execute Parameter Default
 =====================================
 sp_datatype_info DEFAULT
 ---
+
 (tsql_file
   (execute_body_batch
     (func_proc_name_server_database_schema
@@ -19,6 +20,7 @@ Execute Parameter id_
 =====================================
 sp_help @objname=spt_monitor
 ---
+
 (tsql_file
   (execute_body_batch
     (func_proc_name_server_database_schema
@@ -35,6 +37,7 @@ Execute Parameter LOCAL_ID NEEDS EXEC
 =====================================
 EXEC sp_help @objname=@foo;
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -56,6 +59,7 @@ Execute Parameter Out NEEDS EXEC
 =====================================
 EXEC dbo.foo @foo='spt_monitor', @baz=@quux OUT;
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -77,12 +81,12 @@ EXEC dbo.foo @foo='spt_monitor', @baz=@quux OUT;
                   (LOCAL_ID_)
                   (OUTPUT))))))))))
 
-
 =====================================
 Execute Parameter Output NEEDS EXEC
 =====================================
 EXEC dbo.foo @foo='spt_monitor', @baz=@quux OUTPUT;
 ---
+
 (tsql_file
   (batch
     (sql_clauses

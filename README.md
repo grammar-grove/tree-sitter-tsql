@@ -21,6 +21,8 @@ The grammar covers a subset of T-SQL: `SELECT` (joins, `WHERE`, `GROUP BY`, `HAV
 A view, procedure or function body is one `body` node that runs to the next `GO` or the end of the file, as the batch
 does in SQL Server. The statements inside it are not parsed. Block comments nest.
 
+A `[...]` or `"..."` name is an `id_` with a `delimited_name` child holding the text between the delimiters.
+
 ## Use
 
 This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which

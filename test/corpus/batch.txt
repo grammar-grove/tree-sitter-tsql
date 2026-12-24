@@ -7,9 +7,13 @@ go
 ---
 
 (tsql_file
-  (batch (go_statement))
-  (batch (go_statement (integer)))
-  (batch (go_statement)))
+  (batch
+    (go_statement))
+  (batch
+    (go_statement
+      (integer)))
+  (batch
+    (go_statement)))
 
 =====================================
 Simple Select Batch No Execute Body Batch clause
@@ -20,6 +24,7 @@ SELECT id FROM [PostTypes]
 GO 1
 GO 2
 ----
+
 (tsql_file
   (batch
     (go_statement))
@@ -46,7 +51,8 @@ GO 2
                   (table_source
                     (table_source_item
                       (full_table_name
-                        (id_)))))))))))
+                        (id_
+                          (delimited_name))))))))))))
     (sql_clauses
       (dml_clause
         (select_statement_standalone
@@ -64,7 +70,8 @@ GO 2
                   (table_source
                     (table_source_item
                       (full_table_name
-                        (id_)))))))))))
+                        (id_
+                          (delimited_name))))))))))))
     (go_statement
       (integer))
     (go_statement
@@ -76,6 +83,7 @@ execute_body_batch named params
 StackOverflowTiny.dbo.sp_autostats @tblname = 'dbo.PostTypes', @flagc = 'ON'
 GO
 ---
+
 (tsql_file
   (batch
     (execute_body_batch

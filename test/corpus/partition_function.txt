@@ -19,7 +19,8 @@ SELECT [StackOverflowTiny].$PARTITION.RangePF1 (10);
                       (expression
                         (function_call
                           (partition_function
-                            (id_)
+                            (id_
+                              (delimited_name))
                             (dollar_partition_)
                             (id_)
                             (expression

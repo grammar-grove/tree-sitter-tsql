@@ -4,6 +4,7 @@ execute_options
 
 EXECUTE sp_help WITH RECOMPILE, RESULT SETS UNDEFINED
 ---
+
 (tsql_file
   (batch
     (sql_clauses

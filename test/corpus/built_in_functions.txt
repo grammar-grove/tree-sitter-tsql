@@ -3,6 +3,7 @@ builtin APP_NAME
 =================================================
 SELECT APP_NAME()
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -25,6 +26,7 @@ builtin APPLOCK_MODE()
 =================================================
 SELECT APPLOCK_MODE('public','Form1','Transaction')
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -98,6 +100,7 @@ builtin ASSEMBLYPROPERTY()
 =================================================
 SELECT ASSEMBLYPROPERTY ('HelloWorld' , 'PublicKey');
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -128,6 +131,7 @@ builtin COL_LENGTH()
 =================================================
 SELECT COL_LENGTH ('t1', 'c1');
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -158,6 +162,7 @@ builtin COL_NAME()
 =================================================
 SELECT COL_NAME(1029578706, 1);
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -188,6 +193,7 @@ builtin COLUMNPROPERTY()
 =================================================
 SELECT COLUMNPROPERTY(1029578706, 'Type', 'PRECISION');
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -222,6 +228,7 @@ builtin DATABASEPROPERTYEX()
 =================================================
 SELECT DATABASEPROPERTYEX('AdventureWorks2022', 'IsAutoShrink');
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -253,6 +260,7 @@ builtin DB_ID()
 SELECT DB_ID();
 SELECT DB_ID('AdventureWorks2022');
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -294,6 +302,7 @@ builtin DB_NAME()
 SELECT DB_NAME();
 SELECT DB_NAME(3);
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -334,6 +343,7 @@ builtin FILE_ID()
 =================================================
 SELECT FILE_ID('AdventureWorks2022_Data');
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -360,6 +370,7 @@ builtin FILE_IDEX()
 =================================================
 SELECT FILE_IDEX('AdventureWorks2022_Data');
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -386,6 +397,7 @@ builtin FILE_NAME()
 =================================================
 SELECT FILE_NAME(1);
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -412,6 +424,7 @@ builtin FILEGROUP_ID()
 =================================================
 SELECT FILEGROUP_ID('PRIMARY');
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -438,6 +451,7 @@ builtin FILEGROUP_NAME()
 =================================================
 SELECT FILEGROUP_NAME(1);
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -464,6 +478,7 @@ builtin FILEGROUPPROPERTY()
 =================================================
 SELECT FILEGROUPPROPERTY('PRIMARY', 'IsDefault');
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -494,6 +509,7 @@ builtin FILEPROPERTY()
 =================================================
 SELECT FILEPROPERTY('AdventureWorks2022_Data', 'IsPrimaryFile');
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -517,13 +533,14 @@ SELECT FILEPROPERTY('AdventureWorks2022_Data', 'IsPrimaryFile');
                             (expression
                               (primitive_expression
                                 (primitive_constant
-                                (string_lit))))))))))))))))))
+                                  (string_lit))))))))))))))))))
 
 =================================================
 builtin FILEPROPERTYEX()
 =================================================
 SELECT FILEPROPERTYEX(name, 'IsPageBlob');
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -548,12 +565,12 @@ SELECT FILEPROPERTYEX(name, 'IsPageBlob');
                                 (primitive_constant
                                   (string_lit))))))))))))))))))
 
-
 =================================================
 builtin FULLTEXTCATALOGPROPERTY()
 =================================================
 SELECT FULLTEXTCATALOGPROPERTY('Cat_Desc', 'ItemCount');
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -584,6 +601,7 @@ builtin FULLTEXTSERVICEPROPERTY()
 =================================================
 SELECT FULLTEXTSERVICEPROPERTY('VerifySignature');
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -610,6 +628,7 @@ builtin INDEX_COL()
 =================================================
 SELECT INDEX_COL(N'AdventureWorks2022.Sales.SalesOrderDetail', 1,1);
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -644,6 +663,7 @@ builtin INDEXKEY_PROPERTY()
 =================================================
 SELECT INDEXKEY_PROPERTY(1,1,1,'ColumnId');
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -682,6 +702,7 @@ builtin INDEXPROPERTY()
 =================================================
 SELECT INDEXPROPERTY(1,'PK_FOO','IsClustered');
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -716,6 +737,7 @@ builtin NEXT VALUE FOR()
 =================================================
 SELECT NEXT VALUE FOR Test.CountBy;
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -741,6 +763,7 @@ builtin OBJECT_DEFINITION()
 =================================================
 SELECT OBJECT_DEFINITION(1);
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -767,6 +790,7 @@ builtin OBJECT_ID()
 =================================================
 SELECT OBJECT_ID('dbo.foo', 'U');
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -797,6 +821,7 @@ builtin OBJECT_NAME()
 =================================================
 SELECT OBJECT_NAME(1,1);
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -827,6 +852,7 @@ builtin OBJECT_SCHEMA_NAME()
 =================================================
 SELECT OBJECT_SCHEMA_NAME(1,1);
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -857,6 +883,7 @@ builtin OBJECTPROPERTY()
 =================================================
 SELECT OBJECT_SCHEMA_NAME(1,'IsAnsiNullsOn');
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -887,6 +914,7 @@ builtin OBJECTPROPERTYEX()
 =================================================
 SELECT OBJECTPROPERTYEX(1,'IsAnsiNullsOn');
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -917,6 +945,7 @@ builtin ORIGINAL_DB_NAME()
 =================================================
 SELECT ORIGINAL_DB_NAME();
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -939,6 +968,7 @@ builtin PARSENAME()
 =================================================
 SELECT PARSENAME('foo', 1);
 ---
+
 (tsql_file
   (batch
     (sql_clauses

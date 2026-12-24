@@ -45,8 +45,10 @@ GO
   (batch
     (create_procedure
       (object_name
-        (id_)
-        (id_))
+        (id_
+          (delimited_name))
+        (id_
+          (delimited_name)))
       (parameter
         (LOCAL_ID_)
         (type_name

@@ -3,6 +3,7 @@ Primitive Expression DEFAULT
 =================================================
 select DEFAULT
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -24,6 +25,7 @@ Primitive Expression NULL
 =================================================
 select NULL
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -40,12 +42,12 @@ select NULL
                         (primitive_expression
                           (null_))))))))))))))
 
-
 =================================================
 Primitive Expression LOCAL
 =================================================
 select @foo
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -67,6 +69,7 @@ Primitive Expression Constant
 =================================================
 select 'foo'
 ---
+
 (tsql_file
   (batch
     (sql_clauses

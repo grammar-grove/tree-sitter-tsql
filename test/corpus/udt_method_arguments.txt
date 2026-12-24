@@ -3,6 +3,7 @@ udt_method_arguments
 =====================================
 Select PointColumn.GetDistance(@refPoint, N'baz')
 ---
+
 (tsql_file
   (batch
     (sql_clauses

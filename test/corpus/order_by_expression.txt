@@ -3,6 +3,7 @@ order_by_expression simple
 =================================================
 select RANK() over (order by foo)
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -31,6 +32,7 @@ order_by_expression asc
 =================================================
 select RANK() over (order by foo asc)
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -60,6 +62,7 @@ order_by_expression desc
 =================================================
 select RANK() over (order by foo desc)
 ---
+
 (tsql_file
   (batch
     (sql_clauses

@@ -3,6 +3,7 @@ as_column_alias Sans
 =================================================
 select id foo FROM PostTypes
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -32,6 +33,7 @@ as_column_alias Full
 =================================================
 select id as foo FROM PostTypes
 ---
+
 (tsql_file
   (batch
     (sql_clauses

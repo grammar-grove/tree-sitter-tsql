@@ -3,6 +3,7 @@ expression_elem expressionAs
 =================================================
 select [foo] as baz
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -17,7 +18,8 @@ select [foo] as baz
                     (expression_elem
                       (expression
                         (full_column_name
-                          (id_)))
+                          (id_
+                            (delimited_name))))
                       (as_column_alias
                         (as)
                         (column_alias
@@ -28,6 +30,7 @@ expression_elem leftAlias
 =================================================
 select foo = Type from PostTypes
 ---
+
 (tsql_file
   (batch
     (sql_clauses

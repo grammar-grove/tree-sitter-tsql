@@ -3,6 +3,7 @@ Primitive Constant String Lit
 =================================================
 select 'foo'
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -20,12 +21,12 @@ select 'foo'
                           (primitive_constant
                             (string_lit)))))))))))))))
 
-
 =================================================
 Primitive Constant Binary
 =================================================
 select 0x123456789DEADBEEF
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -48,6 +49,7 @@ Primitive Constant Decimal
 =================================================
 select 10
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -65,12 +67,12 @@ select 10
                           (primitive_constant
                             (decimal_)))))))))))))))
 
-
 =================================================
 Primitive Constant REAL simple
 =================================================
 select 1e+2
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -93,6 +95,7 @@ Primitive Constant REAL dec_dot_dec
 =================================================
 select 1.23e+2
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -115,6 +118,7 @@ Primitive Constant Money
 =================================================
 select $+3.0
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -138,6 +142,7 @@ Primitive Constant Parameter
 =================================================
 select ?
 ---
+
 (tsql_file
   (batch
     (sql_clauses

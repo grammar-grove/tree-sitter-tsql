@@ -3,6 +3,7 @@ Execute Stmt Arg Full Named
 =====================================
 sp_configure @configname='default language', @configvalue=0
 ---
+
 (tsql_file
   (execute_body_batch
     (func_proc_name_server_database_schema
@@ -23,6 +24,7 @@ Execute Stmt Arg Mixed Named Continue
 =====================================
 sp_configure 'default language', @configvalue=0
 ---
+
 (tsql_file
   (execute_body_batch
     (func_proc_name_server_database_schema
@@ -43,6 +45,7 @@ Execute Stmt Arg Unnamed
 =====================================
 sp_configure 'default language', 0
 ---
+
 (tsql_file
   (execute_body_batch
     (func_proc_name_server_database_schema

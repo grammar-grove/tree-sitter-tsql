@@ -3,6 +3,7 @@ column_alias id_
 =================================================
 select id [foo] from PostTypes
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -20,7 +21,8 @@ select id [foo] from PostTypes
                           (id_)))
                       (as_column_alias
                         (column_alias
-                          (id_))))))
+                          (id_
+                            (delimited_name)))))))
                 (table_sources
                   (table_source
                     (table_source_item
@@ -32,6 +34,7 @@ column_alias string lit
 =================================================
 select id N'baz' from PostTypes
 ---
+
 (tsql_file
   (batch
     (sql_clauses

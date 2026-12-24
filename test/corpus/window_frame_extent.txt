@@ -38,9 +38,12 @@ FROM [StackOverflowTiny].[dbo].[LinkTypes]
                   (table_source
                     (table_source_item
                       (full_table_name
-                        (id_)
-                        (id_)
-                        (id_)))))))))))))
+                        (id_
+                          (delimited_name))
+                        (id_
+                          (delimited_name))
+                        (id_
+                          (delimited_name))))))))))))))
 
 =================================================
 Window Frame Extent BETWEEN
@@ -90,6 +93,9 @@ FROM [StackOverflowTiny].[dbo].[PostTypes]
                   (table_source
                     (table_source_item
                       (full_table_name
-                        (id_)
-                        (id_)
-                        (id_)))))))))))))
+                        (id_
+                          (delimited_name))
+                        (id_
+                          (delimited_name))
+                        (id_
+                          (delimited_name))))))))))))))

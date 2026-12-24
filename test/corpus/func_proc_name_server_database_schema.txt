@@ -7,8 +7,10 @@ Full 4 Part Linked Server Func Proc
 (tsql_file
   (execute_body_batch
     (func_proc_name_server_database_schema
-      (id_)
-      (id_)
+      (id_
+        (delimited_name))
+      (id_
+        (delimited_name))
       (id_)
       (id_))
     (execute_statement_arg
@@ -21,11 +23,13 @@ Full 4 Part Linked Server Func Proc
 =====================================
 [AdventureWorks].dbo.sp_autostats @tblname = 'BuildVersion'
 ---
+
 (tsql_file
   (execute_body_batch
     (func_proc_name_server_database_schema
       (func_proc_name_database_schema
-        (id_)
+        (id_
+          (delimited_name))
         (id_)
         (id_)))
     (execute_statement_arg
@@ -38,6 +42,7 @@ Full 4 Part Linked Server Func Proc
 =====================================
 dbo.sp_autostats @tblname = 'BuildVersion'
 ---
+
 (tsql_file
   (execute_body_batch
     (func_proc_name_server_database_schema
@@ -55,6 +60,7 @@ dbo.sp_autostats @tblname = 'BuildVersion'
 =====================================
 sp_autostats @tblname = 'BuildVersion'
 ---
+
 (tsql_file
   (execute_body_batch
     (func_proc_name_server_database_schema

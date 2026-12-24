@@ -59,12 +59,14 @@ SELECT a, [Order Details 2], "quoted name", ñame FROM [a]]b]
                     (expression_elem
                       (expression
                         (full_column_name
-                          (id_)))))
+                          (id_
+                            (delimited_name))))))
                   (select_list_elem
                     (expression_elem
                       (expression
                         (full_column_name
-                          (id_)))))
+                          (id_
+                            (delimited_name))))))
                   (select_list_elem
                     (expression_elem
                       (expression
@@ -74,7 +76,8 @@ SELECT a, [Order Details 2], "quoted name", ñame FROM [a]]b]
                   (table_source
                     (table_source_item
                       (full_table_name
-                        (id_)))))))))))))
+                        (id_
+                          (delimited_name))))))))))))))
 
 =====================================
 Session options and use before a procedure
@@ -94,7 +97,8 @@ GO
     (sql_clauses
       (another_statement
         (use_statement
-          (id_))))
+          (id_
+            (delimited_name)))))
     (go_statement))
   (batch
     (sql_clauses
@@ -190,3 +194,49 @@ SELECT c
                       (expression
                         (full_column_name
                           (id_))))))))))))))
+
+================================================================================
+Delimited names have a child for the text between the delimiters
+================================================================================
+SELECT [wid get], "gad--get", [a/*b]
+FROM [x]]y] AS [t one]
+--------------------------------------------------------------------------------
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_
+                            (delimited_name))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_
+                            (delimited_name))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_
+                            (delimited_name)))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_
+                          (delimited_name)))
+                      (table_alias
+                        (as)
+                        (id_
+                          (delimited_name))))))))))))))

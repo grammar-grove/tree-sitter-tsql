@@ -23,8 +23,6 @@ const tokens = require("./grammar/tokens.js");
 const SEMI = token(";");
 //FULLWIDTH handling?
 const ID = token(tokens.ID);
-const SQUARE_BRACKET_ID = token(tokens.SQUARE_BRACKET_ID);
-const QUOTED_ID = token(tokens.QUOTED_ID);
 const LOCAL_ID = token(tokens.LOCAL_ID);
 const INT = token(/[0-9]+/);
 const DOT = token(/\./);
@@ -44,12 +42,13 @@ const parens = (...rule) => seq("(", ...rule, ")");
 //
 
 module.exports = grammar({
-  name: "TSQL",
+  name: "tsql",
 
   extras: ($) => [/\s/, $.comment],
 
-  // Block comments nest, which a token pattern cannot express. ~keep
-  externals: ($) => [$.comment],
+  // Block comments nest, which a token pattern cannot express. A delimited name is scanned so that `--` or `/*`
+  // inside it does not start a comment. The sentinel is valid only during error recovery. ~keep
+  externals: ($) => [$.comment, $._bracket_name, $._quoted_name, $._error_sentinel],
 
   conflicts: ($) => [[$.batch]],
 
@@ -596,11 +595,17 @@ module.exports = grammar({
     //
 
     //https://msdn.microsoft.com/en-us/library/ms175874.aspx
-    id_: ($) =>
+    // Aliased to `id_` where a keyword cannot be a name. ~keep
+    _name: ($) =>
       choice(
         ID,
-        SQUARE_BRACKET_ID,
-        QUOTED_ID,
+        seq("[", alias($._bracket_name, $.delimited_name), "]"),
+        seq('"', alias($._quoted_name, $.delimited_name), '"'),
+      ),
+
+    id_: ($) =>
+      choice(
+        $._name,
         $.keyword,
         //TODO https://github.com/antlr/grammars-v4/blob/master/sql/tsql/TSqlParser.g4#L6261
       ),
@@ -612,9 +617,9 @@ module.exports = grammar({
 
     // Aliases without the keywords `id_` admits, so that `GO` on its own line ends the batch. These rules stay after
     // `id_`: an earlier use of the identifier tokens would let them win over keywords. ~keep
-    table_alias: ($) => seq(optional($.as), alias(choice(ID, SQUARE_BRACKET_ID, QUOTED_ID), $.id_)),
+    table_alias: ($) => seq(optional($.as), alias($._name, $.id_)),
 
-    _unkeyworded_column_alias: ($) => choice(alias(choice(ID, SQUARE_BRACKET_ID, QUOTED_ID), $.id_), $.string_lit),
+    _unkeyworded_column_alias: ($) => choice(alias($._name, $.id_), $.string_lit),
 
     placeholder: ($) => alias("TODO", $.dummy),
   },

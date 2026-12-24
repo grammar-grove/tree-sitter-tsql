@@ -392,9 +392,12 @@ FROM [StackOverflowTiny].[dbo].[Posts]
                   (table_source
                     (table_source_item
                       (full_table_name
-                        (id_)
-                        (id_)
-                        (id_)))))))))))))
+                        (id_
+                          (delimited_name))
+                        (id_
+                          (delimited_name))
+                        (id_
+                          (delimited_name))))))))))))))
 
 =====================================
 agg STRING_AGG string_lit
@@ -428,9 +431,12 @@ FROM [StackOverflowTiny].[dbo].[LinkTypes]
                   (table_source
                     (table_source_item
                       (full_table_name
-                        (id_)
-                        (id_)
-                        (id_)))))))))))))
+                        (id_
+                          (delimited_name))
+                        (id_
+                          (delimited_name))
+                        (id_
+                          (delimited_name))))))))))))))
 
 =====================================
 agg STRING_AGG LOCAL
@@ -464,9 +470,12 @@ FROM [StackOverflowTiny].[dbo].[LinkTypes]
                   (table_source
                     (table_source_item
                       (full_table_name
-                        (id_)
-                        (id_)
-                        (id_)))))))))))))
+                        (id_
+                          (delimited_name))
+                        (id_
+                          (delimited_name))
+                        (id_
+                          (delimited_name))))))))))))))
 
 =====================================
 agg APPROX_PERCENTILE_CONT
@@ -604,9 +613,12 @@ GROUP BY PostId;
                   (table_source
                     (table_source_item
                       (full_table_name
-                        (id_)
-                        (id_)
-                        (id_)))))
+                        (id_
+                          (delimited_name))
+                        (id_
+                          (delimited_name))
+                        (id_
+                          (delimited_name))))))
                 (groupby
                   (groupby_)
                   (group_by_item
@@ -654,9 +666,12 @@ GROUP BY PostId, VoteTypeId
                   (table_source
                     (table_source_item
                       (full_table_name
-                        (id_)
-                        (id_)
-                        (id_)))))
+                        (id_
+                          (delimited_name))
+                        (id_
+                          (delimited_name))
+                        (id_
+                          (delimited_name))))))
                 (groupby
                   (groupby_)
                   (group_by_item

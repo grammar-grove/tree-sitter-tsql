@@ -3,6 +3,7 @@ Window Frame Preceding Unbounded
 =====================================
 SELECT RANK() OVER (ROWS UNBOUNDED PRECEDING)
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -29,6 +30,7 @@ Window Frame Preceding Decimal
 =====================================
 SELECT RANK() OVER (ROWS 10 PRECEDING)
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -55,6 +57,7 @@ Window Frame Preceding CURRENT
 =====================================
 SELECT RANK() OVER (ROWS CURRENT ROW)
 ---
+
 (tsql_file
   (batch
     (sql_clauses

@@ -5,15 +5,18 @@
 
 enum TokenType {
     COMMENT,
+    BRACKET_NAME,
+    QUOTED_NAME,
+    ERROR_SENTINEL,
 };
 
-void *tree_sitter_TSQL_external_scanner_create(void) { return NULL; }
+void *tree_sitter_tsql_external_scanner_create(void) { return NULL; }
 
-void tree_sitter_TSQL_external_scanner_destroy(void *payload) {}
+void tree_sitter_tsql_external_scanner_destroy(void *payload) {}
 
-unsigned tree_sitter_TSQL_external_scanner_serialize(void *payload, char *buffer) { return 0; }
+unsigned tree_sitter_tsql_external_scanner_serialize(void *payload, char *buffer) { return 0; }
 
-void tree_sitter_TSQL_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {}
+void tree_sitter_tsql_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {}
 
 static void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
 
@@ -41,7 +44,29 @@ static bool block_comment(TSLexer *lexer) {
     return true;
 }
 
-bool tree_sitter_TSQL_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
+// The text between the delimiters of `[name]` or `"name"`, where a doubled closing delimiter stands for itself.
+static bool delimited_name(TSLexer *lexer, int32_t close) {
+    bool empty = true;
+    while (!lexer->eof(lexer)) {
+        if (lexer->lookahead == close) {
+            lexer->mark_end(lexer);
+            advance(lexer);
+            if (lexer->lookahead != close) {
+                return !empty;
+            }
+        }
+        advance(lexer);
+        empty = false;
+    }
+    return false;
+}
+
+bool tree_sitter_tsql_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
+    if (!valid_symbols[ERROR_SENTINEL] && (valid_symbols[BRACKET_NAME] || valid_symbols[QUOTED_NAME])) {
+        bool bracket = valid_symbols[BRACKET_NAME];
+        lexer->result_symbol = bracket ? BRACKET_NAME : QUOTED_NAME;
+        return delimited_name(lexer, bracket ? ']' : '"');
+    }
     if (!valid_symbols[COMMENT]) {
         return false;
     }

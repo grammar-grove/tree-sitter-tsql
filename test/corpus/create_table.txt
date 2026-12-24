@@ -18,13 +18,17 @@ CREATE TABLE [dbo].[Order Details] (
     (sql_clauses
       (create_table
         (object_name
-          (id_)
-          (id_))
+          (id_
+            (delimited_name))
+          (id_
+            (delimited_name)))
         (table_element_list
           (column_definition
-            (id_)
+            (id_
+              (delimited_name))
             (type_name
-              (id_))
+              (id_
+                (delimited_name)))
             (column_option
               (parenthesized_expression))
             (column_option
@@ -131,7 +135,8 @@ CREATE TABLE shop.dbo.lines (
             (index_option
               (parenthesized_expression))
             (index_option
-              (id_)))
+              (id_
+                (delimited_name))))
           (table_constraint
             (column_list
               (id_))
@@ -154,9 +159,11 @@ CREATE TABLE shop.dbo.lines (
             (column_list
               (id_))))
         (table_option
-          (id_))
+          (id_
+            (delimited_name)))
         (table_option
-          (id_))))))
+          (id_
+            (delimited_name)))))))
 
 =====================================
 Create table followed by another statement

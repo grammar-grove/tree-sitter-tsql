@@ -3,6 +3,7 @@ execute_body Return Status
 =====================================
 EXEC @foo=@sql
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -19,6 +20,7 @@ execute_body Impersonation
 =====================================
 EXEC (@sql) AS LOGIN = 'sa'
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -37,6 +39,7 @@ execute_body Linked Server Pass Through
 =====================================
 EXEC ('sp_help') at AdventureWorks
 ---
+
 (tsql_file
   (batch
     (sql_clauses

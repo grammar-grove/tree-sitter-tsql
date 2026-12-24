@@ -3,6 +3,7 @@ over_by_clause single
 =================================================
 select RANK() OVER (ORDER BY foo)
 ---
+
 (tsql_file
   (batch
     (sql_clauses
@@ -31,6 +32,7 @@ over_by_clause multi
 =================================================
 select RANK() OVER (ORDER BY foo asc,bar desc,baz)
 ---
+
 (tsql_file
   (batch
     (sql_clauses

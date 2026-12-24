@@ -263,12 +263,10 @@ SELECT sku FROM part AS p WITH (NOLOCK, INDEX(ix_sku)) JOIN bin (UPDLOCK) ON bin
                           (id_))))
                     (join_clause
                       (table_source_item
-                        (function_call
-                          (object_name
-                            (id_))
-                          (expression
-                            (full_column_name
-                              (id_)))))
+                        (full_table_name
+                          (id_))
+                        (table_hints
+                          (table_hint)))
                       (search_condition
                         (predicate
                           (expression
@@ -1100,20 +1098,16 @@ SELECT a FROM t (TABLOCKX) JOIN u (READPAST) ON 1 = 1
                 (table_sources
                   (table_source
                     (table_source_item
-                      (function_call
-                        (object_name
-                          (id_))
-                        (expression
-                          (full_column_name
-                            (id_)))))
+                      (full_table_name
+                        (id_))
+                      (table_hints
+                        (table_hint)))
                     (join_clause
                       (table_source_item
-                        (function_call
-                          (object_name
-                            (id_))
-                          (expression
-                            (full_column_name
-                              (id_)))))
+                        (full_table_name
+                          (id_))
+                        (table_hints
+                          (table_hint)))
                       (search_condition
                         (predicate
                           (expression

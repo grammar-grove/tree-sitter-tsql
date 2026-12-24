@@ -375042,8 +375042,8 @@ static const TSParseActionEntry ts_parse_actions[] = {
   [1516] = {.entry = {.count = 1, .reusable = true}}, SHIFT(1024),
   [1518] = {.entry = {.count = 1, .reusable = true}}, SHIFT(5267),
   [1520] = {.entry = {.count = 1, .reusable = false}}, SHIFT(3475),
-  [1522] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_table_hints, 3, 0, 73),
-  [1524] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_table_hints, 3, 0, 73),
+  [1522] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_table_hints, 3, 1, 73),
+  [1524] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_table_hints, 3, 1, 73),
   [1526] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_type_name, 1, 0, 14),
   [1528] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_type_name, 1, 0, 14),
   [1530] = {.entry = {.count = 1, .reusable = false}}, SHIFT(565),
@@ -382082,7 +382082,7 @@ TS_PUBLIC const TSLanguage *tree_sitter_tsql(void) {
     .metadata = {
       .major_version = 0,
       .minor_version = 5,
-      .patch_version = 1,
+      .patch_version = 2,
     },
   };
   return &language;

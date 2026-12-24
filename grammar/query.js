@@ -134,7 +134,11 @@ module.exports = {
 
   // Without `WITH`, the table hint words are told apart from the arguments of a table function. ~keep
   table_hints: ($) =>
-    choice(seq(kw("WITH"), parens(commaSep1($.table_hint))), parens(alias($._lock_hint, $.table_hint))),
+    choice(
+      seq(kw("WITH"), parens(commaSep1($.table_hint))),
+      // `t (NOLOCK)` also reads as a call of `t`; the hint wins.
+      prec.dynamic(1, parens(alias($._lock_hint, $.table_hint))),
+    ),
 
   _lock_hint: (_) =>
     choice(

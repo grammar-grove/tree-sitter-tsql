@@ -9,7 +9,12 @@ module.exports = {
 
   select_statement: ($) =>
     prec.right(
-      seq($.query_expression, optional(seq($.order_by_clause, optional($.offset_clause))), optional($.option_clause)),
+      seq(
+        $.query_expression,
+        optional(seq($.order_by_clause, optional($.offset_clause))),
+        optional($.for_clause),
+        optional($.option_clause),
+      ),
     ),
 
   offset_clause: ($) =>
@@ -49,6 +54,7 @@ module.exports = {
         optional($.where_clause),
         optional($.groupby),
         optional($.having_clause),
+        optional($.window_clause),
       ),
     ),
 
@@ -84,11 +90,22 @@ module.exports = {
 
   column_alias: ($) => choice($.id_, $.string_lit),
 
-  groupby: ($) => seq($.groupby_, field("groupBys", commaSep1($.group_by_item))),
+  groupby: ($) =>
+    prec.right(
+      seq(
+        $.groupby_,
+        field("groupBys", commaSep1($.group_by_item)),
+        optional(seq(kw("WITH"), choice(kw("ROLLUP"), kw("CUBE")))),
+      ),
+    ),
 
   groupby_: (_) => seq(kw("GROUP"), kw("BY")),
 
-  group_by_item: ($) => $.expression,
+  group_by_item: ($) => choice($.expression, $.grouping_sets, seq("(", ")")),
+
+  grouping_sets: ($) => seq(kw("GROUPING"), kw("SETS"), parens(commaSep1($.grouping_set))),
+
+  grouping_set: ($) => choice($.expression, parens($.expression, repeat1(seq(",", $.expression))), seq("(", ")")),
 
   order_by_clause: ($) => seq(kw("ORDER"), kw("BY"), commaSep1($.order_by_expression)),
 
@@ -97,13 +114,16 @@ module.exports = {
 
   table_sources: ($) => prec.right(commaSep1($.table_source)),
 
-  table_source: ($) => prec.right(seq($.table_source_item, repeat($.join_clause))),
+  table_source: ($) =>
+    prec.right(seq($.table_source_item, repeat(choice($.join_clause, $.pivot_clause, $.unpivot_clause)))),
 
   table_source_item: ($) =>
     prec.right(
       seq(
-        choice($.full_table_name, $.LOCAL_ID_, $.subquery, $.function_call, $.derived_values),
+        choice($.full_table_name, $.LOCAL_ID_, $.subquery, $.function_call, $.derived_values, $.openjson),
+        optional($.system_time),
         optional(seq($.table_alias, optional($.column_alias_list))),
+        optional($.table_sample),
         optional($.table_hints),
       ),
     ),

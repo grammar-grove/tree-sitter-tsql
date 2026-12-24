@@ -41,7 +41,7 @@ module.exports = {
     seq(
       // PERIOD is not reserved in T-SQL, so it can also name a column. ~keep
       field("name", choice($.id_, alias(kw("PERIOD"), $.id_))),
-      choice(field("type", $.type_name), seq(kw("AS"), field("computed", $._value))),
+      choice(field("type", $.type_name), seq(kw("AS"), field("computed", $.expression))),
       repeat($.column_option),
     ),
 
@@ -55,7 +55,7 @@ module.exports = {
       ),
     ),
 
-  type_arguments: ($) => parens(commaSep1(repeat1(choice($.number, $.id_)))),
+  type_arguments: ($) => parens(commaSep1(repeat1(choice($.number, $.id_, ".")))),
 
   column_option: ($) =>
     prec.right(
@@ -72,9 +72,9 @@ module.exports = {
         seq(choice(kw("MASKED"), kw("ENCRYPTED")), kw("WITH"), $.parenthesized_expression),
         seq(kw("GENERATED"), kw("ALWAYS"), kw("AS"), $.id_, choice(kw("START"), kw("END"))),
         seq(kw("CONSTRAINT"), field("constraint", $.id_)),
-        seq($.default, $._value, optional(seq(kw("WITH"), kw("VALUES")))),
+        seq($.default, $.expression, optional(seq(kw("WITH"), kw("VALUES")))),
         seq($._key_kind, optional($._clustering), repeat($.index_option)),
-        seq(optional(seq(kw("FOREIGN"), kw("KEY"))), $.references_clause),
+        seq(optional(seq(kw("FOREIGN"), kw("KEY"), optional($.column_list))), $.references_clause),
         seq(kw("CHECK"), optional($._not_for_replication), $.parenthesized_expression),
         seq(kw("INDEX"), $.id_, optional($._clustering)),
       ),
@@ -109,10 +109,10 @@ module.exports = {
       seq(
         optional(seq(kw("CONSTRAINT"), field("name", $.id_))),
         choice(
-          seq($._key_kind, optional($._clustering), $.column_list, repeat($.index_option)),
+          seq($._key_kind, optional($._clustering), optional(kw("HASH")), $.column_list, repeat($.index_option)),
           seq(kw("FOREIGN"), kw("KEY"), $.column_list, $.references_clause, optional($._not_for_replication)),
           seq(kw("CHECK"), optional($._not_for_replication), $.parenthesized_expression),
-          seq($.default, $._value, kw("FOR"), field("column", $.id_)),
+          seq($.default, $.expression, kw("FOR"), field("column", $.id_)),
         ),
       ),
     ),
@@ -125,31 +125,13 @@ module.exports = {
         optional(kw("UNIQUE")),
         optional($._clustering),
         optional(kw("COLUMNSTORE")),
+        optional(kw("HASH")),
         optional($.column_list),
         repeat($.index_option),
       ),
     ),
 
   period_definition: ($) => seq(kw("PERIOD"), kw("FOR"), kw("SYSTEM_TIME"), parens($.id_, ",", $.id_)),
-
-  // Expressions of defaults and computed columns. ~keep
-  _value: ($) =>
-    prec.right(seq(optional(alias($._unary_operator, $.operator)), $._operand, repeat(seq($.operator, $._operand)))),
-
-  _unary_operator: ($) => choice("-", "+", "~"),
-  operator: ($) => choice("-", "+", "~", "*", "/", "%", "&", "|", "^"),
-
-  _operand: ($) =>
-    choice(
-      $.number,
-      $.string_lit,
-      $.binary,
-      $.null_,
-      $.parenthesized_expression,
-      $.LOCAL_ID_,
-      prec.right(seq($.object_name, optional($.parenthesized_expression))),
-      seq(kw("NEXT"), kw("VALUE"), kw("FOR"), $.object_name),
-    ),
 
   number: ($) => token(tokens.NUMBER),
 
@@ -203,6 +185,23 @@ module.exports = {
       ),
     ),
 
+  create_trigger: ($) =>
+    prec.right(
+      seq(
+        moduleVerb($),
+        kw("TRIGGER"),
+        field("name", $.object_name),
+        kw("ON"),
+        choice(field("table", $.object_name), kw("DATABASE"), seq(kw("ALL"), kw("SERVER"))),
+        optional($.module_options),
+        choice(kw("FOR"), kw("AFTER"), seq(kw("INSTEAD"), kw("OF"))),
+        commaSep1(field("event", choice($.id_, alias(choice(kw("INSERT"), kw("UPDATE"), kw("DELETE")), $.id_)))),
+        optional(seq(kw("NOT"), kw("FOR"), kw("REPLICATION"))),
+        kw("AS"),
+        field("body", alias($._procedure_body, $.body)),
+      ),
+    ),
+
   table_type: ($) => seq(optional(field("variable", $.LOCAL_ID_)), kw("TABLE"), optional($.table_element_list)),
 
   parameter: ($) =>
@@ -212,7 +211,7 @@ module.exports = {
         optional(kw("AS")),
         field("type", $.type_name),
         repeat($._parameter_option),
-        optional(seq("=", field("default", $._value), repeat($._parameter_option))),
+        optional(seq("=", field("default", $.expression), repeat($._parameter_option))),
       ),
     ),
 
@@ -229,16 +228,6 @@ module.exports = {
     ),
 
   use_statement: ($) => seq(kw("USE"), field("database", $.id_)),
-
-  statistics_option: (_) => seq(kw("STATISTICS"), choice(kw("IO"), kw("TIME"), kw("XML"), kw("PROFILE"))),
-
-  set_statement: ($) =>
-    seq(
-      kw("SET"),
-      field("option", choice($.id_, alias(kw("IDENTITY_INSERT"), $.id_), $.statistics_option)),
-      optional(field("table", $.object_name)),
-      field("value", choice(kw("ON"), kw("OFF"))),
-    ),
 
   // Last, so that every keyword above wins a tie against the identifier token. ~keep
   _group: ($) => seq("(", repeat($._loose_token), ")"),

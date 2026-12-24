@@ -5,14 +5,18 @@ const ddl = require("./grammar/ddl.js");
 const dml = require("./grammar/dml.js");
 const expressions = require("./grammar/expressions.js");
 const query = require("./grammar/query.js");
+const statements = require("./grammar/statements.js");
 const tokens = require("./grammar/tokens.js");
 const RESERVED = require("./grammar/reserved.js");
 const { kw, commaSep1, parens } = require("./grammar/utils.js");
 
+// Keywords that are not reserved, so they also name things. ~keep
+const NAME_KEYWORDS = ["CAST", "GO", "IIF", "NEXT", "PARSE", "TRY_CAST", "TRY_PARSE"];
+
 module.exports = grammar({
   name: "tsql",
 
-  extras: ($) => [/\s/, $.comment],
+  extras: ($) => [/\s/, $.comment, $.sqlcmd_command],
 
   // Block comments nest, which a token pattern cannot express. A delimited name is scanned so that `--` or `/*`
   // inside it does not start a comment. The sentinel is valid only during error recovery. `_never` is not scanned:
@@ -33,6 +37,14 @@ module.exports = grammar({
   precedences: ($) => [[$.go_statement, $.keyword]],
 
   conflicts: ($) => [
+    [$.predicate, $._reserved_function_word],
+    [$.column_option, $.collation_],
+    [$.principal_option],
+    [$.sequence_option],
+    [$._function_name, $.set_statement],
+    [$.table_type],
+    [$.iif_expression, $.keyword],
+    [$.cast_expression, $.keyword],
     [$.expression],
     [$._storage],
     [$.full_column_name, $.method_name],
@@ -58,7 +70,7 @@ module.exports = grammar({
         $._module,
       ),
 
-    _module: ($) => choice($.create_procedure, $.create_function, $.create_view),
+    _module: ($) => choice($.create_procedure, $.create_function, $.create_view, $.create_trigger),
 
     go_statement: ($) =>
       seq(
@@ -124,9 +136,68 @@ module.exports = grammar({
     constant: ($) => choice($.string_lit, seq(optional("-"), choice($.decimal_, $.float_, $.real_))),
 
     sql_clauses: ($) =>
-      seq(choice($.dml_clause, $.another_statement, $.create_table, $.alter_table, $.drop_statement), optional(";")),
+      prec.right(
+        seq(
+          choice(
+            $.dml_clause,
+            $.another_statement,
+            $.create_table,
+            $.alter_table,
+            $.drop_statement,
+            $.create_index,
+            $.alter_index,
+            $.create_schema,
+            $.create_type,
+            $.create_synonym,
+            $.create_sequence,
+            $.create_principal,
+            $.master_key,
+            $.symmetric_key_statement,
+            $.create_partition_function,
+            $.create_partition_scheme,
+            $.security_policy,
+            $.create_statistics,
+            $.create_xml_schema,
+            $.create_fulltext,
+            $.authorization_statement,
+            $.database_statement,
+          ),
+          repeat(";"),
+        ),
+      ),
 
-    another_statement: ($) => choice($.execute_statement, $.use_statement, $.set_statement, $.transaction_statement),
+    another_statement: ($) =>
+      choice(
+        $.execute_statement,
+        $.execute_as_statement,
+        $.use_statement,
+        $.set_statement,
+        $.transaction_statement,
+        $.block_statement,
+        $.try_statement,
+        $.if_statement,
+        $.while_statement,
+        $.break_statement,
+        $.continue_statement,
+        $.return_statement,
+        $.goto_statement,
+        $.label_statement,
+        $.waitfor_statement,
+        $.print_statement,
+        $.raiserror_statement,
+        $.throw_statement,
+        $.declare_statement,
+        $.cursor_statement,
+        $.fetch_statement,
+        $.permission_statement,
+        $.truncate_statement,
+        $.dbcc_statement,
+        $.update_statistics,
+        $.backup_statement,
+        $.bulk_insert,
+        $.trigger_toggle,
+        $.simple_statement,
+      ),
 
     transaction_statement: ($) =>
       prec.right(
@@ -146,7 +217,8 @@ module.exports = grammar({
         ),
       ),
 
-    _transaction_name: ($) => field("name", choice($.id_, $.LOCAL_ID_)),
+    // Optional, so no keyword: `GO` on the next line ends the batch.
+    _transaction_name: ($) => field("name", choice(alias($._name, $.id_), $.LOCAL_ID_)),
 
     execute_statement: ($) => prec.left(seq($.execute, $.execute_body, optional(";"))),
 
@@ -163,7 +235,7 @@ module.exports = grammar({
             optional(seq(kw("WITH"), commaSep1($.execute_option))),
           ),
         ),
-        prec.left(
+        prec.right(
           seq(
             parens(commaSep1($.execute_var_string)),
             optional(seq($.as, choice(kw("LOGIN"), kw("USER")), "=", $.string_lit)),
@@ -185,10 +257,18 @@ module.exports = grammar({
     ...dml,
     ...query,
     ...expressions,
+    ...statements,
 
     //
     // Names
     //
+
+    // A sqlcmd line command. sqlcmd reads it before the server sees the script. ~keep
+    sqlcmd_command: (_) =>
+      /:([Rr]|[Ss][Ee][Tt][Vv][Aa][Rr]|[Cc][Oo][Nn][Nn][Ee][Cc][Tt]|[Oo][Nn]|[Oo][Uu][Tt]|[Ee][Xx][Ii][Tt]|[Qq][Uu][Ii][Tt])([ \t][^\r\n]*)?/,
+
+    // `$(Name)`, which sqlcmd substitutes.
+    sqlcmd_variable: (_) => /\$\([A-Za-z_][A-Za-z0-9_]*\)/,
 
     _identifier: (_) => token(tokens.ID),
 
@@ -196,6 +276,7 @@ module.exports = grammar({
     _name: ($) =>
       choice(
         $._identifier,
+        $.sqlcmd_variable,
         seq("[", alias($._bracket_name, $.delimited_name), "]"),
         seq('"', alias($._quoted_name, $.delimited_name), '"'),
       ),
@@ -203,7 +284,7 @@ module.exports = grammar({
     // `GO` is not reserved; it ends the batch only where a statement can start.
     id_: ($) => choice($._name, $.keyword),
 
-    keyword: (_) => kw("GO"),
+    keyword: (_) => choice(...NAME_KEYWORDS.map((word) => kw(word))),
 
     integer: (_) => /[0-9]+/,
 

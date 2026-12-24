@@ -47,7 +47,10 @@ CREATE TABLE [dbo].[Order Details] (
               (id_))
             (column_option
               (default)
-              (string_lit)))
+              (expression
+                (primitive_expression
+                  (primitive_constant
+                    (string_lit))))))
           (column_definition
             (id_)
             (type_name
@@ -59,7 +62,10 @@ CREATE TABLE [dbo].[Order Details] (
               (null_))
             (column_option
               (default)
-              (number))
+              (expression
+                (primitive_expression
+                  (primitive_constant
+                    (decimal_)))))
             (column_option
               (parenthesized_expression)))
           (column_definition
@@ -70,12 +76,23 @@ CREATE TABLE [dbo].[Order Details] (
                 (number)))
             (column_option
               (default)
-              (object_name
-                (id_))
-              (parenthesized_expression)))
+              (expression
+                (function_call
+                  (object_name
+                    (id_))))))
           (column_definition
             (id_)
-            (parenthesized_expression)
+            (expression
+              (bracketed_expression
+                (expression
+                  (binary_expression
+                    (expression
+                      (full_column_name
+                        (id_)))
+                    (expression
+                      (primitive_expression
+                        (primitive_constant
+                          (decimal_))))))))
             (column_option))
           (column_definition
             (id_)
@@ -151,8 +168,12 @@ CREATE TABLE shop.dbo.lines (
           (table_constraint
             (id_)
             (default)
-            (operator)
-            (number)
+            (expression
+              (unary_expression
+                (expression
+                  (primitive_expression
+                    (primitive_constant
+                      (decimal_))))))
             (id_))
           (index_definition
             (id_)

@@ -82,3 +82,48 @@ ROLLBACK
     (sql_clauses
       (another_statement
         (transaction_statement)))))
+
+========================================
+Go after a statement that takes an optional name
+========================================
+
+BEGIN TRAN
+GO
+COMMIT TRAN
+GO
+UPDATE STATISTICS part
+GO
+CREATE LOGIN clerk WITH PASSWORD = 'x'
+GO
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (transaction_statement)))
+    (go_statement))
+  (batch
+    (sql_clauses
+      (another_statement
+        (transaction_statement)))
+    (go_statement))
+  (batch
+    (sql_clauses
+      (another_statement
+        (update_statistics
+          (object_name
+            (id_)))))
+    (go_statement))
+  (batch
+    (sql_clauses
+      (create_principal
+        (id_)
+        (principal_option
+          (id_)
+          (expression
+            (primitive_expression
+              (primitive_constant
+                (string_lit)))))))
+    (go_statement)))

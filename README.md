@@ -13,38 +13,32 @@ commit.
 
 ## Coverage
 
-The grammar covers a subset of T-SQL:
-
-- Queries: `WITH`, `DISTINCT`, `TOP`, `SELECT ... INTO`, joins, `CROSS`/`OUTER APPLY`, table hints, `WHERE`,
-  `GROUP BY`, `HAVING`, `UNION`/`EXCEPT`/`INTERSECT`, `ORDER BY` with `OFFSET`/`FETCH`, `OPTION`.
-- Changes: `INSERT`, `UPDATE`, `DELETE` with `TOP` and `OUTPUT`.
-- Expressions: `CASE`, `IIF`, `CAST`, `CONVERT`, `PARSE`, function and method calls, window functions, ODBC escapes.
-- Other statements: `EXECUTE`, `USE`, `SET ... ON|OFF`, transactions, `GO`, `CREATE TABLE`, `ALTER TABLE`, `DROP`,
-  and `CREATE`/`ALTER` of views, procedures and functions.
+- Queries: `WITH`, `DISTINCT`, `TOP`, `SELECT ... INTO`, joins, `APPLY`, `PIVOT`, `UNPIVOT`, `TABLESAMPLE`, temporal
+  `FOR SYSTEM_TIME`, table hints, grouping sets, set operators, named windows, `OFFSET`/`FETCH`, `FOR XML`/`JSON`.
+- Changes: `INSERT`, `UPDATE`, `DELETE`, `MERGE`, `TRUNCATE TABLE`, `BULK INSERT`.
+- Procedural code: variables, `IF`, `WHILE`, blocks, `TRY ... CATCH`, cursors, labels, `PRINT`, `RAISERROR`, `THROW`,
+  `WAITFOR`, transactions, `SET` options and `EXECUTE`.
+- Definitions and administration: tables, indexes, views, procedures, functions, triggers, schemas, types, sequences,
+  synonyms, partitioning, security policies, principals, permissions, databases, backup, `DBCC`.
+- sqlcmd: the `:setvar`, `:r`, `:connect`, `:on`, `:out`, `:exit` and `:quit` lines and `$(Name)` used as a name.
 
 Every function call is a `function_call` with a `name` and its arguments, whether the function is built in or not.
 The reserved keywords of T-SQL are not accepted as unquoted names.
 
-A view, procedure or function body is one `body` node that runs to the next `GO` or the end of the file, as the batch
-does in SQL Server. The statements inside it are not parsed. Block comments nest.
+A view, procedure, function or trigger body is one `body` node that runs to the next `GO` or the end of the file, as
+the batch does in SQL Server. The statements inside it are not parsed. Block comments nest.
 
 A `[...]` or `"..."` name is an `id_` with a `delimited_name` child holding the text between the delimiters.
 
+Server objects outside this list (for example endpoints, event sessions, assemblies and availability groups) are not
+covered yet and give parse errors.
+
 ## Known limitations
 
-These give parse errors unless said otherwise. They are not implemented yet; none needs a preprocessor.
-
-- Procedural statements outside a module body: `DECLARE`, `SET @variable`, `IF`, `WHILE`, `BEGIN ... END`,
-  `TRY ... CATCH`, `PRINT`, `RAISERROR`, `THROW`, `RETURN`. Most installation scripts use these.
-- `MERGE`, `TRUNCATE`, `CREATE INDEX`, `GRANT` and other DDL and administration statements.
-- `FOR XML`, `FOR JSON`, `PIVOT`, `UNPIVOT`, `TABLESAMPLE`, named windows.
-  `ROLLUP (...)` and `CUBE (...)` parse as function calls.
-- `CAST`, `TRY_CAST`, `PARSE`, `TRY_PARSE`, `IIF` and `NEXT`, though not reserved, are not accepted as unquoted column
-  names. `AT` after a column is read as `AT TIME ZONE`, so it needs `AS` or delimiters as an alias.
-- A table hint without `WITH` is recognised for `NOLOCK`, `READUNCOMMITTED`, `UPDLOCK`, `ROWLOCK`, `TABLOCK` and
-  `HOLDLOCK`; other words in that position parse as the arguments of a table function.
-- The date part of `DATEADD`, `DATEDIFF` and the like parses as a column name, since the call is an ordinary one.
-- `GO` is recognised by the word, not by standing alone on its line.
+- sqlcmd substitutes `$(Name)` before the server reads the script, so a variable that stands for a clause or for part
+  of a statement gives a parse error: only the substituted text can be parsed.
+- `WINDOW`, `THROW`, `ENABLE` and `DISABLE` need `AS` to be an alias: without it they begin a clause or a statement.
+- `OPENJSON` is not accepted as a column name.
 
 ## Use
 

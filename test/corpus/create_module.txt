@@ -59,7 +59,10 @@ GO
           (id_)
           (type_arguments
             (number)))
-        (string_lit))
+        (expression
+          (primitive_expression
+            (primitive_constant
+              (string_lit)))))
       (parameter
         (LOCAL_ID_)
         (type_name
@@ -93,8 +96,12 @@ SELECT @a
         (LOCAL_ID_)
         (type_name
           (id_))
-        (operator)
-        (number))
+        (expression
+          (unary_expression
+            (expression
+              (primitive_expression
+                (primitive_constant
+                  (decimal_)))))))
       (body))))
 
 =====================================

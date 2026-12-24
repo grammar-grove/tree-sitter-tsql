@@ -36,7 +36,14 @@ module.exports = {
       $.bracketed_expression,
       $.subquery,
       prec(4, seq($.expression, $.collation_)),
-      prec(4, seq($.expression, kw("AT"), kw("TIME"), kw("ZONE"), $.expression)),
+      prec(
+        4,
+        seq(
+          $.expression,
+          alias(token(prec(1, /[Aa][Tt]\s+[Tt][Ii][Mm][Ee]\s+[Zz][Oo][Nn][Ee]/)), "AT TIME ZONE"),
+          $.expression,
+        ),
+      ),
     ),
 
   binary_expression: ($) =>
@@ -49,7 +56,7 @@ module.exports = {
 
   bracketed_expression: ($) => parens($.expression),
 
-  subquery: ($) => parens($.query_expression),
+  subquery: ($) => parens($.query_expression, optional($.order_by_clause), optional($.for_clause)),
 
   collation_: ($) => seq(kw("COLLATE"), field("collation_name", $.id_)),
 
@@ -140,7 +147,15 @@ module.exports = {
   over_clause: ($) =>
     seq(
       kw("OVER"),
-      parens(optional($.partition_by_clause), optional($.order_by_clause), optional($.row_or_range_clause)),
+      choice(
+        field("window", $.id_),
+        parens(
+          optional(field("base", $.id_)),
+          optional($.partition_by_clause),
+          optional($.order_by_clause),
+          optional($.row_or_range_clause),
+        ),
+      ),
     ),
 
   partition_by_clause: ($) => seq(kw("PARTITION"), kw("BY"), $.expression_list_),

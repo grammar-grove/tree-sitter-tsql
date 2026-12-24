@@ -1,7 +1,14 @@
 const { kw, commaSep1, parens } = require("./utils.js");
 
 module.exports = {
-  dml_clause: ($) => choice($.select_statement_standalone, $.insert_statement, $.update_statement, $.delete_statement),
+  dml_clause: ($) =>
+    choice(
+      $.select_statement_standalone,
+      $.insert_statement,
+      $.update_statement,
+      $.delete_statement,
+      $.merge_statement,
+    ),
 
   insert_statement: ($) =>
     prec.right(
@@ -14,7 +21,12 @@ module.exports = {
         optional($.table_hints),
         optional(alias($._insert_columns, $.column_list)),
         optional($.output_clause),
-        choice($.values_clause, $.query_expression, seq($.default, kw("VALUES")), $.execute_statement),
+        choice(
+          $.values_clause,
+          seq($.query_expression, optional(seq($.order_by_clause, optional($.offset_clause))), optional($.for_clause)),
+          seq($.default, kw("VALUES")),
+          $.execute_statement,
+        ),
         optional($.option_clause),
       ),
     ),
@@ -112,6 +124,8 @@ module.exports = {
       ),
       seq($.expression, optional(kw("NOT")), kw("BETWEEN"), $.expression, kw("AND"), $.expression),
       seq(kw("EXISTS"), $.subquery),
+      // Full-text predicates and `UPDATE(column)` in a trigger are true or false by themselves.
+      seq(choice(kw("CONTAINS"), kw("FREETEXT"), kw("UPDATE")), parens(commaSep1(choice($.expression, "*")))),
     ),
 
   comparison_operator: (_) => choice("=", "<>", "!=", "<", ">", "<=", ">=", "!<", "!>"),
@@ -134,6 +148,17 @@ module.exports = {
               kw("SEQUENCE"),
               kw("SYNONYM"),
               kw("TYPE"),
+              kw("LOGIN"),
+              kw("USER"),
+              kw("ROLE"),
+              kw("CERTIFICATE"),
+              kw("CREDENTIAL"),
+              kw("STATISTICS"),
+              seq(kw("SECURITY"), kw("POLICY")),
+              seq(kw("PARTITION"), choice(kw("FUNCTION"), kw("SCHEME"))),
+              seq(kw("EXTERNAL"), kw("MODEL")),
+              seq(kw("SYMMETRIC"), kw("KEY")),
+              seq(kw("FULLTEXT"), kw("CATALOG")),
             ),
             optional($._if_exists),
             commaSep1($.object_name),
@@ -154,7 +179,23 @@ module.exports = {
         kw("ALTER"),
         kw("TABLE"),
         field("name", $.object_name),
-        choice($.add_clause, $.drop_clause, $.alter_column_clause, $.check_constraint_clause),
+        choice($.add_clause, $.drop_clause, $.alter_column_clause, $.check_constraint_clause, $.table_action),
+      ),
+    ),
+
+  table_action: ($) =>
+    prec.right(
+      choice(
+        seq(kw("SET"), $.parenthesized_expression),
+        seq(kw("REBUILD"), optional(seq(kw("WITH"), $.parenthesized_expression))),
+        seq(
+          kw("SWITCH"),
+          optional(seq(kw("PARTITION"), $.expression)),
+          kw("TO"),
+          $.object_name,
+          optional(seq(kw("PARTITION"), $.expression)),
+        ),
+        seq(choice(kw("ENABLE"), kw("DISABLE")), kw("TRIGGER"), choice(kw("ALL"), commaSep1($.object_name))),
       ),
     ),
 

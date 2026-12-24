@@ -500,3 +500,576 @@ SELECT sku FROM part WHERE qty >= ALL (SELECT qty FROM part)
                                 (table_source_item
                                   (full_table_name
                                     (id_)))))))))))))))))))
+
+========================================
+For XML and for JSON
+========================================
+
+SELECT sku FROM part FOR XML PATH(''), TYPE
+SELECT sku FROM part FOR JSON AUTO, ROOT('parts'), INCLUDE_NULL_VALUES
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))
+            (for_clause
+              (string_lit)
+              (for_option))))))
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))
+            (for_clause
+              (for_option
+                (string_lit))
+              (for_option))))))))
+
+========================================
+Pivot and unpivot
+========================================
+
+SELECT * FROM stock PIVOT (sum(qty) FOR bin IN ([1], [2])) AS p
+SELECT * FROM p UNPIVOT (qty FOR bin IN ([1], [2])) u
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (asterisk)))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))
+                    (pivot_clause
+                      (function_call
+                        (object_name
+                          (id_))
+                        (expression
+                          (full_column_name
+                            (id_))))
+                      (full_column_name
+                        (id_))
+                      (id_
+                        (delimited_name))
+                      (id_
+                        (delimited_name))
+                      (table_alias
+                        (as)
+                        (id_)))))))))))
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (asterisk)))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))
+                    (unpivot_clause
+                      (id_)
+                      (id_)
+                      (full_column_name
+                        (id_
+                          (delimited_name)))
+                      (full_column_name
+                        (id_
+                          (delimited_name)))
+                      (table_alias
+                        (id_)))))))))))))
+
+========================================
+Table sample, named window and grouping sets
+========================================
+
+SELECT sum(qty) OVER w FROM part TABLESAMPLE SYSTEM (10 PERCENT) WINDOW w AS (PARTITION BY bin)
+SELECT bin, sum(qty) FROM part GROUP BY GROUPING SETS ((bin, sku), bin, ())
+SELECT bin FROM part GROUP BY bin WITH ROLLUP
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (over_clause
+                            (id_)))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_))
+                      (table_sample
+                        (expression
+                          (primitive_expression
+                            (primitive_constant
+                              (decimal_))))))))
+                (window_clause
+                  (window_definition
+                    (id_)
+                    (as)
+                    (window_specification
+                      (partition_by_clause
+                        (expression_list_
+                          (expression
+                            (full_column_name
+                              (id_))))))))))))))
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_))))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))
+                (groupby
+                  (groupby_)
+                  (group_by_item
+                    (grouping_sets
+                      (grouping_set
+                        (expression
+                          (full_column_name
+                            (id_)))
+                        (expression
+                          (full_column_name
+                            (id_))))
+                      (grouping_set
+                        (expression
+                          (full_column_name
+                            (id_))))
+                      (grouping_set))))))))))
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))
+                (groupby
+                  (groupby_)
+                  (group_by_item
+                    (expression
+                      (full_column_name
+                        (id_)))))))))))))
+
+========================================
+Rowset with a schema
+========================================
+
+SELECT j.sku FROM OPENJSON(@doc, '$.items') WITH (sku varchar(20) '$.sku', raw nvarchar(max) AS JSON) AS j
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (openjson
+                        (expression
+                          (primitive_expression
+                            (LOCAL_ID_)))
+                        (expression
+                          (primitive_expression
+                            (primitive_constant
+                              (string_lit))))
+                        (rowset_schema
+                          (rowset_column
+                            (id_)
+                            (type_name
+                              (id_)
+                              (type_arguments
+                                (number)))
+                            (string_lit))
+                          (rowset_column
+                            (id_)
+                            (type_name
+                              (id_)
+                              (type_arguments
+                                (id_)))
+                            (as))))
+                      (table_alias
+                        (as)
+                        (id_)))))))))))))
+
+========================================
+Keywords that are not reserved as names
+========================================
+
+SELECT cast, at, offset, type, value, path, source, target, throw, next, window, log, time FROM json
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_
+                            (keyword))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_
+                            (keyword))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+========================================
+Ordering and FOR clauses inside a subquery
+========================================
+
+SELECT (SELECT TOP 2 sku FROM part ORDER BY qty FOR JSON PATH) AS parts
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (subquery
+                          (query_expression
+                            (query_specification
+                              (select)
+                              (top_clause
+                                (expression
+                                  (primitive_expression
+                                    (primitive_constant
+                                      (decimal_)))))
+                              (select_list
+                                (select_list_elem
+                                  (expression_elem
+                                    (expression
+                                      (full_column_name
+                                        (id_))))))
+                              (table_sources
+                                (table_source
+                                  (table_source_item
+                                    (full_table_name
+                                      (id_)))))))
+                          (order_by_clause
+                            (order_by_expression
+                              (expression
+                                (full_column_name
+                                  (id_)))))
+                          (for_clause)))
+                      (as_column_alias
+                        (as)
+                        (column_alias
+                          (id_))))))))))))))
+
+========================================
+Temporal tables and full-text predicates
+========================================
+
+SELECT sku FROM part FOR SYSTEM_TIME AS OF @at AS p WHERE CONTAINS(note, 'bolt')
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_))
+                      (system_time
+                        (as)
+                        (expression
+                          (primitive_expression
+                            (LOCAL_ID_))))
+                      (table_alias
+                        (as)
+                        (id_)))))
+                (where_clause
+                  (search_condition
+                    (predicate
+                      (expression
+                        (full_column_name
+                          (id_)))
+                      (expression
+                        (primitive_expression
+                          (primitive_constant
+                            (string_lit)))))))))))))))
+
+========================================
+Insert from an ordered query
+========================================
+
+INSERT part (sku) SELECT TOP 1 sku FROM intake ORDER BY NEWID();
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (insert_statement
+          (full_table_name
+            (id_))
+          (column_list
+            (full_column_name
+              (id_)))
+          (query_expression
+            (query_specification
+              (select)
+              (top_clause
+                (expression
+                  (primitive_expression
+                    (primitive_constant
+                      (decimal_)))))
+              (select_list
+                (select_list_elem
+                  (expression_elem
+                    (expression
+                      (full_column_name
+                        (id_))))))
+              (table_sources
+                (table_source
+                  (table_source_item
+                    (full_table_name
+                      (id_)))))))
+          (order_by_clause
+            (order_by_expression
+              (expression
+                (function_call
+                  (object_name
+                    (id_)))))))))))
+
+========================================
+Aliases spelled like keywords
+========================================
+
+SELECT a at, b cast FROM t next
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))
+                      (as_column_alias
+                        (column_alias
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)))
+                      (as_column_alias
+                        (column_alias
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_))
+                      (table_alias
+                        (id_)))))))))))))

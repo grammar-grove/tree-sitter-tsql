@@ -1,7 +1,7 @@
 =================================================
 Partition Function Database
 =================================================
-SELECT [StackOverflowTiny].$PARTITION.RangePF1 (10);
+SELECT [warehouse].$PARTITION.pf_shipment_year(2031);
 ---
 
 (tsql_file
@@ -31,7 +31,7 @@ SELECT [StackOverflowTiny].$PARTITION.RangePF1 (10);
 =================================================
 Partition Function NoDatabase
 =================================================
-SELECT $PARTITION.RangePF1 (10);
+SELECT $PARTITION.pf_shipment_year(2031);
 ---
 
 (tsql_file

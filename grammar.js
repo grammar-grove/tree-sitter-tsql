@@ -84,6 +84,7 @@ module.exports = grammar({
     [$.predict, $.keyword],
     [$.predicate, $.keyword],
     [$._reserved_function_word, $.openrowset_bulk],
+    [$._reserved_function_word, $._datasource_word],
     // A word after an object definition is one of its options or begins the next statement. ~keep
     [$.object_statement],
     [$.database_statement],
@@ -131,6 +132,7 @@ module.exports = grammar({
 
     func_proc_name_server_database_schema: ($) =>
       choice(
+        seq($._datasource_prefix, field("procedure", $.id_)),
         seq(
           optional(field("server", $.id_)),
           ".",

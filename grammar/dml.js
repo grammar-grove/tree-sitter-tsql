@@ -42,6 +42,22 @@ module.exports = {
 
   _rowset_word: ($) => field("name", alias(choice(kw("OPENQUERY"), kw("OPENROWSET")), $.id_)),
 
+  // A four-part name whose server is an ad hoc data source; both middle parts may be left out. ~keep
+  _datasource_call: ($) =>
+    seq(field("name", alias($._datasource_word, $.object_name)), parens(commaSep1($.expression))),
+
+  _datasource_word: ($) => field("name", alias(kw("OPENDATASOURCE"), $.id_)),
+
+  _datasource_prefix: ($) =>
+    seq(
+      field("server", alias($._datasource_call, $.function_call)),
+      ".",
+      optional(field("database", $.id_)),
+      ".",
+      optional(field("schema", $.id_)),
+      ".",
+    ),
+
   _insert_columns: ($) => parens(commaSep1($.full_column_name)),
 
   values_clause: ($) => prec.right(seq(kw("VALUES"), commaSep1($.row_value))),

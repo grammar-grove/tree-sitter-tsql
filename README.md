@@ -47,7 +47,6 @@ kept the same way.
 - `WINDOW`, `THROW`, `ENABLE` and `DISABLE` need `AS` to be an alias: without it they begin a clause or a statement.
 - `OPENJSON` is not accepted as a column name.
 - The date part of `DATEADD`, `DATEDIFF` and the like parses as a column name: the call is an ordinary one.
-- A write to or read from `OPENDATASOURCE(...).database.schema.table` gives a parse error, in a module body too.
 
 ## Use
 

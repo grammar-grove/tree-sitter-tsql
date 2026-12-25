@@ -3081,6 +3081,10 @@
         "required": false,
         "types": [
           {
+            "type": "function_call",
+            "named": true
+          },
+          {
             "type": "id_",
             "named": true
           }
@@ -3262,6 +3266,10 @@
         "multiple": false,
         "required": false,
         "types": [
+          {
+            "type": "function_call",
+            "named": true
+          },
           {
             "type": "id_",
             "named": true

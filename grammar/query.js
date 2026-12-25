@@ -282,6 +282,7 @@ module.exports = {
       seq(
         optional(
           choice(
+            $._datasource_prefix,
             seq(field("server", $.id_), ".", optional(field("database", $.id_)), ".", field("schema", $.id_), "."),
             seq(field("database", $.id_), ".", optional(field("schema", $.id_)), "."),
             seq(field("schema", $.id_), "."),

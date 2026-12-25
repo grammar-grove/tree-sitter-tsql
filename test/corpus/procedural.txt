@@ -739,7 +739,14 @@ GO
       (object_name
         (id_)
         (id_))
-      (body))
+      (body
+        (sql_clauses
+          (another_statement
+            (block_statement
+              (sql_clauses
+                (another_statement
+                  (set_statement
+                    (id_)))))))))
     (go_statement)))
 
 ========================================
@@ -878,3 +885,702 @@ GO
             (sqlcmd_variable)))))
     (sqlcmd_command)
     (go_statement)))
+
+=====================================
+SET ROWCOUNT
+=====================================
+
+SET ROWCOUNT 10
+SET ROWCOUNT @n
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (set_statement
+          (id_)
+          (expression
+            (primitive_expression
+              (primitive_constant
+                (decimal_)))))))
+    (sql_clauses
+      (another_statement
+        (set_statement
+          (id_)
+          (expression
+            (primitive_expression
+              (LOCAL_ID_))))))))
+
+=====================================
+Label after a statement without a semicolon
+=====================================
+
+SELECT 1
+retry:
+SELECT geometry::Point(1, 2, 0)
+PRINT 1
+go:
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (primitive_expression
+                          (primitive_constant
+                            (decimal_)))))))))))))
+    (sql_clauses
+      (another_statement
+        (label_statement
+          (id_))))
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (method_name
+                            (id_)
+                            (id_))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_))))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_))))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_)))))))))))))))
+    (sql_clauses
+      (another_statement
+        (print_statement
+          (expression
+            (primitive_expression
+              (primitive_constant
+                (decimal_)))))))
+    (sql_clauses
+      (another_statement
+        (label_statement
+          (id_))))))
+
+=====================================
+UPDATE after RETURN and THROW
+=====================================
+
+IF @x = 1 RETURN
+UPDATE t SET a = 1
+IF @x = 2 THROW
+UPDATE t SET a = 2
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (if_statement
+          (search_condition
+            (predicate
+              (expression
+                (primitive_expression
+                  (LOCAL_ID_)))
+              (comparison_operator)
+              (expression
+                (primitive_expression
+                  (primitive_constant
+                    (decimal_))))))
+          (sql_clauses
+            (another_statement
+              (return_statement))))))
+    (sql_clauses
+      (dml_clause
+        (update_statement
+          (full_table_name
+            (id_))
+          (update_elem
+            (full_column_name
+              (id_))
+            (expression
+              (primitive_expression
+                (primitive_constant
+                  (decimal_))))))))
+    (sql_clauses
+      (another_statement
+        (if_statement
+          (search_condition
+            (predicate
+              (expression
+                (primitive_expression
+                  (LOCAL_ID_)))
+              (comparison_operator)
+              (expression
+                (primitive_expression
+                  (primitive_constant
+                    (decimal_))))))
+          (sql_clauses
+            (another_statement
+              (throw_statement))))))
+    (sql_clauses
+      (dml_clause
+        (update_statement
+          (full_table_name
+            (id_))
+          (update_elem
+            (full_column_name
+              (id_))
+            (expression
+              (primitive_expression
+                (primitive_constant
+                  (decimal_))))))))))
+
+=====================================
+Cursor variables
+=====================================
+
+CREATE PROCEDURE p @c CURSOR VARYING OUTPUT AS
+DECLARE @d CURSOR, @e int
+
+---
+
+(tsql_file
+  (batch
+    (create_procedure
+      (object_name
+        (id_))
+      (parameter
+        (LOCAL_ID_)
+        (type_name
+          (id_))
+        (OUTPUT))
+      (body
+        (sql_clauses
+          (another_statement
+            (declare_statement
+              (variable_declaration
+                (LOCAL_ID_)
+                (type_name
+                  (id_)))
+              (variable_declaration
+                (LOCAL_ID_)
+                (type_name
+                  (id_))))))))))
+
+=====================================
+TRIM FROM
+=====================================
+
+SELECT TRIM(x FROM a), TRIM(LEADING '.' FROM a), TRIM(BOTH FROM a), leading FROM t
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (expression
+                            (full_column_name
+                              (id_)))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (string_lit))))
+                          (expression
+                            (full_column_name
+                              (id_)))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_
+                            (keyword)))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+=====================================
+JSON constructors with null clauses
+=====================================
+
+SELECT JSON_OBJECT('a': 1, 'b': NULL ABSENT ON NULL), JSON_ARRAY(1, NULL NULL ON NULL), JSON_ARRAY(ABSENT ON NULL)
+SELECT JSON_OBJECTAGG(k:v NULL ON NULL), JSON_ARRAYAGG(a ORDER BY a NULL ON NULL) FROM t
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (json_pair
+                            (expression
+                              (primitive_expression
+                                (primitive_constant
+                                  (string_lit))))
+                            (expression
+                              (primitive_expression
+                                (primitive_constant
+                                  (decimal_)))))
+                          (json_pair
+                            (expression
+                              (primitive_expression
+                                (primitive_constant
+                                  (string_lit))))
+                            (expression
+                              (primitive_expression
+                                (null_))))
+                          (null_clause
+                            (null_))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_))))
+                          (expression
+                            (primitive_expression
+                              (null_)))
+                          (null_clause
+                            (null_)
+                            (null_))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (null_clause
+                            (null_)))))))))))))
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (json_pair
+                            (expression
+                              (full_column_name
+                                (id_)))
+                            (expression
+                              (full_column_name
+                                (id_))))
+                          (null_clause
+                            (null_)
+                            (null_))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (function_call
+                          (object_name
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (order_by_clause
+                            (order_by_expression
+                              (expression
+                                (full_column_name
+                                  (id_)))))
+                          (null_clause
+                            (null_)
+                            (null_)))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+=====================================
+Parenthesized joins
+=====================================
+
+SELECT * FROM (a JOIN b ON a.i = b.i) LEFT JOIN (c CROSS JOIN d) ON c.i = a.i
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (asterisk)))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (table_source
+                        (table_source_item
+                          (full_table_name
+                            (id_)))
+                        (join_clause
+                          (table_source_item
+                            (full_table_name
+                              (id_)))
+                          (search_condition
+                            (predicate
+                              (expression
+                                (full_column_name
+                                  (id_)
+                                  (id_)))
+                              (comparison_operator)
+                              (expression
+                                (full_column_name
+                                  (id_)
+                                  (id_))))))))
+                    (join_clause
+                      (table_source_item
+                        (table_source
+                          (table_source_item
+                            (full_table_name
+                              (id_)))
+                          (join_clause
+                            (table_source_item
+                              (full_table_name
+                                (id_))))))
+                      (search_condition
+                        (predicate
+                          (expression
+                            (full_column_name
+                              (id_)
+                              (id_)))
+                          (comparison_operator)
+                          (expression
+                            (full_column_name
+                              (id_)
+                              (id_))))))))))))))))
+
+=====================================
+Full-text search over several columns
+=====================================
+
+SELECT a FROM t WHERE CONTAINS((a, b), 'x') OR FREETEXT((a, b), @s)
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))
+                (where_clause
+                  (search_condition
+                    (search_condition
+                      (predicate
+                        (column_list
+                          (full_column_name
+                            (id_))
+                          (full_column_name
+                            (id_)))
+                        (expression
+                          (primitive_expression
+                            (primitive_constant
+                              (string_lit))))))
+                    (search_condition
+                      (predicate
+                        (column_list
+                          (full_column_name
+                            (id_))
+                          (full_column_name
+                            (id_)))
+                        (expression
+                          (primitive_expression
+                            (LOCAL_ID_)))))))))))))))
+
+=====================================
+EXEC a string as a user
+=====================================
+
+EXEC ('SELECT 1') AS USER = 'u'
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (execute_statement
+          (execute)
+          (execute_body
+            (execute_var_string
+              (string_lit))
+            (as)
+            (string_lit)))))))
+
+=====================================
+COMMIT with delayed durability
+=====================================
+
+COMMIT TRAN t WITH (DELAYED_DURABILITY = ON)
+COMMIT
+WITH c AS (SELECT 1 a) SELECT a FROM c
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (transaction_statement
+          (id_)
+          (parenthesized_expression))))
+    (sql_clauses
+      (another_statement
+        (transaction_statement)))
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (with_clause
+            (common_table_expression
+              (id_)
+              (as)
+              (query_expression
+                (query_specification
+                  (select)
+                  (select_list
+                    (select_list_elem
+                      (expression_elem
+                        (expression
+                          (primitive_expression
+                            (primitive_constant
+                              (decimal_))))
+                        (as_column_alias
+                          (column_alias
+                            (id_))))))))))
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+=====================================
+SHUTDOWN, READTEXT and WRITETEXT
+=====================================
+
+SHUTDOWN WITH NOWAIT
+READTEXT t.c @p 0 10 HOLDLOCK
+WRITETEXT BULK t.c @p WITH LOG 'x'
+SHUTDOWN
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (simple_statement)))
+    (sql_clauses
+      (another_statement
+        (simple_statement
+          (full_column_name
+            (id_)
+            (id_))
+          (primitive_expression
+            (LOCAL_ID_))
+          (primitive_expression
+            (primitive_constant
+              (decimal_)))
+          (primitive_expression
+            (primitive_constant
+              (decimal_))))))
+    (sql_clauses
+      (another_statement
+        (simple_statement
+          (full_column_name
+            (id_)
+            (id_))
+          (primitive_expression
+            (LOCAL_ID_))
+          (primitive_expression
+            (primitive_constant
+              (string_lit))))))
+    (sql_clauses
+      (another_statement
+        (simple_statement)))))
+
+=====================================
+RAISERROR without parentheses
+=====================================
+
+RAISERROR 50001 'x'
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (raiserror_statement
+          (primitive_expression
+            (primitive_constant
+              (decimal_)))
+          (primitive_expression
+            (primitive_constant
+              (string_lit))))))))
+
+=====================================
+Concatenation and bit shift operators
+=====================================
+
+SELECT a || b, 1 << 2, 8 >> 1
+SET @x ||= 'a'
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (binary_expression
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (expression
+                            (full_column_name
+                              (id_)))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (binary_expression
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_))))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_))))))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (binary_expression
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_))))
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_)))))))))))))))
+    (sql_clauses
+      (another_statement
+        (set_statement
+          (LOCAL_ID_)
+          (assignment_operator)
+          (expression
+            (primitive_expression
+              (primitive_constant
+                (string_lit)))))))))

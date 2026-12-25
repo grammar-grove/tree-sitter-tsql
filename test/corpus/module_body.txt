@@ -1,0 +1,723 @@
+=====================================
+Procedure body of statements without semicolons
+=====================================
+
+CREATE PROCEDURE dbo.close_day @day date AS
+SET NOCOUNT ON
+UPDATE dbo.till SET closed = 1 WHERE opened = @day
+PRINT N'closed'
+GO
+
+---
+
+(tsql_file
+  (batch
+    (create_procedure
+      (object_name
+        (id_)
+        (id_))
+      (parameter
+        (LOCAL_ID_)
+        (type_name
+          (id_)))
+      (body
+        (sql_clauses
+          (another_statement
+            (set_statement
+              (id_))))
+        (sql_clauses
+          (dml_clause
+            (update_statement
+              (full_table_name
+                (id_)
+                (id_))
+              (update_elem
+                (full_column_name
+                  (id_))
+                (expression
+                  (primitive_expression
+                    (primitive_constant
+                      (decimal_)))))
+              (where_clause
+                (search_condition
+                  (predicate
+                    (expression
+                      (full_column_name
+                        (id_)))
+                    (comparison_operator)
+                    (expression
+                      (primitive_expression
+                        (LOCAL_ID_)))))))))
+        (sql_clauses
+          (another_statement
+            (print_statement
+              (expression
+                (primitive_expression
+                  (primitive_constant
+                    (string_lit)))))))))
+    (go_statement)))
+
+=====================================
+Semicolons after block openers
+=====================================
+
+CREATE PROC p AS
+BEGIN;
+  BEGIN TRY;
+    EXEC dbo.step_one
+  END TRY;
+  BEGIN CATCH;
+    THROW
+  END CATCH;
+END
+GO
+
+---
+
+(tsql_file
+  (batch
+    (create_procedure
+      (object_name
+        (id_))
+      (body
+        (sql_clauses
+          (another_statement
+            (block_statement
+              (sql_clauses
+                (another_statement
+                  (try_statement
+                    (sql_clauses
+                      (another_statement
+                        (execute_statement
+                          (execute)
+                          (execute_body
+                            (func_proc_name_server_database_schema
+                              (func_proc_name_database_schema
+                                (func_proc_name_schema
+                                  (id_)
+                                  (id_))))))))
+                    (sql_clauses
+                      (another_statement
+                        (throw_statement)))))))))))
+    (go_statement)))
+
+=====================================
+GO after an optional argument ends the batch
+=====================================
+
+CREATE PROC p AS
+RETURN
+GO
+CREATE PROC q AS
+EXEC dbo.tick
+  go 3 -- again
+
+---
+
+(tsql_file
+  (batch
+    (create_procedure
+      (object_name
+        (id_))
+      (body
+        (sql_clauses
+          (another_statement
+            (return_statement)))))
+    (go_statement))
+  (batch
+    (create_procedure
+      (object_name
+        (id_))
+      (body
+        (sql_clauses
+          (another_statement
+            (execute_statement
+              (execute)
+              (execute_body
+                (func_proc_name_server_database_schema
+                  (func_proc_name_database_schema
+                    (func_proc_name_schema
+                      (id_)
+                      (id_))))))))))
+    (go_statement
+      (integer)))
+  (comment))
+
+=====================================
+A column named go
+=====================================
+
+SELECT go FROM route GO
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_))
+                      (table_alias
+                        (id_)))))))))))))
+
+=====================================
+A label after ROLLBACK TRANSACTION
+=====================================
+
+ROLLBACK TRANSACTION
+Finish:
+GO
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (transaction_statement)))
+    (sql_clauses
+      (another_statement
+        (label_statement
+          (id_))))
+    (go_statement)))
+
+=====================================
+Natively compiled procedure
+=====================================
+
+CREATE PROCEDURE dbo.tally WITH NATIVE_COMPILATION, SCHEMABINDING AS
+BEGIN ATOMIC WITH (LANGUAGE = N'Deutsch', TRANSACTION ISOLATION LEVEL = SERIALIZABLE, DATEFIRST = 1)
+  DELETE FROM dbo.queue
+END
+
+---
+
+(tsql_file
+  (batch
+    (create_procedure
+      (object_name
+        (id_)
+        (id_))
+      (module_options
+        (module_option
+          (id_))
+        (module_option
+          (id_)))
+      (body
+        (sql_clauses
+          (another_statement
+            (block_statement
+              (parenthesized_expression)
+              (sql_clauses
+                (dml_clause
+                  (delete_statement
+                    (full_table_name
+                      (id_)
+                      (id_))))))))))))
+
+=====================================
+Inline function returning a query without parentheses
+=====================================
+
+CREATE FUNCTION dbo.open_tills() RETURNS TABLE AS RETURN SELECT id FROM dbo.till
+GO
+
+---
+
+(tsql_file
+  (batch
+    (create_function
+      (object_name
+        (id_)
+        (id_))
+      (table_type)
+      (body
+        (return_statement
+          (select_statement_standalone
+            (select_statement
+              (query_expression
+                (query_specification
+                  (select)
+                  (select_list
+                    (select_list_elem
+                      (expression_elem
+                        (expression
+                          (full_column_name
+                            (id_))))))
+                  (table_sources
+                    (table_source
+                      (table_source_item
+                        (full_table_name
+                          (id_)
+                          (id_))))))))))))
+    (go_statement)))
+
+=====================================
+Inline function returning a common table expression
+=====================================
+
+CREATE FUNCTION dbo.tree() RETURNS TABLE AS
+RETURN (WITH n AS (SELECT 1 AS depth) SELECT depth FROM n)
+
+---
+
+(tsql_file
+  (batch
+    (create_function
+      (object_name
+        (id_)
+        (id_))
+      (table_type)
+      (body
+        (return_statement
+          (with_clause
+            (common_table_expression
+              (id_)
+              (as)
+              (query_expression
+                (query_specification
+                  (select)
+                  (select_list
+                    (select_list_elem
+                      (expression_elem
+                        (expression
+                          (primitive_expression
+                            (primitive_constant
+                              (decimal_))))
+                        (as_column_alias
+                          (as)
+                          (column_alias
+                            (id_))))))))))
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+=====================================
+CLR modules
+=====================================
+
+CREATE PROCEDURE dbo.fetch_page @url nvarchar(400) AS EXTERNAL NAME Web.[Client].Download;
+GO
+
+---
+
+(tsql_file
+  (batch
+    (create_procedure
+      (object_name
+        (id_)
+        (id_))
+      (parameter
+        (LOCAL_ID_)
+        (type_name
+          (id_)
+          (type_arguments
+            (number))))
+      (body
+        (external_name
+          (object_name
+            (id_)
+            (id_
+              (delimited_name))
+            (id_)))))
+    (go_statement)))
+
+=====================================
+Trigger body
+=====================================
+
+CREATE TRIGGER dbo.till_audit ON dbo.till AFTER UPDATE AS
+IF UPDATE(closed)
+  INSERT INTO dbo.audit SELECT id FROM inserted
+
+---
+
+(tsql_file
+  (batch
+    (create_trigger
+      (object_name
+        (id_)
+        (id_))
+      (object_name
+        (id_)
+        (id_))
+      (body
+        (sql_clauses
+          (another_statement
+            (if_statement
+              (search_condition
+                (predicate
+                  (expression
+                    (full_column_name
+                      (id_)))))
+              (sql_clauses
+                (dml_clause
+                  (insert_statement
+                    (full_table_name
+                      (id_)
+                      (id_))
+                    (query_expression
+                      (query_specification
+                        (select)
+                        (select_list
+                          (select_list_elem
+                            (expression_elem
+                              (expression
+                                (full_column_name
+                                  (id_))))))
+                        (table_sources
+                          (table_source
+                            (table_source_item
+                              (full_table_name
+                                (id_)))))))))))))))))
+
+=====================================
+Ordered common table expression
+=====================================
+
+WITH top_one AS (SELECT TOP (1) id FROM dbo.till ORDER BY id), rest AS (SELECT 2 AS id)
+SELECT id FROM top_one
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (with_clause
+            (common_table_expression
+              (id_)
+              (as)
+              (query_expression
+                (query_specification
+                  (select)
+                  (top_clause
+                    (expression
+                      (primitive_expression
+                        (primitive_constant
+                          (decimal_)))))
+                  (select_list
+                    (select_list_elem
+                      (expression_elem
+                        (expression
+                          (full_column_name
+                            (id_))))))
+                  (table_sources
+                    (table_source
+                      (table_source_item
+                        (full_table_name
+                          (id_)
+                          (id_)))))))
+              (order_by_clause
+                (order_by_expression
+                  (expression
+                    (full_column_name
+                      (id_))))))
+            (common_table_expression
+              (id_)
+              (as)
+              (query_expression
+                (query_specification
+                  (select)
+                  (select_list
+                    (select_list_elem
+                      (expression_elem
+                        (expression
+                          (primitive_expression
+                            (primitive_constant
+                              (decimal_))))
+                        (as_column_alias
+                          (as)
+                          (column_alias
+                            (id_))))))))))
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+=====================================
+GO separators and names beginning with go
+=====================================
+
+/* seed */ EXEC dbo.seed
+Go /* done */
+GOTO gone
+go;
+gone:
+
+---
+
+(tsql_file
+  (comment)
+  (batch
+    (sql_clauses
+      (another_statement
+        (execute_statement
+          (execute)
+          (execute_body
+            (func_proc_name_server_database_schema
+              (func_proc_name_database_schema
+                (func_proc_name_schema
+                  (id_)
+                  (id_))))))))
+    (go_statement))
+  (comment)
+  (batch
+    (sql_clauses
+      (another_statement
+        (goto_statement
+          (id_))))
+    (go_statement))
+  (batch
+    (sql_clauses
+      (another_statement
+        (label_statement
+          (id_))))))
+
+=====================================
+View WITH CHECK OPTION after a table
+=====================================
+
+CREATE VIEW v AS SELECT a FROM t
+WITH CHECK OPTION
+GO
+
+---
+
+(tsql_file
+  (batch
+    (create_view
+      (object_name
+        (id_))
+      (body
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))
+    (go_statement)))
+
+=====================================
+View WITH CHECK OPTION after an alias
+=====================================
+
+CREATE VIEW v AS SELECT a FROM t AS x WITH CHECK OPTION;
+GO
+
+---
+
+(tsql_file
+  (batch
+    (create_view
+      (object_name
+        (id_))
+      (body
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_))
+                      (table_alias
+                        (as)
+                        (id_)))))))))))
+    (go_statement)))
+
+=====================================
+View WITH CHECK OPTION after GROUP BY
+=====================================
+
+CREATE VIEW v AS SELECT a FROM t GROUP BY a WITH CHECK OPTION
+
+---
+
+(tsql_file
+  (batch
+    (create_view
+      (object_name
+        (id_))
+      (body
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))
+                (groupby
+                  (groupby_)
+                  (group_by_item
+                    (expression
+                      (full_column_name
+                        (id_)))))))))))))
+
+=====================================
+View WITH CHECK OPTION after a common table expression
+=====================================
+
+CREATE VIEW v AS WITH c AS (SELECT a FROM t) SELECT a FROM c WITH CHECK OPTION
+
+---
+
+(tsql_file
+  (batch
+    (create_view
+      (object_name
+        (id_))
+      (body
+        (select_statement_standalone
+          (with_clause
+            (common_table_expression
+              (id_)
+              (as)
+              (query_expression
+                (query_specification
+                  (select)
+                  (select_list
+                    (select_list_elem
+                      (expression_elem
+                        (expression
+                          (full_column_name
+                            (id_))))))
+                  (table_sources
+                    (table_source
+                      (table_source_item
+                        (full_table_name
+                          (id_)))))))))
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))))))))))
+
+=====================================
+Keys, cookies, change tracking and a null output argument in a body
+=====================================
+
+CREATE PROCEDURE p AS
+REVERT WITH COOKIE = @c
+CLOSE ALL SYMMETRIC KEYS
+ALTER TABLE t ENABLE CHANGE_TRACKING WITH (TRACK_COLUMNS_UPDATED = ON)
+ALTER TABLE t DISABLE CHANGE_TRACKING
+EXEC q @c = NULL OUTPUT
+GO
+
+---
+
+(tsql_file
+  (batch
+    (create_procedure
+      (object_name
+        (id_))
+      (body
+        (sql_clauses
+          (another_statement
+            (simple_statement
+              (LOCAL_ID_))))
+        (sql_clauses
+          (symmetric_key_statement))
+        (sql_clauses
+          (alter_table
+            (object_name
+              (id_))
+            (table_action
+              (parenthesized_expression))))
+        (sql_clauses
+          (alter_table
+            (object_name
+              (id_))
+            (table_action)))
+        (sql_clauses
+          (another_statement
+            (execute_statement
+              (execute)
+              (execute_body
+                (func_proc_name_server_database_schema
+                  (func_proc_name_database_schema
+                    (func_proc_name_schema
+                      (id_))))
+                (execute_statement_arg
+                  (execute_statement_arg_named
+                    (LOCAL_ID_)
+                    (execute_parameter
+                      (null_)
+                      (OUTPUT))))))))))
+    (go_statement)))

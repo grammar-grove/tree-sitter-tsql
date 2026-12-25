@@ -20,18 +20,23 @@ commit.
   `WAITFOR`, transactions, `SET` options and `EXECUTE`.
 - Definitions and administration: tables, indexes, views, procedures, functions, triggers, schemas, types, sequences,
   synonyms, partitioning, security policies, principals, permissions, databases, backup, `DBCC`.
+- Server and database objects: endpoints, event sessions, assemblies, availability groups, audits, resource governor,
+  external data, keys, Service Broker objects and conversations, and the like.
 - sqlcmd: the `:setvar`, `:r`, `:connect`, `:on`, `:out`, `:exit` and `:quit` lines and `$(Name)` used as a name.
 
-Every function call is a `function_call` with a `name` and its arguments, whether the function is built in or not.
+Every function call is a `function_call` with a `name` and its arguments, whether the function is built in or not. A
+method of a value that is not a column (`@doc.value(...)`, `(...).nodes(...)`) is a `method_call`.
 The reserved keywords of T-SQL are not accepted as unquoted names.
 
-A view, procedure, function or trigger body is one `body` node that runs to the next `GO` or the end of the file, as
-the batch does in SQL Server. The statements inside it are not parsed. Block comments nest.
+A view, procedure, function or trigger has a `body` node holding its statements, which runs to the next `GO` or the end
+of the file, as the batch does in SQL Server. `GO` ends a batch only where nothing but comments or a `;` stands before it
+on its line and nothing but a count, `;` and comments follows it. Block comments nest.
 
 A `[...]` or `"..."` name is an `id_` with a `delimited_name` child holding the text between the delimiters.
 
-Server objects outside this list (for example endpoints, event sessions, assemblies and availability groups) are not
-covered yet and give parse errors.
+An `object_statement` names the kind of object in `object_kind` and keeps its options as names, constants and
+parenthesized token groups without telling them apart. The options of `CREATE DATABASE` and graph `MATCH` patterns are
+kept the same way.
 
 ## Known limitations
 
@@ -40,7 +45,10 @@ covered yet and give parse errors.
 - `WINDOW`, `THROW`, `ENABLE` and `DISABLE` need `AS` to be an alias: without it they begin a clause or a statement.
 - `OPENJSON` is not accepted as a column name.
 - The date part of `DATEADD`, `DATEDIFF` and the like parses as a column name: the call is an ordinary one.
-- `GO` is recognised by the word, not by standing alone on its line.
+- `ALTER SERVER CONFIGURATION SET` parses only with `SET name =` or `SET (`.
+- `CHANGETABLE`, the parameters of `EXECUTE ('...', ...) AT server`, `CREATE DEFAULT`, `CREATE RULE` and the
+  `LANGUAGE` term of `CONTAINS` and `FREETEXT` give parse errors, in a module body too.
+- SSMS template parameters (`<name, type, value>`) are replaced by SSMS before the script runs and give parse errors.
 
 ## Use
 

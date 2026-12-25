@@ -4,15 +4,25 @@ const any = (...words) => choice(...words.map((word) => kw(word)));
 const words = (...list) => seq(...list.map((word) => kw(word)));
 
 module.exports = {
-  block_statement: ($) => seq(kw("BEGIN"), repeat($.sql_clauses), kw("END")),
+  block_statement: ($) =>
+    seq(
+      kw("BEGIN"),
+      // A natively compiled module opens its atomic block with options.
+      optional(seq(words("ATOMIC", "WITH"), $.parenthesized_expression)),
+      repeat($._semicolon),
+      repeat($.sql_clauses),
+      kw("END"),
+    ),
 
   try_statement: ($) =>
     seq(
       words("BEGIN", "TRY"),
+      repeat($._semicolon),
       repeat($.sql_clauses),
       words("END", "TRY"),
-      optional(";"),
+      repeat($._semicolon),
       words("BEGIN", "CATCH"),
+      repeat($._semicolon),
       repeat($.sql_clauses),
       words("END", "CATCH"),
     ),
@@ -31,17 +41,40 @@ module.exports = {
 
   break_statement: (_) => kw("BREAK"),
   continue_statement: (_) => kw("CONTINUE"),
-  return_statement: ($) => prec.right(seq(kw("RETURN"), optional($.expression))),
+  return_statement: ($) =>
+    prec.right(seq(kw("RETURN"), optional(choice($.expression, seq("(", $.with_clause, $.select_statement, ")"))))),
   goto_statement: ($) => seq(kw("GOTO"), field("label", $.id_)),
-  label_statement: ($) => seq(field("label", alias($._name, $.id_)), token.immediate(":")),
-  waitfor_statement: ($) => seq(kw("WAITFOR"), any("DELAY", "TIME"), $.expression),
+  label_statement: ($) =>
+    seq(field("label", choice(alias($._label_name, $.id_), alias($._quoted_label, $.id_))), token.immediate(":")),
+
+  // The label names the scanner does not read. ~keep
+  _quoted_label: ($) =>
+    choice(
+      $.sqlcmd_variable,
+      seq("[", alias($._bracket_name, $.delimited_name), "]"),
+      seq('"', alias($._quoted_name, $.delimited_name), '"'),
+    ),
+  waitfor_statement: ($) =>
+    prec.right(
+      seq(
+        kw("WAITFOR"),
+        choice(
+          seq(any("DELAY", "TIME"), $.expression),
+          seq(
+            parens(choice($.receive_statement, $.get_conversation_group)),
+            optional(seq(",", kw("TIMEOUT"), $.expression)),
+          ),
+        ),
+      ),
+    ),
   print_statement: ($) => seq(kw("PRINT"), $.expression),
 
   raiserror_statement: ($) =>
     prec.right(
       seq(
         kw("RAISERROR"),
-        parens(commaSep1($.expression)),
+        // Without parentheses, the old form of a number and a message. ~keep
+        choice(parens(commaSep1($.expression)), seq($.primitive_expression, $.primitive_expression)),
         optional(seq(kw("WITH"), commaSep1(any("LOG", "NOWAIT", "SETERROR")))),
       ),
     ),
@@ -57,8 +90,13 @@ module.exports = {
       field("name", $.LOCAL_ID_),
       optional($.as),
       choice(
-        seq(field("type", $.type_name), optional(seq("=", field("value", $.expression)))),
+        seq(
+          field("type", $.type_name),
+          optional(seq(optional(kw("NOT")), $.null_)),
+          optional(seq("=", field("value", $.expression))),
+        ),
         field("type", $.table_type),
+        field("type", alias($._cursor_type, $.type_name)),
       ),
     ),
 
@@ -114,13 +152,23 @@ module.exports = {
           ),
         ),
         seq(words("TRANSACTION", "ISOLATION", "LEVEL"), $.isolation_level),
+        // A mutator method of a variable, such as `@doc.modify(...)`.
+        alias($._mutator_call, $.method_call),
         seq(
-          commaSep1(field("option", choice($.id_, alias(kw("IDENTITY_INSERT"), $.id_), $.statistics_option))),
+          commaSep1(
+            field(
+              "option",
+              choice($.id_, alias(kw("IDENTITY_INSERT"), $.id_), alias(kw("ROWCOUNT"), $.id_), $.statistics_option),
+            ),
+          ),
           optional(field("table", $.object_name)),
           field("value", choice(any("ON", "OFF"), $.expression)),
         ),
       ),
     ),
+
+  _mutator_call: ($) =>
+    seq(field("object", $.LOCAL_ID_), ".", field("name", $.id_), parens(optional(commaSep1($.expression)))),
 
   statistics_option: (_) => seq(kw("STATISTICS"), any("IO", "TIME", "XML", "PROFILE")),
 
@@ -344,17 +392,20 @@ module.exports = {
 
   symmetric_key_statement: ($) =>
     prec.right(
-      seq(
-        any("OPEN", "CLOSE"),
-        words("SYMMETRIC", "KEY"),
-        field("name", $.id_),
-        optional(
-          seq(
-            words("DECRYPTION", "BY"),
-            any("CERTIFICATE", "PASSWORD"),
-            choice(seq("=", $.string_lit), field("certificate", $.id_)),
+      choice(
+        seq(
+          any("OPEN", "CLOSE"),
+          words("SYMMETRIC", "KEY"),
+          field("name", $.id_),
+          optional(
+            seq(
+              words("DECRYPTION", "BY"),
+              any("CERTIFICATE", "PASSWORD"),
+              choice(seq("=", $.string_lit), field("certificate", $.id_)),
+            ),
           ),
         ),
+        words("CLOSE", "ALL", "SYMMETRIC", "KEYS"),
       ),
     ),
 
@@ -379,44 +430,72 @@ module.exports = {
       any("ENABLE", "DISABLE"),
     ),
 
+  // No precedence on `CREATE DATABASE` and `MODIFY`: see the conflict of `database_statement`. ~keep
   database_statement: ($) =>
-    prec.right(
-      seq(
-        any("CREATE", "ALTER"),
-        kw("DATABASE"),
-        field("database", choice($.id_, alias(kw("CURRENT"), $.id_))),
-        optional(
-          choice(
-            seq(
-              kw("SET"),
-              commaSep1($.database_option),
-              optional(
-                seq(
-                  kw("WITH"),
-                  choice(
-                    kw("NO_WAIT"),
-                    seq(kw("ROLLBACK"), choice(kw("IMMEDIATE"), seq(kw("AFTER"), $.integer, optional(kw("SECONDS"))))),
+    choice(
+      // The options and file specifications of a new database are not parsed further. ~keep
+      seq(words("CREATE", "DATABASE"), field("database", $.id_), repeat($._object_clause)),
+      prec.right(
+        seq(
+          words("ALTER", "DATABASE"),
+          field("database", choice($.id_, alias(kw("CURRENT"), $.id_))),
+          optional(
+            choice(
+              seq(
+                kw("SET"),
+                commaSep1($.database_option),
+                optional(
+                  seq(
+                    kw("WITH"),
+                    choice(
+                      kw("NO_WAIT"),
+                      seq(
+                        kw("ROLLBACK"),
+                        choice(kw("IMMEDIATE"), seq(kw("AFTER"), $.integer, optional(kw("SECONDS")))),
+                      ),
+                    ),
                   ),
                 ),
               ),
+              seq(kw("COLLATE"), $.id_),
+              $.file_change,
             ),
-            seq(kw("COLLATE"), $.id_),
-            $.file_change,
-            seq(kw("MODIFY"), $.id_, choice($.parenthesized_expression, seq("=", $.expression))),
           ),
         ),
+      ),
+      seq(
+        words("ALTER", "DATABASE"),
+        field("database", choice($.id_, alias(kw("CURRENT"), $.id_))),
+        kw("MODIFY"),
+        choice($.id_, alias(kw("FILE"), $.id_)),
+        repeat1($._object_clause),
       ),
     ),
 
   database_option: ($) =>
     prec.right(
       seq(
-        field("name", $.id_),
-        optional(
-          choice(
-            any("ON", "OFF", "FULL", "SIMPLE"),
-            seq("=", choice($.expression, alias(any("ON", "OFF", "FULL"), $.id_))),
-            $.expression,
+        choice(
+          seq(kw("MOVE"), choice($.string_lit, $.LOCAL_ID_, $.id_), kw("TO"), choice($.string_lit, $.LOCAL_ID_, $.id_)),
+          seq(
+            field("name", choice($.id_, alias(kw("FILE"), $.id_))),
+            optional(
+              choice(
+                any("ON", "OFF", "FULL", "SIMPLE"),
+                seq(kw("CLEAR"), optional(kw("ALL"))),
+                seq("=", $.constant, any("SECONDS", "MINUTES", "HOURS", "DAYS")),
+                seq(
+                  "=",
+                  choice(
+                    $.expression,
+                    seq(alias(any("ON", "OFF", "FULL"), $.id_), optional($.parenthesized_expression)),
+                  ),
+                ),
+                $.id_,
+                $.constant,
+                $.parenthesized_expression,
+              ),
+            ),
           ),
         ),
       ),
@@ -438,7 +517,17 @@ module.exports = {
         words("UPDATE", "STATISTICS"),
         field("table", $.object_name),
         optional(choice(alias($._name, $.id_), $.parenthesized_expression)),
-        optional(seq(kw("WITH"), commaSep1(seq($.id_, optional(seq($.integer, optional(any("PERCENT", "ROWS")))))))),
+        optional(
+          seq(
+            kw("WITH"),
+            commaSep1(
+              seq(
+                choice($.id_, alias(kw("ROWCOUNT"), $.id_)),
+                optional(choice(seq("=", $.expression), seq($.integer, optional(any("PERCENT", "ROWS"))))),
+              ),
+            ),
+          ),
+        ),
       ),
     ),
 
@@ -451,12 +540,13 @@ module.exports = {
           any("FILELISTONLY", "HEADERONLY", "VERIFYONLY", "LABELONLY"),
         ),
         optional(seq(any("TO", "FROM"), commaSep1($.backup_device))),
+        repeat(seq(words("MIRROR", "TO"), commaSep1($.backup_device))),
         optional(seq(kw("WITH"), commaSep1($.database_option))),
       ),
     ),
 
   backup_device: ($) =>
-    choice($.id_, $.LOCAL_ID_, seq(any("DISK", "URL", "TAPE"), "=", choice($.string_lit, $.LOCAL_ID_))),
+    choice($.id_, $.LOCAL_ID_, seq(any("DISK", "URL", "TAPE"), "=", choice($.string_lit, $.LOCAL_ID_, $.id_))),
 
   create_partition_function: ($) =>
     seq(
@@ -580,7 +670,7 @@ module.exports = {
       seq(
         kw("ADD"),
         choice(
-          seq(kw("FILEGROUP"), $.id_, optional(seq(kw("CONTAINS"), $.id_))),
+          seq(kw("FILEGROUP"), $.id_, optional(seq(kw("CONTAINS"), $.id_)), optional($.default)),
           seq(
             optional(kw("LOG")),
             kw("FILE"),
@@ -607,10 +697,29 @@ module.exports = {
         kw("CHECKPOINT"),
         seq(kw("RECONFIGURE"), optional(words("WITH", "OVERRIDE"))),
         seq(kw("KILL"), $.expression),
-        kw("REVERT"),
+        seq(kw("REVERT"), optional(seq(words("WITH", "COOKIE"), "=", $.LOCAL_ID_))),
         seq(kw("SETUSER"), optional($.string_lit)),
+        seq(kw("SHUTDOWN"), optional(words("WITH", "NOWAIT"))),
+        seq(
+          kw("READTEXT"),
+          field("column", $.full_column_name),
+          field("pointer", $._text_argument),
+          field("offset", $._text_argument),
+          field("size", $._text_argument),
+          optional(kw("HOLDLOCK")),
+        ),
+        seq(
+          kw("WRITETEXT"),
+          optional(kw("BULK")),
+          field("column", $.full_column_name),
+          field("pointer", $._text_argument),
+          optional(words("WITH", "LOG")),
+          field("data", $._text_argument),
+        ),
       ),
     ),
+
+  _text_argument: ($) => $.primitive_expression,
 
   bulk_insert: ($) =>
     prec.right(

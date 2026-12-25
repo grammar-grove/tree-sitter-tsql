@@ -3,9 +3,22 @@ const { kw, commaSep1, parens } = require("./utils.js");
 module.exports = {
   select_statement_standalone: ($) => seq(optional($.with_clause), $.select_statement),
 
-  with_clause: ($) => seq(kw("WITH"), commaSep1($.common_table_expression)),
+  with_clause: ($) =>
+    seq(
+      kw("WITH"),
+      choice(
+        commaSep1($.common_table_expression),
+        seq(kw("XMLNAMESPACES"), $.parenthesized_expression, repeat(seq(",", $.common_table_expression))),
+      ),
+    ),
 
-  common_table_expression: ($) => seq(field("name", $.id_), optional($.column_list), $.as, parens($.query_expression)),
+  common_table_expression: ($) =>
+    seq(
+      field("name", $.id_),
+      optional($.column_list),
+      $.as,
+      parens($.query_expression, optional(seq($.order_by_clause, optional($.offset_clause))), optional($.for_clause)),
+    ),
 
   select_statement: ($) =>
     prec.right(
@@ -101,7 +114,10 @@ module.exports = {
 
   groupby_: (_) => seq(kw("GROUP"), kw("BY")),
 
-  group_by_item: ($) => choice($.expression, $.grouping_sets, seq("(", ")")),
+  group_by_item: ($) => choice($.expression, $.grouping_sets, $.rollup, seq("(", ")")),
+
+  // `ROLLUP` and `CUBE` over column groups; over plain columns they read as calls. ~keep
+  rollup: ($) => prec.dynamic(-1, seq(choice(kw("ROLLUP"), kw("CUBE")), parens(commaSep1($.grouping_set)))),
 
   grouping_sets: ($) => seq(kw("GROUPING"), kw("SETS"), parens(commaSep1($.grouping_set))),
 
@@ -120,15 +136,75 @@ module.exports = {
   table_source_item: ($) =>
     prec.right(
       seq(
-        choice($.full_table_name, $.LOCAL_ID_, $.subquery, $.function_call, $.derived_values, $.openjson),
+        choice(
+          $.full_table_name,
+          $.LOCAL_ID_,
+          $.subquery,
+          $.function_call,
+          seq("::", $.function_call),
+          $.method_call,
+          $.derived_values,
+          $.openjson,
+          $.openrowset_bulk,
+          $.predict,
+          $.full_text_table,
+          seq("(", alias($._joined_source, $.table_source), ")"),
+        ),
         optional($.system_time),
+        // A node or edge table whose rows a path pattern repeats. ~keep
+        // One token, so that `FOR` alone starts a `FOR XML` or `FOR JSON` clause. ~keep
+        optional(alias(token(prec(1, /[Ff][Oo][Rr]\s+[Pp][Aa][Tt][Hh]/)), "FOR PATH")),
         optional(seq($.table_alias, optional($.column_alias_list))),
         optional($.table_sample),
         optional($.table_hints),
       ),
     ),
 
+  // A join in parentheses, which joins before what stands around it. ~keep
+  _joined_source: ($) =>
+    prec.right(seq($.table_source_item, repeat1(choice($.join_clause, $.pivot_clause, $.unpivot_clause)))),
+
   derived_values: ($) => parens($.values_clause),
+
+  full_text_table: ($) =>
+    seq(
+      choice(kw("CONTAINSTABLE"), kw("FREETEXTTABLE")),
+      parens(
+        field("table", $.object_name),
+        ",",
+        field("columns", choice("*", $.full_column_name, $.column_list)),
+        ",",
+        field("search", $.expression),
+        repeat(seq(",", optional(kw("LANGUAGE")), $.expression)),
+      ),
+    ),
+
+  openrowset_bulk: ($) =>
+    seq(kw("OPENROWSET"), parens(kw("BULK"), field("file", $.expression), repeat(seq(",", $.bulk_option)))),
+
+  bulk_option: ($) =>
+    choice(
+      seq(field("name", choice($.id_, alias(kw("ORDER"), $.id_))), optional(seq("=", field("value", $.expression)))),
+      seq(kw("ORDER"), $.parenthesized_expression),
+    ),
+
+  predict: ($) =>
+    prec.right(
+      seq(
+        kw("PREDICT"),
+        parens(
+          kw("MODEL"),
+          "=",
+          field("model", $.expression),
+          ",",
+          kw("DATA"),
+          "=",
+          field("data", $.table_source_item),
+          repeat(seq(",", kw("RUNTIME"), "=", field("runtime", $.id_))),
+        ),
+        optional(seq(kw("WITH"), parens(commaSep1($.rowset_column)))),
+      ),
+    ),
 
   column_alias_list: ($) => parens(commaSep1(alias($._unkeyworded_column_alias, $.column_alias))),
 

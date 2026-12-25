@@ -9,10 +9,15 @@ module.exports = {
     prec.right(
       seq(
         kw("CREATE"),
+        optional(kw("EXTERNAL")),
         kw("TABLE"),
         field("name", $.object_name),
-        $.table_element_list,
-        optional(seq(kw("AS"), choice(kw("NODE"), kw("EDGE")))),
+        choice(
+          seq($.table_element_list, optional(seq(kw("AS"), choice(kw("NODE"), kw("EDGE"))))),
+          seq(kw("AS"), choice(kw("NODE"), kw("EDGE"))),
+          // `CREATE TABLE AS SELECT` of Azure Synapse. ~keep
+          seq(kw("WITH"), $.parenthesized_expression, kw("AS"), $.select_statement_standalone),
+        ),
         repeat($.table_option),
       ),
     ),
@@ -73,10 +78,23 @@ module.exports = {
         seq(kw("GENERATED"), kw("ALWAYS"), kw("AS"), $.id_, choice(kw("START"), kw("END"))),
         seq(kw("CONSTRAINT"), field("constraint", $.id_)),
         seq($.default, $.expression, optional(seq(kw("WITH"), kw("VALUES")))),
-        seq($._key_kind, optional($._clustering), repeat($.index_option)),
+        seq(
+          $._key_kind,
+          optional($._clustering),
+          optional(kw("HASH")),
+          optional($.column_list),
+          repeat($.index_option),
+        ),
         seq(optional(seq(kw("FOREIGN"), kw("KEY"), optional($.column_list))), $.references_clause),
         seq(kw("CHECK"), optional($._not_for_replication), $.parenthesized_expression),
-        seq(kw("INDEX"), $.id_, optional($._clustering)),
+        seq(
+          kw("INDEX"),
+          $.id_,
+          optional($._clustering),
+          optional(kw("HASH")),
+          optional($.column_list),
+          repeat($.index_option),
+        ),
       ),
     ),
 
@@ -90,7 +108,7 @@ module.exports = {
       seq(kw("ON"), $._storage),
     ),
 
-  column_list: ($) => parens(commaSep1(seq($.id_, optional(choice($.asc_, $.desc_))))),
+  column_list: ($) => parens(commaSep1(seq(choice($.id_, $.pseudo_column), optional(choice($.asc_, $.desc_))))),
 
   references_clause: ($) =>
     prec.right(
@@ -137,10 +155,28 @@ module.exports = {
 
   parenthesized_expression: ($) => $._group,
 
-  // A module body runs to the end of its batch, so it is kept as tokens up to `GO` or the end of the file. ~keep
-  _view_body: ($) => prec.right(seq(choice(kw("SELECT"), kw("WITH"), $._group), repeat($._loose_token))),
-  _procedure_body: ($) => prec.right(repeat1($._loose_token)),
-  _function_body: ($) => prec.right(seq(choice(kw("BEGIN"), kw("RETURN"), kw("EXTERNAL")), repeat($._loose_token))),
+  // A module body runs to the end of its batch: only `GO` or the end of the file closes it. ~keep
+  _view_body: ($) =>
+    prec.right(seq($.select_statement_standalone, optional($._with_check_option), repeat($._semicolon))),
+  // One token, so that `WITH` after a table, an alias or `GROUP BY` does not take it for a hint or `ROLLUP`. ~keep
+  _with_check_option: (_) =>
+    alias(token(prec(1, /[Ww][Ii][Tt][Hh]\s+[Cc][Hh][Ee][Cc][Kk]\s+[Oo][Pp][Tt][Ii][Oo][Nn]/)), "WITH CHECK OPTION"),
+  _procedure_body: ($) =>
+    prec.right(choice(seq($.external_name, repeat($._semicolon)), seq(repeat($._semicolon), repeat1($.sql_clauses)))),
+  _function_body: ($) =>
+    prec.right(
+      choice(
+        seq($.external_name, repeat($._semicolon)),
+        seq($.block_statement, repeat($._semicolon)),
+        seq(choice($.return_statement, alias($._return_query, $.return_statement)), repeat($._semicolon)),
+      ),
+    ),
+
+  // An inline function may return its query without parentheses. In parentheses it reads both as this and as a
+  // subquery: the subquery wins, so that an incremental parse cannot choose differently than a full one. ~keep
+  _return_query: ($) => prec.dynamic(-1, seq(kw("RETURN"), $.select_statement_standalone)),
+
+  external_name: ($) => seq(kw("EXTERNAL"), kw("NAME"), field("name", $.object_name)),
 
   create_view: ($) =>
     prec.right(
@@ -209,11 +245,13 @@ module.exports = {
       seq(
         field("name", $.LOCAL_ID_),
         optional(kw("AS")),
-        field("type", $.type_name),
+        field("type", choice($.type_name, alias($._cursor_type, $.type_name))),
         repeat($._parameter_option),
         optional(seq("=", field("default", $.expression), repeat($._parameter_option))),
       ),
     ),
+
+  _cursor_type: ($) => field("name", alias(kw("CURSOR"), $.id_)),
 
   _parameter_option: ($) => choice(kw("VARYING"), $.null_, seq(kw("NOT"), $.null_), $.OUTPUT, kw("READONLY")),
 

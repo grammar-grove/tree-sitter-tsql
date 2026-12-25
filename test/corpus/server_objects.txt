@@ -1,0 +1,519 @@
+=====================================
+Endpoint
+=====================================
+
+CREATE ENDPOINT till_sync AUTHORIZATION dbo STATE = STOPPED AS TCP (LISTENER_PORT = 5099, LISTENER_IP = ALL)
+FOR SERVICE_BROKER (MESSAGE_FORWARDING = DISABLED)
+GO
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (id_)
+          (id_)
+          (id_)
+          (id_)
+          (parenthesized_expression)
+          (id_)
+          (parenthesized_expression))))
+    (go_statement)))
+
+=====================================
+Event session
+=====================================
+
+CREATE EVENT SESSION slow_calls ON SERVER
+ADD EVENT sqlserver.rpc_completed(WHERE duration > 1000)
+ADD TARGET package0.ring_buffer
+WITH (MAX_DISPATCH_LATENCY = 5 SECONDS);
+ALTER EVENT SESSION slow_calls ON SERVER STATE = START
+ALTER EVENT SESSION slow_calls ON SERVER DROP EVENT sqlserver.rpc_completed
+DROP EVENT SESSION slow_calls ON SERVER
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (id_)
+          (id_)
+          (id_)
+          (id_)
+          (parenthesized_expression)
+          (id_)
+          (id_)
+          (id_)
+          (parenthesized_expression))))
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (id_)
+          (id_)
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (id_)
+          (id_))))
+    (sql_clauses
+      (drop_statement
+        (object_name
+          (id_))))))
+
+=====================================
+Assembly
+=====================================
+
+CREATE ASSEMBLY Geometry AUTHORIZATION dbo FROM 0x4D5A WITH PERMISSION_SET = SAFE;
+DROP ASSEMBLY IF EXISTS Geometry;
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (id_)
+          (binary)
+          (id_)
+          (id_))))
+    (sql_clauses
+      (drop_statement
+        (object_name
+          (id_))))))
+
+=====================================
+Availability group
+=====================================
+
+CREATE AVAILABILITY GROUP ledger FOR DATABASE books
+REPLICA ON N'north' WITH (FAILOVER_MODE = AUTOMATIC);
+ALTER AVAILABILITY GROUP ledger ADD DATABASE archive;
+ALTER AVAILABILITY GROUP ledger GRANT CREATE ANY DATABASE;
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (id_)
+          (id_)
+          (string_lit)
+          (parenthesized_expression))))
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_))))))
+
+=====================================
+Resource governor
+=====================================
+
+CREATE RESOURCE POOL reports WITH (MAX_CPU_PERCENT = 20)
+CREATE WORKLOAD GROUP nightly USING reports, EXTERNAL scripts
+ALTER RESOURCE GOVERNOR RECONFIGURE
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (parenthesized_expression))))
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (id_)
+          (id_)
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind))))))
+
+=====================================
+External data source and table
+=====================================
+
+CREATE EXTERNAL DATA SOURCE lake WITH (LOCATION = 'abfss://raw@account')
+CREATE EXTERNAL TABLE ext.visit (id int) WITH (DATA_SOURCE = lake)
+DROP EXTERNAL TABLE ext.visit
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (parenthesized_expression))))
+    (sql_clauses
+      (create_table
+        (object_name
+          (id_)
+          (id_))
+        (table_element_list
+          (column_definition
+            (id_)
+            (type_name
+              (id_))))
+        (table_option
+          (parenthesized_expression))))
+    (sql_clauses
+      (drop_statement
+        (object_name
+          (id_)
+          (id_))))))
+
+=====================================
+Server audit
+=====================================
+
+CREATE SERVER AUDIT trail TO FILE (FILEPATH = 'D:\audit') WHERE object_name = 'till'
+CREATE DATABASE AUDIT SPECIFICATION trail_db FOR SERVER AUDIT trail ADD (SELECT ON dbo.till BY public)
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (parenthesized_expression)
+          (id_)
+          (string_lit))))
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (id_)
+          (id_)
+          (id_)
+          (parenthesized_expression))))))
+
+=====================================
+Database scoped configuration
+=====================================
+
+ALTER DATABASE SCOPED CONFIGURATION SET MAXDOP = 4
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (number))))))
+
+=====================================
+New database and file changes
+=====================================
+
+CREATE DATABASE books CONTAINMENT = NONE ON PRIMARY (NAME = books, FILENAME = 'D:\books.mdf')
+  LOG ON (NAME = books_log, FILENAME = 'D:\books.ldf') COLLATE Latin1_General_CI_AS
+ALTER DATABASE books MODIFY FILEGROUP [PRIMARY] DEFAULT
+ALTER DATABASE books SET QUERY_STORE = ON (OPERATION_MODE = READ_WRITE)
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (database_statement
+        (id_)
+        (id_)
+        (id_)
+        (parenthesized_expression)
+        (id_)
+        (parenthesized_expression)
+        (id_)))
+    (sql_clauses
+      (database_statement
+        (id_)
+        (id_)
+        (id_
+          (delimited_name))))
+    (sql_clauses
+      (database_statement
+        (id_)
+        (database_option
+          (id_)
+          (parenthesized_expression))))))
+
+=====================================
+Service Broker objects
+=====================================
+
+CREATE MESSAGE TYPE [//till/closed] VALIDATION = NONE
+CREATE CONTRACT [//till/day] ([//till/closed] SENT BY INITIATOR)
+CREATE QUEUE dbo.closings WITH STATUS = ON
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_
+            (delimited_name))
+          (id_)
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_
+            (delimited_name))
+          (parenthesized_expression))))
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (id_)
+          (id_))))))
+
+=====================================
+Service Broker conversation
+=====================================
+
+BEGIN DIALOG CONVERSATION @h FROM SERVICE clerk TO SERVICE 'office' ON CONTRACT [//till/day] WITH ENCRYPTION = OFF;
+SEND ON CONVERSATION @h MESSAGE TYPE [//till/closed] (@body);
+WAITFOR (RECEIVE TOP (1) @type = message_type_name FROM dbo.closings), TIMEOUT 1000;
+END CONVERSATION @h;
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (begin_dialog
+          (LOCAL_ID_)
+          (id_)
+          (expression
+            (primitive_expression
+              (primitive_constant
+                (string_lit))))
+          (id_
+            (delimited_name))
+          (database_option
+            (id_)))))
+    (sql_clauses
+      (another_statement
+        (send_statement
+          (LOCAL_ID_)
+          (id_
+            (delimited_name))
+          (expression
+            (primitive_expression
+              (LOCAL_ID_))))))
+    (sql_clauses
+      (another_statement
+        (waitfor_statement
+          (receive_statement
+            (top_clause
+              (expression
+                (primitive_expression
+                  (primitive_constant
+                    (decimal_)))))
+            (select_list
+              (select_list_elem
+                (LOCAL_ID_)
+                (expression
+                  (full_column_name
+                    (id_)))))
+            (object_name
+              (id_)
+              (id_)))
+          (expression
+            (primitive_expression
+              (primitive_constant
+                (decimal_)))))))
+    (sql_clauses
+      (another_statement
+        (end_conversation
+          (expression
+            (primitive_expression
+              (LOCAL_ID_))))))))
+
+=====================================
+Unterminated object statement before SET and GRANT
+=====================================
+
+CREATE QUEUE q
+SET NOCOUNT ON
+CREATE QUEUE r WITH STATUS = ON
+GRANT SELECT ON t TO u
+CREATE DATABASE d
+SET @x = 1
+CREATE DATABASE e COLLATE c
+GRANT SELECT ON t TO u
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (set_statement
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (permission_statement
+          (permission)
+          (object_name
+            (id_))
+          (id_))))
+    (sql_clauses
+      (database_statement
+        (id_)))
+    (sql_clauses
+      (another_statement
+        (set_statement
+          (LOCAL_ID_)
+          (expression
+            (primitive_expression
+              (primitive_constant
+                (decimal_)))))))
+    (sql_clauses
+      (database_statement
+        (id_)
+        (id_)))
+    (sql_clauses
+      (another_statement
+        (permission_statement
+          (permission)
+          (object_name
+            (id_))
+          (id_))))))
+
+=====================================
+Unterminated object statement before ADD SIGNATURE and a label
+=====================================
+
+CREATE QUEUE q
+ADD SIGNATURE TO p BY CERTIFICATE c
+CREATE DATABASE d
+ADD COUNTER SIGNATURE TO p BY CERTIFICATE c
+ALTER DATABASE d MODIFY FILE (NAME = a)
+done:
+CREATE QUEUE r
+retry:
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (id_)
+          (id_))))
+    (sql_clauses
+      (database_statement
+        (id_)))
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (id_)
+          (id_))))
+    (sql_clauses
+      (database_statement
+        (id_)
+        (id_)
+        (parenthesized_expression)))
+    (sql_clauses
+      (another_statement
+        (label_statement
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (label_statement
+          (id_))))))
+
+=====================================
+Populate a full-text index
+=====================================
+
+ALTER FULLTEXT INDEX ON t START FULL POPULATION
+
+---
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (id_)
+          (id_))))))

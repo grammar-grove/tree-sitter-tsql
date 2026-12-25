@@ -115,7 +115,6 @@ module.exports = [
   "PERCENT",
   "PIVOT",
   "PLAN",
-  "PRECISION",
   "PRIMARY",
   "PRINT",
   "PROC",

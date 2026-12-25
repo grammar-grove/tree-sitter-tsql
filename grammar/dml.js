@@ -1,5 +1,9 @@
 const { kw, commaSep1, parens } = require("./utils.js");
 
+const { droppableKinds } = require("./server.js");
+
+const words = (...list) => seq(...list.map((word) => kw(word)));
+
 module.exports = {
   dml_clause: ($) =>
     choice(
@@ -82,13 +86,18 @@ module.exports = {
     ),
 
   update_elem: ($) =>
-    seq(
-      field("target", choice($.full_column_name, $.LOCAL_ID_)),
-      choice("=", $.assignment_operator),
-      field("value", $.expression),
+    choice(
+      seq(
+        optional(seq(field("variable", $.LOCAL_ID_), "=")),
+        field("target", choice($.full_column_name, $.LOCAL_ID_)),
+        choice("=", $.assignment_operator),
+        field("value", $.expression),
+      ),
+      // A mutator method, such as `column.modify(...)`.
+      $.function_call,
     ),
 
-  assignment_operator: (_) => choice("+=", "-=", "*=", "/=", "%=", "&=", "^=", "|="),
+  assignment_operator: (_) => choice("+=", "-=", "*=", "/=", "%=", "&=", "^=", "|=", "||="),
 
   where_clause: ($) =>
     seq(
@@ -118,15 +127,26 @@ module.exports = {
         choice($.expression, seq(choice(kw("ALL"), kw("ANY"), kw("SOME")), $.subquery)),
       ),
       seq($.expression, kw("IS"), optional(kw("NOT")), $.null_),
+      seq($.expression, kw("IS"), optional(kw("NOT")), kw("DISTINCT"), kw("FROM"), $.expression),
       seq($.expression, optional(kw("NOT")), kw("IN"), choice($.subquery, parens(commaSep1($.expression)))),
       prec.right(
         seq($.expression, optional(kw("NOT")), kw("LIKE"), $.expression, optional(seq(kw("ESCAPE"), $.expression))),
       ),
       seq($.expression, optional(kw("NOT")), kw("BETWEEN"), $.expression, kw("AND"), $.expression),
       seq(kw("EXISTS"), $.subquery),
+      // A graph pattern is kept as tokens.
+      seq(kw("MATCH"), alias($.parenthesized_expression, $.match_pattern)),
+      seq(kw("REGEXP_LIKE"), parens(commaSep1($.expression))),
       // Full-text predicates and `UPDATE(column)` in a trigger are true or false by themselves.
       seq(choice(kw("CONTAINS"), kw("FREETEXT"), kw("UPDATE")), parens(commaSep1(choice($.expression, "*")))),
+      // A full-text search over several columns. ~keep
+      seq(
+        choice(kw("CONTAINS"), kw("FREETEXT")),
+        parens(alias($._search_columns, $.column_list), ",", commaSep1($.expression)),
+      ),
     ),
+
+  _search_columns: ($) => parens($.full_column_name, repeat1(seq(",", $.full_column_name))),
 
   comparison_operator: (_) => choice("=", "<>", "!=", "<", ">", "<=", ">=", "!<", "!>"),
 
@@ -159,11 +179,14 @@ module.exports = {
               seq(kw("EXTERNAL"), kw("MODEL")),
               seq(kw("SYMMETRIC"), kw("KEY")),
               seq(kw("FULLTEXT"), kw("CATALOG")),
+              ...droppableKinds(),
             ),
             optional($._if_exists),
             commaSep1($.object_name),
+            optional(seq(kw("ON"), choice(kw("SERVER"), kw("DATABASE"), words("ALL", "SERVER")))),
           ),
           seq(kw("INDEX"), optional($._if_exists), commaSep1($.drop_index)),
+          seq(words("FULLTEXT", "INDEX", "ON"), $.object_name),
         ),
       ),
     ),
@@ -195,7 +218,13 @@ module.exports = {
           $.object_name,
           optional(seq(kw("PARTITION"), $.expression)),
         ),
-        seq(choice(kw("ENABLE"), kw("DISABLE")), kw("TRIGGER"), choice(kw("ALL"), commaSep1($.object_name))),
+        seq(
+          choice(kw("ENABLE"), kw("DISABLE")),
+          choice(
+            seq(kw("TRIGGER"), choice(kw("ALL"), commaSep1($.object_name))),
+            seq(kw("CHANGE_TRACKING"), optional(seq(kw("WITH"), $.parenthesized_expression))),
+          ),
+        ),
       ),
     ),
 
@@ -203,9 +232,42 @@ module.exports = {
 
   drop_clause: ($) => prec.right(seq(kw("DROP"), commaSep1($.drop_item))),
 
-  drop_item: ($) => seq(optional(choice(kw("CONSTRAINT"), kw("COLUMN"))), optional($._if_exists), field("name", $.id_)),
+  drop_item: ($) =>
+    prec.right(
+      choice(
+        seq(
+          optional(choice(kw("CONSTRAINT"), kw("COLUMN"))),
+          optional($._if_exists),
+          field("name", $.id_),
+          optional(seq(kw("WITH"), $.parenthesized_expression)),
+        ),
+        words("PERIOD", "FOR", "SYSTEM_TIME"),
+      ),
+    ),
 
-  alter_column_clause: ($) => prec.right(seq(kw("ALTER"), kw("COLUMN"), $.column_definition)),
+  alter_column_clause: ($) =>
+    prec.right(
+      seq(
+        kw("ALTER"),
+        kw("COLUMN"),
+        choice(
+          seq($.column_definition, optional(seq(kw("WITH"), $.parenthesized_expression))),
+          seq(
+            field("name", $.id_),
+            choice(kw("ADD"), kw("DROP")),
+            choice(
+              kw("MASKED"),
+              kw("ROWGUIDCOL"),
+              kw("PERSISTED"),
+              kw("SPARSE"),
+              kw("HIDDEN"),
+              seq(words("NOT", "FOR", "REPLICATION")),
+            ),
+            optional(seq(kw("WITH"), $.parenthesized_expression)),
+          ),
+        ),
+      ),
+    ),
 
   check_constraint_clause: ($) =>
     seq(optional(seq(kw("WITH"), $._check_mode)), $._check_mode, kw("CONSTRAINT"), choice(kw("ALL"), commaSep1($.id_))),

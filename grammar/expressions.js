@@ -13,7 +13,6 @@ const RESERVED_FUNCTIONS = [
   "OPENROWSET",
   "OPENXML",
   "RIGHT",
-  "UPDATE",
 ];
 // Reserved words that are values without parentheses. ~keep
 const NILADIC = ["CURRENT_TIMESTAMP", "CURRENT_USER", "SESSION_USER", "SYSTEM_USER", "USER", "CURRENT_DATE"];
@@ -24,6 +23,7 @@ module.exports = {
       $.primitive_expression,
       $.full_column_name,
       $.function_call,
+      $.method_call,
       $.cast_expression,
       $.convert_expression,
       $.iif_expression,
@@ -49,14 +49,15 @@ module.exports = {
   binary_expression: ($) =>
     choice(
       prec.left(2, seq($.expression, choice("*", "/", "%"), $.expression)),
-      prec.left(1, seq($.expression, choice("+", "-", "&", "|", "^"), $.expression)),
+      prec.left(1, seq($.expression, choice("+", "-", "&", "|", "^", "||", "<<", ">>"), $.expression)),
     ),
 
   unary_expression: ($) => prec(3, seq(choice("-", "+", "~"), $.expression)),
 
   bracketed_expression: ($) => parens($.expression),
 
-  subquery: ($) => parens($.query_expression, optional($.order_by_clause), optional($.for_clause)),
+  subquery: ($) =>
+    parens($.query_expression, optional(seq($.order_by_clause, optional($.offset_clause))), optional($.for_clause)),
 
   collation_: ($) => seq(kw("COLLATE"), field("collation_name", $.id_)),
 
@@ -80,12 +81,77 @@ module.exports = {
         field("name", $._function_name),
         parens(
           optional(
-            choice(alias("*", $.asterisk), seq(optional(choice(kw("ALL"), kw("DISTINCT"))), commaSep1($.expression))),
+            choice(
+              alias("*", $.asterisk),
+              seq(
+                optional(choice(kw("ALL"), kw("DISTINCT"))),
+                commaSep1(choice($.expression, $.json_pair)),
+                // `JSON_OBJECT`, `JSON_ARRAY` and their aggregates. ~keep
+                optional($._aggregate_tail),
+              ),
+              $.null_clause,
+              // `TRIM([LEADING | TRAILING | BOTH] [characters] FROM string)`. ~keep
+              seq(
+                optional(choice(kw("LEADING"), kw("TRAILING"), kw("BOTH"))),
+                optional(field("characters", $.expression)),
+                kw("FROM"),
+                $.expression,
+              ),
+            ),
           ),
         ),
-        optional(seq(kw("WITHIN"), kw("GROUP"), parens($.order_by_clause))),
-        optional(seq(choice(kw("IGNORE"), kw("RESPECT")), kw("NULLS"))),
-        optional($.over_clause),
+        optional($._call_suffix),
+      ),
+    ),
+
+  // What may follow the arguments of a call. One hidden rule: a chain of optional parts in `function_call` itself
+  // multiplies the parser states by their combinations. ~keep
+  _call_suffix: ($) =>
+    prec.right(
+      choice(
+        seq(
+          kw("WITHIN"),
+          kw("GROUP"),
+          parens(choice($.order_by_clause, seq(kw("GRAPH"), kw("PATH")))),
+          optional($._nulls_treatment),
+          optional($.over_clause),
+        ),
+        seq($._nulls_treatment, optional($.over_clause)),
+        $.over_clause,
+      ),
+    ),
+
+  _nulls_treatment: (_) => seq(choice(kw("IGNORE"), kw("RESPECT")), kw("NULLS")),
+
+  // The order and null handling of `JSON_ARRAYAGG` and the like. ~keep
+  _aggregate_tail: ($) => choice(seq($.order_by_clause, optional($.null_clause)), $.null_clause),
+
+  // The `key:value` argument of `JSON_OBJECT` and `JSON_OBJECTAGG`. ~keep
+  json_pair: ($) => seq(field("key", $.expression), ":", field("value", $.expression)),
+
+  null_clause: ($) => seq(choice($.null_, kw("ABSENT")), kw("ON"), $.null_),
+
+  // A method or property of a value that is not a column: `@x.value(...)`, `(...).nodes(...)`. A method of a column
+  // reads as a function name with a schema. ~keep
+  method_call: ($) =>
+    prec.right(
+      5,
+      seq(
+        field(
+          "object",
+          choice(
+            $.LOCAL_ID_,
+            $.function_call,
+            $.method_call,
+            $.cast_expression,
+            $.convert_expression,
+            $.subquery,
+            $.bracketed_expression,
+          ),
+        ),
+        ".",
+        field("name", $.id_),
+        optional(parens(optional(commaSep1($.expression)))),
       ),
     ),
 

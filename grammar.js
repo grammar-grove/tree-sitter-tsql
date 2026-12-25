@@ -6,12 +6,29 @@ const dml = require("./grammar/dml.js");
 const expressions = require("./grammar/expressions.js");
 const query = require("./grammar/query.js");
 const statements = require("./grammar/statements.js");
+const server = require("./grammar/server.js");
 const tokens = require("./grammar/tokens.js");
 const RESERVED = require("./grammar/reserved.js");
 const { kw, commaSep1, parens } = require("./grammar/utils.js");
 
 // Keywords that are not reserved, so they also name things. ~keep
-const NAME_KEYWORDS = ["CAST", "GO", "IIF", "NEXT", "PARSE", "TRY_CAST", "TRY_PARSE"];
+const NAME_KEYWORDS = [
+  "CAST",
+  "CUBE",
+  "IIF",
+  "LEADING",
+  "TRAILING",
+  "BOTH",
+  "MATCH",
+  "NEXT",
+  "PARSE",
+  "PRECISION",
+  "PREDICT",
+  "REGEXP_LIKE",
+  "ROLLUP",
+  "TRY_CAST",
+  "TRY_PARSE",
+];
 
 module.exports = grammar({
   name: "tsql",
@@ -19,9 +36,21 @@ module.exports = grammar({
   extras: ($) => [/\s/, $.comment, $.sqlcmd_command],
 
   // Block comments nest, which a token pattern cannot express. A delimited name is scanned so that `--` or `/*`
-  // inside it does not start a comment. The sentinel is valid only during error recovery. `_never` is not scanned:
-  // it keeps the reserved words that no rule uses in the lexer, which only accepts reserved words it knows. ~keep
-  externals: ($) => [$.comment, $._bracket_name, $._quoted_name, $._error_sentinel, $._never],
+  // inside it does not start a comment. `GO` ends a batch only
+  // where nothing but blanks, comments or a `;` stands before it on its line. The `;` in front of such a `GO` and the
+  // name of a label are scanned because only the text after them tells them apart. The sentinel is valid only during
+  // error recovery. `_never` is not scanned: it keeps the reserved words that no rule uses in the lexer, which only
+  // accepts reserved words it knows. ~keep
+  externals: ($) => [
+    $.comment,
+    $._bracket_name,
+    $._quoted_name,
+    $._go,
+    $._semicolon_before_go,
+    $._label_name,
+    $._error_sentinel,
+    $._never,
+  ],
 
   word: ($) => $._identifier,
 
@@ -33,8 +62,6 @@ module.exports = grammar({
     ],
     none: (_) => [],
   },
-
-  precedences: ($) => [[$.go_statement, $.keyword]],
 
   conflicts: ($) => [
     [$.predicate, $._reserved_function_word],
@@ -52,6 +79,15 @@ module.exports = grammar({
     [$.object_name, $.full_column_name],
     [$.batch],
     [$.subquery, $.query_expression],
+    [$.transaction_statement],
+    [$.rollup, $.keyword],
+    [$.predict, $.keyword],
+    [$.predicate, $.keyword],
+    [$._reserved_function_word, $.openrowset_bulk],
+    // A word after an object definition is one of its options or begins the next statement. ~keep
+    [$.object_statement],
+    [$.database_statement],
+    [$.function_call, $.keyword],
   ],
 
   rules: {
@@ -65,7 +101,7 @@ module.exports = grammar({
     _batch_body: ($) =>
       choice(
         seq($.execute_body_batch, repeat($.sql_clauses)),
-        seq(repeat(";"), repeat1($.sql_clauses)),
+        seq(repeat($._semicolon), repeat1($.sql_clauses)),
         // A procedure, function or view is the only statement of its batch.
         $._module,
       ),
@@ -73,9 +109,12 @@ module.exports = grammar({
     _module: ($) => choice($.create_procedure, $.create_function, $.create_view, $.create_trigger),
 
     go_statement: ($) =>
-      seq(
-        kw("GO"),
-        optional(choice(field("count", $.integer), seq($._never, choice(...RESERVED.map((word) => kw(word)))))),
+      prec.right(
+        seq(
+          alias($._go, "GO"),
+          optional(choice(field("count", $.integer), seq($._never, choice(...RESERVED.map((word) => kw(word)))))),
+          repeat($._semicolon),
+        ),
       ),
 
     // The first statement of a batch may call a procedure without `EXEC`.
@@ -84,7 +123,7 @@ module.exports = grammar({
         seq(
           $.func_proc_name_server_database_schema,
           optional(seq($.execute_statement_arg, repeat(seq(",", $.execute_statement_arg)))),
-          optional(";"),
+          optional($._semicolon),
         ),
       ),
 
@@ -121,7 +160,15 @@ module.exports = grammar({
 
     execute_statement_arg_unnamed: ($) => field("value", $.execute_parameter),
 
-    execute_parameter: ($) => choice($.constant, seq($.LOCAL_ID_, optional($.OUTPUT)), $.id_, $.default, $.null_),
+    // `_name` leaves out the keywords, so a `GO` on the next line is not read as an argument. ~keep
+    execute_parameter: ($) =>
+      choice(
+        $.constant,
+        seq($.LOCAL_ID_, optional($.OUTPUT)),
+        alias($._name, $.id_),
+        $.default,
+        seq($.null_, optional($.OUTPUT)),
+      ),
 
     LOCAL_ID_: (_) => token(tokens.LOCAL_ID),
     OUTPUT: (_) => choice(kw("OUT"), kw("OUTPUT")),
@@ -162,9 +209,11 @@ module.exports = grammar({
             $.authorization_statement,
             $.database_statement,
           ),
-          repeat(";"),
+          repeat($._semicolon),
         ),
       ),
+
+    _semicolon: ($) => choice(";", alias($._semicolon_before_go, ";")),
 
     another_statement: ($) =>
       choice(
@@ -197,30 +246,37 @@ module.exports = grammar({
         $.bulk_insert,
         $.trigger_toggle,
         $.simple_statement,
+        $.object_statement,
+        $.begin_dialog,
+        $.send_statement,
+        $.end_conversation,
+        $.move_conversation,
+        $.receive_statement,
+        $.get_conversation_group,
       ),
 
+    // No precedence: a name on the next line can also be a label. ~keep
     transaction_statement: ($) =>
-      prec.right(
-        choice(
-          seq(
-            kw("BEGIN"),
-            optional(kw("DISTRIBUTED")),
-            choice(kw("TRAN"), kw("TRANSACTION")),
-            optional($._transaction_name),
-            optional(seq(kw("WITH"), kw("MARK"), optional($.string_lit))),
-          ),
-          seq(
-            choice(kw("COMMIT"), kw("ROLLBACK")),
-            optional(choice(kw("WORK"), seq(choice(kw("TRAN"), kw("TRANSACTION")), optional($._transaction_name)))),
-          ),
-          seq(kw("SAVE"), choice(kw("TRAN"), kw("TRANSACTION")), $._transaction_name),
+      choice(
+        seq(
+          kw("BEGIN"),
+          optional(kw("DISTRIBUTED")),
+          choice(kw("TRAN"), kw("TRANSACTION")),
+          optional($._transaction_name),
+          optional(seq(kw("WITH"), kw("MARK"), optional($.string_lit))),
         ),
+        seq(
+          choice(kw("COMMIT"), kw("ROLLBACK")),
+          optional(choice(kw("WORK"), seq(choice(kw("TRAN"), kw("TRANSACTION")), optional($._transaction_name)))),
+          optional(seq(kw("WITH"), $.parenthesized_expression)),
+        ),
+        seq(kw("SAVE"), choice(kw("TRAN"), kw("TRANSACTION")), $._transaction_name),
       ),
 
     // Optional, so no keyword: `GO` on the next line ends the batch.
     _transaction_name: ($) => field("name", choice(alias($._name, $.id_), $.LOCAL_ID_)),
 
-    execute_statement: ($) => prec.left(seq($.execute, $.execute_body, optional(";"))),
+    execute_statement: ($) => prec.left(seq($.execute, $.execute_body, optional($._semicolon))),
 
     execute: (_) => /EXEC(UTE)?/i,
 
@@ -244,7 +300,11 @@ module.exports = grammar({
         ),
       ),
 
-    execute_option: (_) => choice(kw("RECOMPILE"), seq(kw("RESULT"), kw("SETS"), choice(kw("NONE"), kw("UNDEFINED")))),
+    execute_option: ($) =>
+      choice(
+        kw("RECOMPILE"),
+        seq(kw("RESULT"), kw("SETS"), choice(kw("NONE"), kw("UNDEFINED"), $.parenthesized_expression)),
+      ),
 
     execute_var_string: ($) =>
       prec.left(seq(choice($.LOCAL_ID_, $.string_lit), repeat(seq($.PLUS, choice($.LOCAL_ID_, $.string_lit))))),
@@ -258,6 +318,7 @@ module.exports = grammar({
     ...query,
     ...expressions,
     ...statements,
+    ...server.rules,
 
     //
     // Names
@@ -281,7 +342,6 @@ module.exports = grammar({
         seq('"', alias($._quoted_name, $.delimited_name), '"'),
       ),
 
-    // `GO` is not reserved; it ends the batch only where a statement can start.
     id_: ($) => choice($._name, $.keyword),
 
     keyword: (_) => choice(...NAME_KEYWORDS.map((word) => kw(word))),

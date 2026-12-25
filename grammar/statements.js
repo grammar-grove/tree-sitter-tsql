@@ -1,4 +1,4 @@
-const { kw, commaSep1, parens } = require("./utils.js");
+const { kw, commaSep1, parens, phraseToken } = require("./utils.js");
 
 const any = (...words) => choice(...words.map((word) => kw(word)));
 const words = (...list) => seq(...list.map((word) => kw(word)));
@@ -158,7 +158,14 @@ module.exports = {
           commaSep1(
             field(
               "option",
-              choice($.id_, alias(kw("IDENTITY_INSERT"), $.id_), alias(kw("ROWCOUNT"), $.id_), $.statistics_option),
+              choice(
+                $.id_,
+                alias(kw("IDENTITY_INSERT"), $.id_),
+                alias(kw("ROWCOUNT"), $.id_),
+                alias(kw("TEXTSIZE"), $.id_),
+                alias(kw("OFFSETS"), $.id_),
+                $.statistics_option,
+              ),
             ),
           ),
           optional(field("table", $.object_name)),
@@ -312,6 +319,7 @@ module.exports = {
               "SCHEMA",
               "BACKUP",
               "SHUTDOWN",
+              "BULK",
             ),
           ),
         ),
@@ -332,12 +340,21 @@ module.exports = {
         choice(
           seq(kw("FROM"), $.type_name, optional(seq(optional(kw("NOT")), $.null_))),
           seq($.as, $.table_type, optional($._with_options)),
+          $.external_name,
         ),
       ),
     ),
 
   create_synonym: ($) =>
-    seq(words("CREATE", "SYNONYM"), field("name", $.object_name), kw("FOR"), field("target", $.object_name)),
+    seq(
+      words("CREATE", "SYNONYM"),
+      field("name", $.object_name),
+      kw("FOR"),
+      field("target", choice($.object_name, alias($._server_object_name, $.object_name))),
+    ),
+
+  _server_object_name: ($) =>
+    seq(field("server", $.id_), ".", field("database", $.id_), ".", field("schema", $.id_), ".", field("name", $.id_)),
 
   create_sequence: ($) =>
     prec.right(
@@ -386,7 +403,17 @@ module.exports = {
       seq(
         any("CREATE", "ALTER", "OPEN", "CLOSE"),
         words("MASTER", "KEY"),
-        optional(seq(any("ENCRYPTION", "DECRYPTION"), words("BY", "PASSWORD"), "=", $.string_lit)),
+        optional(
+          choice(
+            seq(any("ENCRYPTION", "DECRYPTION"), words("BY", "PASSWORD"), "=", $.string_lit),
+            seq(optional(kw("FORCE")), words("REGENERATE", "WITH", "ENCRYPTION", "BY", "PASSWORD"), "=", $.string_lit),
+            seq(
+              any("ADD", "DROP"),
+              words("ENCRYPTION", "BY"),
+              choice(seq(kw("PASSWORD"), "=", $.string_lit), words("SERVICE", "MASTER", "KEY")),
+            ),
+          ),
+        ),
       ),
     ),
 
@@ -411,7 +438,19 @@ module.exports = {
 
   principal_option: ($) =>
     choice(
-      seq(kw("ENCRYPTION"), kw("BY"), $.id_, optional(choice(seq("=", $.string_lit), $.id_))),
+      seq(
+        optional(any("ADD", "DROP")),
+        kw("ENCRYPTION"),
+        kw("BY"),
+        $.id_,
+        optional(choice(seq("=", $.string_lit), $.id_)),
+      ),
+      seq(optional(kw("FROM")), optional(kw("EXECUTABLE")), words("FILE"), "=", $.string_lit),
+      seq(kw("WITH"), choice(words("PRIVATE", "KEY"), kw("PRIVATE_KEY")), $.parenthesized_expression),
+      words("REMOVE", "PRIVATE", "KEY"),
+      seq(words("FOR", "CRYPTOGRAPHIC", "PROVIDER"), $.id_),
+      seq(words("FROM", "PROVIDER"), $.id_),
+      seq(any("ADD", "DROP"), kw("CREDENTIAL"), $.id_),
       seq(any("FOR", "FROM"), any("LOGIN", "CERTIFICATE"), $.id_),
       words("FROM", "WINDOWS"),
       words("WITHOUT", "LOGIN"),
@@ -420,15 +459,21 @@ module.exports = {
       seq(
         kw("WITH"),
         commaSep1(
-          seq(
-            field("name", choice($.id_, alias(kw("IDENTITY"), $.id_))),
-            "=",
-            choice($.expression, alias(any("ON", "OFF"), $.id_)),
+          choice(
+            seq(
+              field("name", choice($.id_, alias(kw("IDENTITY"), $.id_))),
+              "=",
+              choice($.expression, alias(any("ON", "OFF"), $.id_)),
+              repeat($._password_flag),
+            ),
+            $._password_flag,
           ),
         ),
       ),
       any("ENABLE", "DISABLE"),
     ),
+
+  _password_flag: (_) => any("HASHED", "MUST_CHANGE", "UNLOCK"),
 
   // No precedence on `CREATE DATABASE` and `MODIFY`: see the conflict of `database_statement`. ~keep
   database_statement: ($) =>
@@ -477,6 +522,8 @@ module.exports = {
       seq(
         choice(
           seq(kw("MOVE"), choice($.string_lit, $.LOCAL_ID_, $.id_), kw("TO"), choice($.string_lit, $.LOCAL_ID_, $.id_)),
+          seq(kw("SAMPLE"), choice($.integer, $.template_parameter), any("PERCENT", "ROWS")),
+          seq(kw("HADR"), choice(seq(words("AVAILABILITY", "GROUP"), "=", $.id_), any("SUSPEND", "RESUME", "OFF"))),
           seq(
             field("name", choice($.id_, alias(kw("FILE"), $.id_))),
             optional(
@@ -523,7 +570,12 @@ module.exports = {
             commaSep1(
               seq(
                 choice($.id_, alias(kw("ROWCOUNT"), $.id_)),
-                optional(choice(seq("=", $.expression), seq($.integer, optional(any("PERCENT", "ROWS"))))),
+                optional(
+                  choice(
+                    seq("=", choice($.expression, alias(any("ON", "OFF"), $.id_))),
+                    seq(choice($.integer, $.template_parameter), optional(any("PERCENT", "ROWS"))),
+                  ),
+                ),
               ),
             ),
           ),
@@ -536,14 +588,43 @@ module.exports = {
       seq(
         any("BACKUP", "RESTORE"),
         choice(
-          seq(any("DATABASE", "LOG"), field("database", choice($.id_, $.LOCAL_ID_))),
-          any("FILELISTONLY", "HEADERONLY", "VERIFYONLY", "LABELONLY"),
+          seq(
+            choice(
+              seq(
+                choice(
+                  seq(any("DATABASE", "LOG"), field("database", choice($.id_, $.LOCAL_ID_))),
+                  any("FILELISTONLY", "HEADERONLY", "VERIFYONLY", "LABELONLY"),
+                ),
+                optional(commaSep1($._backup_file)),
+              ),
+            ),
+            optional(seq(any("TO", "FROM"), commaSep1($.backup_device))),
+            repeat(seq(words("MIRROR", "TO"), commaSep1($.backup_device))),
+            optional(seq(kw("WITH"), commaSep1($.database_option))),
+          ),
+          // Certificates and master keys are written to and read from a file. ~keep
+          seq(
+            choice(
+              seq(kw("CERTIFICATE"), field("certificate", $.id_)),
+              seq(optional(kw("SERVICE")), words("MASTER", "KEY")),
+            ),
+            any("TO", "FROM"),
+            words("FILE"),
+            "=",
+            $.string_lit,
+            repeat(
+              choice(
+                seq(kw("WITH"), words("PRIVATE", "KEY"), $.parenthesized_expression),
+                seq(any("ENCRYPTION", "DECRYPTION"), words("BY", "PASSWORD"), "=", $.string_lit),
+                kw("FORCE"),
+              ),
+            ),
+          ),
         ),
-        optional(seq(any("TO", "FROM"), commaSep1($.backup_device))),
-        repeat(seq(words("MIRROR", "TO"), commaSep1($.backup_device))),
-        optional(seq(kw("WITH"), commaSep1($.database_option))),
       ),
     ),
+
+  _backup_file: ($) => seq(any("FILE", "FILEGROUP"), "=", choice($.string_lit, $.LOCAL_ID_, $.id_)),
 
   backup_device: ($) =>
     choice($.id_, $.LOCAL_ID_, seq(any("DISK", "URL", "TAPE"), "=", choice($.string_lit, $.LOCAL_ID_, $.id_))),
@@ -571,6 +652,34 @@ module.exports = {
       kw("TO"),
       parens(commaSep1($.id_)),
     ),
+
+  alter_partition: ($) =>
+    choice(
+      seq(
+        words("ALTER", "PARTITION", "FUNCTION"),
+        field("name", $.id_),
+        parens(),
+        any("SPLIT", "MERGE"),
+        kw("RANGE"),
+        parens($.expression),
+      ),
+      prec.right(
+        seq(words("ALTER", "PARTITION", "SCHEME"), field("name", $.id_), words("NEXT", "USED"), optional($.id_)),
+      ),
+    ),
+
+  schema_transfer: ($) =>
+    seq(
+      words("ALTER", "SCHEMA"),
+      field("schema", $.id_),
+      kw("TRANSFER"),
+      optional(seq(field("class", $._securable_class), "::")),
+      field("securable", $.object_name),
+    ),
+
+  create_default: ($) => seq(words("CREATE", "DEFAULT"), field("name", $.object_name), $.as, $.expression),
+
+  create_rule: ($) => seq(words("CREATE", "RULE"), field("name", $.object_name), $.as, $.search_condition),
 
   security_policy: ($) =>
     prec.right(
@@ -640,7 +749,7 @@ module.exports = {
       optional(seq(field("class", $._securable_class), "::")),
       field("securable", $.object_name),
       kw("TO"),
-      field("principal", $.id_),
+      choice(field("principal", $.id_), words("SCHEMA", "OWNER")),
     ),
 
   _securable_class: ($) =>
@@ -650,6 +759,16 @@ module.exports = {
       words("DATABASE", "SCOPED", "CREDENTIAL"),
       words("SYMMETRIC", "KEY"),
       words("EXTERNAL", "MODEL"),
+      phraseToken("APPLICATION ROLE"),
+      phraseToken("SERVER ROLE"),
+      phraseToken("ASYMMETRIC KEY"),
+      phraseToken("AVAILABILITY GROUP"),
+      phraseToken("FULLTEXT CATALOG"),
+      phraseToken("FULLTEXT STOPLIST"),
+      phraseToken("MESSAGE TYPE"),
+      phraseToken("SEARCH PROPERTY LIST"),
+      phraseToken("REMOTE SERVICE BINDING"),
+      phraseToken("XML SCHEMA COLLECTION"),
     ),
 
   system_time: ($) =>
@@ -694,9 +813,10 @@ module.exports = {
   simple_statement: ($) =>
     prec.right(
       choice(
-        kw("CHECKPOINT"),
+        prec.right(seq(kw("CHECKPOINT"), optional($.integer))),
         seq(kw("RECONFIGURE"), optional(words("WITH", "OVERRIDE"))),
-        seq(kw("KILL"), $.expression),
+        seq(kw("KILL"), $.expression, optional(words("WITH", "STATUSONLY"))),
+        seq(kw("KILL"), phraseToken("QUERY NOTIFICATION SUBSCRIPTION"), choice(kw("ALL"), $.expression)),
         seq(kw("REVERT"), optional(seq(words("WITH", "COOKIE"), "=", $.LOCAL_ID_))),
         seq(kw("SETUSER"), optional($.string_lit)),
         seq(kw("SHUTDOWN"), optional(words("WITH", "NOWAIT"))),

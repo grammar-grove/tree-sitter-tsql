@@ -35,7 +35,12 @@ module.exports = {
       ),
     ),
 
-  _target: ($) => choice($.full_table_name, $.LOCAL_ID_),
+  _target: ($) => choice($.full_table_name, $.LOCAL_ID_, alias($._rowset_call, $.function_call)),
+
+  // A linked server rowset that is written to. ~keep
+  _rowset_call: ($) => seq(field("name", alias($._rowset_word, $.object_name)), parens(commaSep1($.expression))),
+
+  _rowset_word: ($) => field("name", alias(choice(kw("OPENQUERY"), kw("OPENROWSET")), $.id_)),
 
   _insert_columns: ($) => parens(commaSep1($.full_column_name)),
 
@@ -138,17 +143,22 @@ module.exports = {
       seq(kw("MATCH"), alias($.parenthesized_expression, $.match_pattern)),
       seq(kw("REGEXP_LIKE"), parens(commaSep1($.expression))),
       // Full-text predicates and `UPDATE(column)` in a trigger are true or false by themselves.
-      seq(choice(kw("CONTAINS"), kw("FREETEXT"), kw("UPDATE")), parens(commaSep1(choice($.expression, "*")))),
+      seq(
+        choice(kw("CONTAINS"), kw("FREETEXT"), kw("UPDATE")),
+        parens(commaSep1(choice($.expression, "*", $.language_term))),
+      ),
       // A full-text search over several columns. ~keep
       seq(
         choice(kw("CONTAINS"), kw("FREETEXT")),
-        parens(alias($._search_columns, $.column_list), ",", commaSep1($.expression)),
+        parens(alias($._search_columns, $.column_list), ",", commaSep1(choice($.expression, $.language_term))),
       ),
     ),
 
   _search_columns: ($) => parens($.full_column_name, repeat1(seq(",", $.full_column_name))),
 
-  comparison_operator: (_) => choice("=", "<>", "!=", "<", ">", "<=", ">=", "!<", "!>"),
+  // The two characters of an operator may stand apart, as in `> =`. ~keep
+  comparison_operator: (_) =>
+    choice("=", "<>", "!=", "<", ">", "<=", ">=", "!<", "!>", token(/<[ \t]+[>=]|>[ \t]+=|![ \t]+[=<>]/)),
 
   drop_statement: ($) =>
     prec.right(
@@ -173,6 +183,8 @@ module.exports = {
               kw("ROLE"),
               kw("CERTIFICATE"),
               kw("CREDENTIAL"),
+              words("DATABASE", "SCOPED", "CREDENTIAL"),
+              words("SERVER", "ROLE"),
               kw("STATISTICS"),
               seq(kw("SECURITY"), kw("POLICY")),
               seq(kw("PARTITION"), choice(kw("FUNCTION"), kw("SCHEME"))),
@@ -184,6 +196,8 @@ module.exports = {
             optional($._if_exists),
             commaSep1($.object_name),
             optional(seq(kw("ON"), choice(kw("SERVER"), kw("DATABASE"), words("ALL", "SERVER")))),
+            // The owner of an external library.
+            optional(seq(kw("AUTHORIZATION"), field("owner", $.id_))),
           ),
           seq(kw("INDEX"), optional($._if_exists), commaSep1($.drop_index)),
           seq(words("FULLTEXT", "INDEX", "ON"), $.object_name),

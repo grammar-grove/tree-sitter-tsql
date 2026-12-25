@@ -85,7 +85,7 @@ module.exports = {
               alias("*", $.asterisk),
               seq(
                 optional(choice(kw("ALL"), kw("DISTINCT"))),
-                commaSep1(choice($.expression, $.json_pair)),
+                commaSep1(choice($.expression, $.json_pair, $.language_term)),
                 // `JSON_OBJECT`, `JSON_ARRAY` and their aggregates. ~keep
                 optional($._aggregate_tail),
               ),
@@ -122,6 +122,9 @@ module.exports = {
     ),
 
   _nulls_treatment: (_) => seq(choice(kw("IGNORE"), kw("RESPECT")), kw("NULLS")),
+
+  // The `LANGUAGE` of `CONTAINS` and `FREETEXT`. One token, so that `language` alone stays a name. ~keep
+  language_term: (_) => token(prec(1, /[Ll][Aa][Nn][Gg][Uu][Aa][Gg][Ee][ \t]+([0-9]+|N?'[^'\r\n]*'|@[A-Za-z0-9_]+)/)),
 
   // The order and null handling of `JSON_ARRAYAGG` and the like. ~keep
   _aggregate_tail: ($) => choice(seq($.order_by_clause, optional($.null_clause)), $.null_clause),

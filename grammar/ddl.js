@@ -14,7 +14,7 @@ module.exports = {
         field("name", $.object_name),
         choice(
           seq($.table_element_list, optional(seq(kw("AS"), choice(kw("NODE"), kw("EDGE"))))),
-          seq(kw("AS"), choice(kw("NODE"), kw("EDGE"))),
+          seq(kw("AS"), choice(kw("NODE"), kw("EDGE"), kw("FILETABLE"))),
           // `CREATE TABLE AS SELECT` of Azure Synapse. ~keep
           seq(kw("WITH"), $.parenthesized_expression, kw("AS"), $.select_statement_standalone),
         ),
@@ -66,6 +66,8 @@ module.exports = {
     prec.right(
       choice(
         $.null_,
+        // A template that stands for a column option, such as `<nullability,, NULL>`.
+        $.template_parameter,
         seq(kw("NOT"), choice($.null_, seq(kw("FOR"), kw("REPLICATION")))),
         seq(kw("COLLATE"), $.id_),
         seq(kw("IDENTITY"), optional($.parenthesized_expression)),

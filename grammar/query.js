@@ -146,6 +146,7 @@ module.exports = {
           $.derived_values,
           $.openjson,
           $.openrowset_bulk,
+          $.change_table,
           $.predict,
           $.full_text_table,
           seq("(", alias($._joined_source, $.table_source), ")"),
@@ -162,7 +163,12 @@ module.exports = {
 
   // A join in parentheses, which joins before what stands around it. ~keep
   _joined_source: ($) =>
-    prec.right(seq($.table_source_item, repeat1(choice($.join_clause, $.pivot_clause, $.unpivot_clause)))),
+    prec.right(
+      choice(
+        seq($.table_source_item, repeat1(choice($.join_clause, $.pivot_clause, $.unpivot_clause))),
+        seq("(", alias($._joined_source, $.table_source), ")"),
+      ),
+    ),
 
   derived_values: ($) => parens($.values_clause),
 
@@ -178,6 +184,27 @@ module.exports = {
         repeat(seq(",", optional(kw("LANGUAGE")), $.expression)),
       ),
     ),
+
+  // One token up to the keyword, so that `changetable` alone stays a name. ~keep
+  change_table: ($) =>
+    choice(
+      seq(alias($._change_table_changes, "CHANGETABLE"), field("table", $.object_name), ",", $.expression, ")"),
+      // The key columns and the values they are compared with.
+      seq(
+        alias($._change_table_version, "CHANGETABLE"),
+        field("table", $.object_name),
+        ",",
+        $.column_list,
+        ",",
+        parens(commaSep1($.expression)),
+        ")",
+      ),
+    ),
+
+  _change_table_changes: (_) =>
+    token(prec(1, /[Cc][Hh][Aa][Nn][Gg][Ee][Tt][Aa][Bb][Ll][Ee]\s*\(\s*[Cc][Hh][Aa][Nn][Gg][Ee][Ss]\s/)),
+  _change_table_version: (_) =>
+    token(prec(1, /[Cc][Hh][Aa][Nn][Gg][Ee][Tt][Aa][Bb][Ll][Ee]\s*\(\s*[Vv][Ee][Rr][Ss][Ii][Oo][Nn]\s/)),
 
   openrowset_bulk: ($) =>
     seq(kw("OPENROWSET"), parens(kw("BULK"), field("file", $.expression), repeat(seq(",", $.bulk_option)))),
@@ -243,6 +270,7 @@ module.exports = {
     choice(
       $._lock_hint,
       seq(kw("INDEX"), choice(seq("=", $._index_value), parens(commaSep1($._index_value)))),
+      seq(kw("FORCESEEK"), parens($._index_value, parens(commaSep1($.id_)))),
       seq(field("name", $.id_), optional($.parenthesized_expression)),
       seq(field("name", $.id_), "=", $.expression),
     ),
@@ -254,7 +282,7 @@ module.exports = {
       seq(
         optional(
           choice(
-            seq(field("server", $.id_), ".", field("database", $.id_), ".", field("schema", $.id_), "."),
+            seq(field("server", $.id_), ".", optional(field("database", $.id_)), ".", field("schema", $.id_), "."),
             seq(field("database", $.id_), ".", optional(field("schema", $.id_)), "."),
             seq(field("schema", $.id_), "."),
           ),

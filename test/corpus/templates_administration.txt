@@ -1,0 +1,887 @@
+================================================================================
+SSMS template parameters as names and values
+================================================================================
+
+SELECT <column_name, sysname, c1> AS x, df_<suffix, sysname, a> FROM <schema_name, sysname, dbo>.<table_name, sysname, t>
+WHERE a = <value, decimal(10,2), 1.0> AND b < <@limit_value, int>;
+
+--------------------------------------------------------------------------------
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_
+                            (template_parameter))))
+                      (as_column_alias
+                        (as)
+                        (column_alias
+                          (id_)))))
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_
+                            (template_parameter)))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_
+                          (template_parameter))
+                        (id_
+                          (template_parameter))))))
+                (where_clause
+                  (search_condition
+                    (search_condition
+                      (predicate
+                        (expression
+                          (full_column_name
+                            (id_)))
+                        (comparison_operator)
+                        (expression
+                          (full_column_name
+                            (id_
+                              (template_parameter))))))
+                    (search_condition
+                      (predicate
+                        (expression
+                          (full_column_name
+                            (id_)))
+                        (comparison_operator)
+                        (expression
+                          (primitive_expression
+                            (LOCAL_ID_)))))))))))))))
+
+================================================================================
+SSMS template parameters as variables and column options
+================================================================================
+
+DECLARE <@name_variable, sysname, @v> nvarchar(10);
+GO
+CREATE PROCEDURE dbo.p <parameter1, sysname, @p1> <parameter1_type,,int> = <default_value,,0> AS SELECT 1;
+GO
+CREATE TABLE #<temp_name, sysname, t> (a <a_type,,int> <a_nullability,, NOT NULL>);
+
+--------------------------------------------------------------------------------
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (declare_statement
+          (variable_declaration
+            (LOCAL_ID_)
+            (type_name
+              (id_)
+              (type_arguments
+                (number)))))))
+    (go_statement))
+  (batch
+    (create_procedure
+      (object_name
+        (id_)
+        (id_))
+      (parameter
+        (LOCAL_ID_)
+        (type_name
+          (id_
+            (template_parameter)))
+        (expression
+          (full_column_name
+            (id_
+              (template_parameter)))))
+      (body
+        (sql_clauses
+          (dml_clause
+            (select_statement_standalone
+              (select_statement
+                (query_expression
+                  (query_specification
+                    (select)
+                    (select_list
+                      (select_list_elem
+                        (expression_elem
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_)))))))))))))))
+    (go_statement))
+  (batch
+    (sql_clauses
+      (create_table
+        (object_name
+          (id_
+            (template_parameter)))
+        (table_element_list
+          (column_definition
+            (id_)
+            (type_name
+              (id_
+                (template_parameter)))
+            (column_option
+              (template_parameter))))))))
+
+================================================================================
+Comparisons are not template parameters
+================================================================================
+
+SELECT IIF(a<b, c, d) FROM t WHERE x<y AND z>(1);
+
+--------------------------------------------------------------------------------
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (iif_expression
+                          (search_condition
+                            (predicate
+                              (expression
+                                (full_column_name
+                                  (id_)))
+                              (comparison_operator)
+                              (expression
+                                (full_column_name
+                                  (id_)))))
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (expression
+                            (full_column_name
+                              (id_))))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))
+                (where_clause
+                  (search_condition
+                    (search_condition
+                      (predicate
+                        (expression
+                          (full_column_name
+                            (id_)))
+                        (comparison_operator)
+                        (expression
+                          (full_column_name
+                            (id_)))))
+                    (search_condition
+                      (predicate
+                        (expression
+                          (full_column_name
+                            (id_)))
+                        (comparison_operator)
+                        (expression
+                          (bracketed_expression
+                            (expression
+                              (primitive_expression
+                                (primitive_constant
+                                  (decimal_))))))))))))))))))
+
+================================================================================
+Operators written apart
+================================================================================
+
+SELECT a FROM t WHERE a > = 1 AND b < > 2 AND c ! = 3 AND d < = 4;
+
+--------------------------------------------------------------------------------
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))
+                (where_clause
+                  (search_condition
+                    (search_condition
+                      (search_condition
+                        (search_condition
+                          (predicate
+                            (expression
+                              (full_column_name
+                                (id_)))
+                            (comparison_operator)
+                            (expression
+                              (primitive_expression
+                                (primitive_constant
+                                  (decimal_))))))
+                        (search_condition
+                          (predicate
+                            (expression
+                              (full_column_name
+                                (id_)))
+                            (comparison_operator)
+                            (expression
+                              (primitive_expression
+                                (primitive_constant
+                                  (decimal_)))))))
+                      (search_condition
+                        (predicate
+                          (expression
+                            (full_column_name
+                              (id_)))
+                          (comparison_operator)
+                          (expression
+                            (primitive_expression
+                              (primitive_constant
+                                (decimal_)))))))
+                    (search_condition
+                      (predicate
+                        (expression
+                          (full_column_name
+                            (id_)))
+                        (comparison_operator)
+                        (expression
+                          (primitive_expression
+                            (primitive_constant
+                              (decimal_))))))))))))))))
+
+================================================================================
+Binary constants as arguments
+================================================================================
+
+EXEC dbo.p @mask = 0x00000001, @other = 0xFF;
+
+--------------------------------------------------------------------------------
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (execute_statement
+          (execute)
+          (execute_body
+            (func_proc_name_server_database_schema
+              (func_proc_name_database_schema
+                (func_proc_name_schema
+                  (id_)
+                  (id_))))
+            (execute_statement_arg
+              (execute_statement_arg_named
+                (LOCAL_ID_)
+                (execute_parameter
+                  (constant
+                    (binary))))
+              (execute_statement_arg_named
+                (LOCAL_ID_)
+                (execute_parameter
+                  (constant
+                    (binary)))))))))))
+
+================================================================================
+Server roles and securables
+================================================================================
+
+DROP SERVER ROLE [r];
+ALTER AUTHORIZATION ON SERVER ROLE::r TO sa;
+GRANT CONTROL ON APPLICATION ROLE::r TO u;
+ALTER AUTHORIZATION ON OBJECT::s.t TO SCHEMA OWNER;
+GRANT INSERT ON Application.Logs TO u;
+ALTER SCHEMA a TRANSFER OBJECT::b.c;
+
+--------------------------------------------------------------------------------
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (drop_statement
+        (object_name
+          (id_
+            (delimited_name)))))
+    (sql_clauses
+      (authorization_statement
+        (object_name
+          (id_))
+        (id_)))
+    (sql_clauses
+      (another_statement
+        (permission_statement
+          (permission
+            (id_))
+          (object_name
+            (id_))
+          (id_))))
+    (sql_clauses
+      (authorization_statement
+        (id_)
+        (object_name
+          (id_)
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (permission_statement
+          (permission)
+          (object_name
+            (id_)
+            (id_))
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (schema_transfer
+          (id_)
+          (id_)
+          (object_name
+            (id_)
+            (id_)))))))
+
+================================================================================
+Certificates, keys and logins
+================================================================================
+
+CREATE CERTIFICATE c FROM FILE = 'a.cer' WITH PRIVATE KEY (FILE = 'a.key');
+ALTER CERTIFICATE c REMOVE PRIVATE KEY;
+CREATE LOGIN a WITH PASSWORD = 'x' MUST_CHANGE, CHECK_POLICY = ON;
+ALTER LOGIN a ADD CREDENTIAL c;
+ALTER MASTER KEY REGENERATE WITH ENCRYPTION BY PASSWORD = 'x';
+ALTER SYMMETRIC KEY k ADD ENCRYPTION BY PASSWORD = 'x';
+CREATE ASYMMETRIC KEY k FROM PROVIDER p WITH ALGORITHM = RSA_2048;
+
+--------------------------------------------------------------------------------
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (create_principal
+        (id_)
+        (principal_option
+          (string_lit))
+        (principal_option
+          (parenthesized_expression))))
+    (sql_clauses
+      (create_principal
+        (id_)
+        (principal_option)))
+    (sql_clauses
+      (create_principal
+        (id_)
+        (principal_option
+          (id_)
+          (expression
+            (primitive_expression
+              (primitive_constant
+                (string_lit))))
+          (id_))))
+    (sql_clauses
+      (create_principal
+        (id_)
+        (principal_option
+          (id_))))
+    (sql_clauses
+      (master_key
+        (string_lit)))
+    (sql_clauses
+      (create_principal
+        (id_)
+        (principal_option
+          (id_)
+          (string_lit))))
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (id_)
+          (id_)
+          (id_)
+          (id_))))))
+
+================================================================================
+Backup and restore of keys and files
+================================================================================
+
+BACKUP MASTER KEY TO FILE = 'm' ENCRYPTION BY PASSWORD = 'p';
+BACKUP SERVICE MASTER KEY TO FILE = 's' ENCRYPTION BY PASSWORD = 'p';
+BACKUP CERTIFICATE c TO FILE = 'c' WITH PRIVATE KEY (FILE = 'k', ENCRYPTION BY PASSWORD = 'p');
+RESTORE MASTER KEY FROM FILE = 'm' DECRYPTION BY PASSWORD = 'a' ENCRYPTION BY PASSWORD = 'b' FORCE;
+BACKUP DATABASE d FILEGROUP = 'a', FILEGROUP = 'b' TO DISK = 'd.bak';
+
+--------------------------------------------------------------------------------
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (backup_statement
+          (string_lit)
+          (string_lit))))
+    (sql_clauses
+      (another_statement
+        (backup_statement
+          (string_lit)
+          (string_lit))))
+    (sql_clauses
+      (another_statement
+        (backup_statement
+          (id_)
+          (string_lit)
+          (parenthesized_expression))))
+    (sql_clauses
+      (another_statement
+        (backup_statement
+          (string_lit)
+          (string_lit)
+          (string_lit))))
+    (sql_clauses
+      (another_statement
+        (backup_statement
+          (id_)
+          (string_lit)
+          (string_lit)
+          (backup_device
+            (string_lit)))))))
+
+================================================================================
+Partitions, defaults and rules
+================================================================================
+
+ALTER PARTITION FUNCTION f() SPLIT RANGE (100);
+ALTER PARTITION SCHEME s NEXT USED fg;
+CREATE DEFAULT dbo.d AS 'today';
+GO
+CREATE RULE dbo.r AS @value > 0;
+
+--------------------------------------------------------------------------------
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (alter_partition
+          (id_)
+          (expression
+            (primitive_expression
+              (primitive_constant
+                (decimal_)))))))
+    (sql_clauses
+      (another_statement
+        (alter_partition
+          (id_)
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (create_default
+          (object_name
+            (id_)
+            (id_))
+          (as)
+          (expression
+            (primitive_expression
+              (primitive_constant
+                (string_lit)))))))
+    (go_statement))
+  (batch
+    (sql_clauses
+      (another_statement
+        (create_rule
+          (object_name
+            (id_)
+            (id_))
+          (as)
+          (search_condition
+            (predicate
+              (expression
+                (primitive_expression
+                  (LOCAL_ID_)))
+              (comparison_operator)
+              (expression
+                (primitive_expression
+                  (primitive_constant
+                    (decimal_)))))))))))
+
+================================================================================
+Administration statements
+================================================================================
+
+SET TEXTSIZE 0;
+CHECKPOINT 10;
+KILL 53 WITH STATUSONLY;
+KILL QUERY NOTIFICATION SUBSCRIPTION ALL;
+ALTER DATABASE d SET HADR AVAILABILITY GROUP = g;
+ALTER SERVER CONFIGURATION SET PROCESS AFFINITY CPU = 0 TO 3;
+ALTER FULLTEXT CATALOG c REBUILD;
+ALTER RESOURCE GOVERNOR RESET STATISTICS;
+ALTER SERVER AUDIT SPECIFICATION s DROP (FAILED_LOGIN_GROUP);
+UPDATE STATISTICS t WITH SAMPLE 50 PERCENT, INCREMENTAL = ON;
+BEGIN CONVERSATION TIMER (@h) TIMEOUT = 60;
+DROP EXTERNAL LIBRARY l AUTHORIZATION u;
+
+--------------------------------------------------------------------------------
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (another_statement
+        (set_statement
+          (id_)
+          (expression
+            (primitive_expression
+              (primitive_constant
+                (decimal_)))))))
+    (sql_clauses
+      (another_statement
+        (simple_statement
+          (integer))))
+    (sql_clauses
+      (another_statement
+        (simple_statement
+          (expression
+            (primitive_expression
+              (primitive_constant
+                (decimal_)))))))
+    (sql_clauses
+      (another_statement
+        (simple_statement)))
+    (sql_clauses
+      (database_statement
+        (id_)
+        (database_option
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (id_)
+          (id_)
+          (number)
+          (number))))
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (object_statement
+          (object_kind)
+          (id_)
+          (parenthesized_expression))))
+    (sql_clauses
+      (another_statement
+        (update_statistics
+          (object_name
+            (id_))
+          (id_)
+          (integer)
+          (id_))))
+    (sql_clauses
+      (another_statement
+        (conversation_timer
+          (expression
+            (primitive_expression
+              (LOCAL_ID_)))
+          (expression
+            (primitive_expression
+              (primitive_constant
+                (decimal_)))))))
+    (sql_clauses
+      (drop_statement
+        (object_name
+          (id_))
+        (id_)))))
+
+================================================================================
+Types, synonyms and file tables
+================================================================================
+
+CREATE TYPE t EXTERNAL NAME a.[b.c];
+CREATE SYNONYM s FOR server1.db.dbo.t;
+CREATE TABLE f AS FILETABLE;
+
+--------------------------------------------------------------------------------
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (create_type
+        (object_name
+          (id_))
+        (external_name
+          (object_name
+            (id_)
+            (id_
+              (delimited_name))))))
+    (sql_clauses
+      (create_synonym
+        (object_name
+          (id_))
+        (object_name
+          (id_)
+          (id_)
+          (id_)
+          (id_))))
+    (sql_clauses
+      (create_table
+        (object_name
+          (id_))))))
+
+================================================================================
+Linked server targets and nested joins
+================================================================================
+
+DELETE OPENQUERY (srv, 'SELECT a FROM t') WHERE a = 1;
+INSERT OPENQUERY (srv, 'SELECT a FROM t') VALUES (1);
+SELECT * FROM ((a INNER JOIN b ON 1 = 1));
+SELECT * FROM srv..s.t WITH (FORCESEEK (i (a, b)));
+SELECT * FROM t WHERE CONTAINS(c, 'x', LANGUAGE 1033);
+
+--------------------------------------------------------------------------------
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (delete_statement
+          (function_call
+            (object_name)
+            (expression
+              (full_column_name
+                (id_)))
+            (expression
+              (primitive_expression
+                (primitive_constant
+                  (string_lit)))))
+          (where_clause
+            (search_condition
+              (predicate
+                (expression
+                  (full_column_name
+                    (id_)))
+                (comparison_operator)
+                (expression
+                  (primitive_expression
+                    (primitive_constant
+                      (decimal_))))))))))
+    (sql_clauses
+      (dml_clause
+        (insert_statement
+          (function_call
+            (object_name)
+            (expression
+              (full_column_name
+                (id_)))
+            (expression
+              (primitive_expression
+                (primitive_constant
+                  (string_lit)))))
+          (values_clause
+            (row_value
+              (expression
+                (primitive_expression
+                  (primitive_constant
+                    (decimal_)))))))))
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (asterisk)))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (table_source
+                        (table_source
+                          (table_source_item
+                            (full_table_name
+                              (id_)))
+                          (join_clause
+                            (table_source_item
+                              (full_table_name
+                                (id_)))
+                            (search_condition
+                              (predicate
+                                (expression
+                                  (primitive_expression
+                                    (primitive_constant
+                                      (decimal_))))
+                                (comparison_operator)
+                                (expression
+                                  (primitive_expression
+                                    (primitive_constant
+                                      (decimal_))))))))))))))))))
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (asterisk)))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)
+                        (id_)
+                        (id_))
+                      (table_hints
+                        (table_hint
+                          (id_)
+                          (id_)
+                          (id_))))))))))))
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (asterisk)))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))))
+                (where_clause
+                  (search_condition
+                    (predicate
+                      (expression
+                        (full_column_name
+                          (id_)))
+                      (expression
+                        (primitive_expression
+                          (primitive_constant
+                            (string_lit))))
+                      (language_term))))))))))))
+
+================================================================================
+Only empty statements
+================================================================================
+
+;;;
+
+--------------------------------------------------------------------------------
+
+(tsql_file
+  (batch))
+
+================================================================================
+Change tracking and pass-through parameters
+================================================================================
+
+SELECT c.id FROM CHANGETABLE(CHANGES dbo.t, @version) AS c;
+SELECT * FROM t CROSS APPLY CHANGETABLE(VERSION dbo.t, (id), (t.id)) AS c;
+EXEC ('SELECT ?, ?', 1, @x OUTPUT) AT srv;
+
+--------------------------------------------------------------------------------
+
+(tsql_file
+  (batch
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (expression_elem
+                      (expression
+                        (full_column_name
+                          (id_)
+                          (id_))))))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (change_table
+                        (object_name
+                          (id_)
+                          (id_))
+                        (expression
+                          (primitive_expression
+                            (LOCAL_ID_))))
+                      (table_alias
+                        (as)
+                        (id_)))))))))))
+    (sql_clauses
+      (dml_clause
+        (select_statement_standalone
+          (select_statement
+            (query_expression
+              (query_specification
+                (select)
+                (select_list
+                  (select_list_elem
+                    (asterisk)))
+                (table_sources
+                  (table_source
+                    (table_source_item
+                      (full_table_name
+                        (id_)))
+                    (join_clause
+                      (table_source_item
+                        (change_table
+                          (object_name
+                            (id_)
+                            (id_))
+                          (column_list
+                            (id_))
+                          (expression
+                            (full_column_name
+                              (id_)
+                              (id_))))
+                        (table_alias
+                          (as)
+                          (id_))))))))))))
+    (sql_clauses
+      (another_statement
+        (execute_statement
+          (execute)
+          (execute_body
+            (execute_var_string
+              (string_lit))
+            (constant
+              (decimal_))
+            (LOCAL_ID_)
+            (OUTPUT)
+            (id_)))))))

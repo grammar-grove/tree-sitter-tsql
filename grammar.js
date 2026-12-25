@@ -101,7 +101,9 @@ module.exports = grammar({
     _batch_body: ($) =>
       choice(
         seq($.execute_body_batch, repeat($.sql_clauses)),
-        seq(repeat($._semicolon), repeat1($.sql_clauses)),
+        repeat1($.sql_clauses),
+        // Empty statements may stand alone in a batch.
+        seq(repeat1($._semicolon), repeat($.sql_clauses)),
         // A procedure, function or view is the only statement of its batch.
         $._module,
       ),
@@ -170,7 +172,7 @@ module.exports = grammar({
         seq($.null_, optional($.OUTPUT)),
       ),
 
-    LOCAL_ID_: (_) => token(tokens.LOCAL_ID),
+    LOCAL_ID_: (_) => choice(token(tokens.LOCAL_ID), token(tokens.TEMPLATE_VARIABLE)),
     OUTPUT: (_) => choice(kw("OUT"), kw("OUTPUT")),
 
     default: (_) => /DEFAULT/i,
@@ -180,7 +182,7 @@ module.exports = grammar({
     asc_: (_) => /ASC/i,
     desc_: (_) => /DESC/i,
 
-    constant: ($) => choice($.string_lit, seq(optional("-"), choice($.decimal_, $.float_, $.real_))),
+    constant: ($) => choice($.string_lit, $.binary, seq(optional("-"), choice($.decimal_, $.float_, $.real_))),
 
     sql_clauses: ($) =>
       prec.right(
@@ -248,6 +250,11 @@ module.exports = grammar({
         $.simple_statement,
         $.object_statement,
         $.begin_dialog,
+        $.conversation_timer,
+        $.alter_partition,
+        $.schema_transfer,
+        $.create_default,
+        $.create_rule,
         $.send_statement,
         $.end_conversation,
         $.move_conversation,
@@ -293,12 +300,27 @@ module.exports = grammar({
         ),
         prec.right(
           seq(
-            parens(commaSep1($.execute_var_string)),
+            parens(
+              $.execute_var_string,
+              // The parameters of a pass-through command: `EXEC ('... ?', 1) AT server`.
+              repeat(seq(",", choice($.execute_var_string, $._pass_through_argument))),
+            ),
             optional(seq($.as, choice(kw("LOGIN"), kw("USER")), "=", $.string_lit)),
             optional(seq(kw("AT"), field("linkedServer", $.id_))),
           ),
         ),
       ),
+
+    // A string or a variable alone is an `execute_var_string`. ~keep
+    _pass_through_argument: ($) =>
+      choice(
+        seq(alias($._number_constant, $.constant), optional($.OUTPUT)),
+        seq($.LOCAL_ID_, $.OUTPUT),
+        $.null_,
+        $.default,
+      ),
+
+    _number_constant: ($) => choice($.binary, seq(optional("-"), choice($.decimal_, $.float_, $.real_))),
 
     execute_option: ($) =>
       choice(
@@ -331,6 +353,9 @@ module.exports = grammar({
     // `$(Name)`, which sqlcmd substitutes.
     sqlcmd_variable: (_) => /\$\([A-Za-z_][A-Za-z0-9_]*\)/,
 
+    // `<name, type, value>`, which SSMS replaces.
+    template_parameter: (_) => token(tokens.TEMPLATE_PARAMETER),
+
     _identifier: (_) => token(tokens.ID),
 
     // Aliased to `id_` where a keyword cannot be a name. ~keep
@@ -338,6 +363,7 @@ module.exports = grammar({
       choice(
         $._identifier,
         $.sqlcmd_variable,
+        $.template_parameter,
         seq("[", alias($._bracket_name, $.delimited_name), "]"),
         seq('"', alias($._quoted_name, $.delimited_name), '"'),
       ),

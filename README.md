@@ -40,15 +40,14 @@ kept the same way.
 
 ## Known limitations
 
-- sqlcmd substitutes `$(Name)` before the server reads the script, so a variable that stands for a clause or for part
-  of a statement gives a parse error: only the substituted text can be parsed.
+- sqlcmd substitutes `$(Name)` before the server reads the script, and SSMS does the same to a template parameter
+  (`<name, type, value>`). Both parse as a name or a value, and a template parameter also as a column option. One that
+  stands for a statement, a clause, a keyword or a quoted string gives a parse error: only the substituted text can be
+  parsed.
 - `WINDOW`, `THROW`, `ENABLE` and `DISABLE` need `AS` to be an alias: without it they begin a clause or a statement.
 - `OPENJSON` is not accepted as a column name.
 - The date part of `DATEADD`, `DATEDIFF` and the like parses as a column name: the call is an ordinary one.
-- `ALTER SERVER CONFIGURATION SET` parses only with `SET name =` or `SET (`.
-- `CHANGETABLE`, the parameters of `EXECUTE ('...', ...) AT server`, `CREATE DEFAULT`, `CREATE RULE` and the
-  `LANGUAGE` term of `CONTAINS` and `FREETEXT` give parse errors, in a module body too.
-- SSMS template parameters (`<name, type, value>`) are replaced by SSMS before the script runs and give parse errors.
+- A write to or read from `OPENDATASOURCE(...).database.schema.table` gives a parse error, in a module body too.
 
 ## Use
 

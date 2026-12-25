@@ -1,4 +1,4 @@
-const { kw, commaSep1, parens } = require("./utils.js");
+const { kw, commaSep1, parens, phraseToken } = require("./utils.js");
 
 const any = (...list) => choice(...list.map((word) => kw(word)));
 const words = (...list) => seq(...list.map((word) => kw(word)));
@@ -37,7 +37,6 @@ const OBJECT_KINDS = [
   "SEARCH PROPERTY LIST",
   "SERVER AUDIT",
   "SERVER AUDIT SPECIFICATION",
-  "SERVER CONFIGURATION",
   "SERVICE",
   "SERVICE MASTER KEY",
   "SIGNATURE",
@@ -73,6 +72,7 @@ const OPTION_WORDS = [
   "ON",
   "PRIMARY",
   "SCHEMA",
+  "STATISTICS",
   "TO",
   "USER",
   "WHERE",
@@ -89,6 +89,9 @@ const rules = {
         seq(kw("ALTER"), field("kind", alias($._fulltext_index, $.object_kind))),
         // `RECONFIGURE` is otherwise a statement of its own.
         seq(kw("ALTER"), field("kind", alias($._resource_governor, $.object_kind)), optional(kw("RECONFIGURE"))),
+        seq(kw("ALTER"), field("kind", alias($._fulltext_catalog, $.object_kind))),
+        // The options of a server configuration are not always `name =`. ~keep
+        seq(kw("ALTER"), field("kind", alias($._server_configuration, $.object_kind)), kw("SET")),
         // `ADD` is also an option word: `ADD SIGNATURE` is read as the statement. ~keep
         prec.dynamic(1, seq(kw("ADD"), optional(kw("COUNTER")), field("kind", alias(kw("SIGNATURE"), $.object_kind)))),
       ),
@@ -98,6 +101,10 @@ const rules = {
   object_kind: (_) => choice(...OBJECT_KINDS.map((kind) => phrase(kind))),
 
   _fulltext_index: (_) => words("FULLTEXT", "INDEX"),
+
+  _fulltext_catalog: (_) => words("FULLTEXT", "CATALOG"),
+
+  _server_configuration: (_) => words("SERVER", "CONFIGURATION"),
 
   _resource_governor: (_) => words("RESOURCE", "GOVERNOR"),
 
@@ -116,6 +123,9 @@ const rules = {
       "+",
       "-",
       ...OPTION_WORDS.map((word) => kw(word)),
+      // `DROP (...)` of an audit specification; no `DROP` statement is followed by a parenthesis.
+      seq(kw("DROP"), $.parenthesized_expression),
+      phraseToken("AVAILABILITY GROUP"),
       seq(kw("SET"), choice($.parenthesized_expression, seq(alias($._name, $.id_), "="))),
       // One token up to the dot of `package.name`: `DROP EVENT SESSION` begins a statement. ~keep
       seq(
@@ -149,12 +159,15 @@ const rules = {
       ),
     ),
 
+  conversation_timer: ($) =>
+    seq(words("BEGIN", "CONVERSATION", "TIMER"), parens($.expression), words("TIMEOUT"), "=", $.expression),
+
   send_statement: ($) =>
     prec.right(
       seq(
         words("SEND", "ON", "CONVERSATION"),
         choice($.LOCAL_ID_, parens(commaSep1($.LOCAL_ID_))),
-        optional(seq(words("MESSAGE", "TYPE"), field("message_type", $.id_))),
+        optional(seq(words("MESSAGE", "TYPE"), field("message_type", choice($.id_, $.LOCAL_ID_)))),
         optional(parens($.expression)),
       ),
     ),

@@ -1,5 +1,10 @@
 [
   {
+    "type": "LOCAL_ID_",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "OUTPUT",
     "named": true,
     "fields": {}
@@ -107,6 +112,36 @@
     }
   },
   {
+    "type": "alter_partition",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "id_",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "id_",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "alter_table",
     "named": true,
     "fields": {
@@ -157,6 +192,10 @@
       "required": true,
       "types": [
         {
+          "type": "alter_partition",
+          "named": true
+        },
+        {
           "type": "backup_statement",
           "named": true
         },
@@ -178,6 +217,18 @@
         },
         {
           "type": "continue_statement",
+          "named": true
+        },
+        {
+          "type": "conversation_timer",
+          "named": true
+        },
+        {
+          "type": "create_default",
+          "named": true
+        },
+        {
+          "type": "create_rule",
           "named": true
         },
         {
@@ -250,6 +301,10 @@
         },
         {
           "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "schema_transfer",
           "named": true
         },
         {
@@ -367,6 +422,18 @@
         "required": false,
         "types": [
           {
+            "type": "APPLICATION ROLE",
+            "named": false
+          },
+          {
+            "type": "ASYMMETRIC KEY",
+            "named": false
+          },
+          {
+            "type": "AVAILABILITY GROUP",
+            "named": false
+          },
+          {
             "type": "CREDENTIAL",
             "named": false
           },
@@ -379,11 +446,27 @@
             "named": false
           },
           {
+            "type": "FULLTEXT CATALOG",
+            "named": false
+          },
+          {
+            "type": "FULLTEXT STOPLIST",
+            "named": false
+          },
+          {
             "type": "KEY",
             "named": false
           },
           {
+            "type": "MESSAGE TYPE",
+            "named": false
+          },
+          {
             "type": "MODEL",
+            "named": false
+          },
+          {
+            "type": "REMOTE SERVICE BINDING",
             "named": false
           },
           {
@@ -395,7 +478,19 @@
             "named": false
           },
           {
+            "type": "SEARCH PROPERTY LIST",
+            "named": false
+          },
+          {
+            "type": "SERVER ROLE",
+            "named": false
+          },
+          {
             "type": "SYMMETRIC",
+            "named": false
+          },
+          {
+            "type": "XML SCHEMA COLLECTION",
             "named": false
           },
           {
@@ -406,7 +501,7 @@
       },
       "principal": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "id_",
@@ -453,6 +548,16 @@
     "type": "backup_statement",
     "named": true,
     "fields": {
+      "certificate": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "id_",
+            "named": true
+          }
+        ]
+      },
       "database": {
         "multiple": false,
         "required": false,
@@ -473,11 +578,27 @@
       "required": false,
       "types": [
         {
+          "type": "LOCAL_ID_",
+          "named": true
+        },
+        {
           "type": "backup_device",
           "named": true
         },
         {
           "type": "database_option",
+          "named": true
+        },
+        {
+          "type": "id_",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "string_lit",
           "named": true
         }
       ]
@@ -489,7 +610,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "create_function",
@@ -804,6 +925,36 @@
     }
   },
   {
+    "type": "change_table",
+    "named": true,
+    "fields": {
+      "table": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "column_list",
+          "named": true
+        },
+        {
+          "type": "expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "check_constraint_clause",
     "named": true,
     "fields": {},
@@ -995,6 +1146,10 @@
         {
           "type": "references_clause",
           "named": true
+        },
+        {
+          "type": "template_parameter",
+          "named": true
         }
       ]
     }
@@ -1059,6 +1214,10 @@
       "required": true,
       "types": [
         {
+          "type": "binary",
+          "named": true
+        },
+        {
           "type": "decimal_",
           "named": true
         },
@@ -1081,6 +1240,21 @@
     "type": "continue_statement",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "conversation_timer",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "convert_expression",
@@ -1111,6 +1285,36 @@
       "multiple": false,
       "required": true,
       "types": [
+        {
+          "type": "expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "create_default",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "as",
+          "named": true
+        },
         {
           "type": "expression",
           "named": true
@@ -1441,6 +1645,36 @@
     }
   },
   {
+    "type": "create_rule",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "as",
+          "named": true
+        },
+        {
+          "type": "search_condition",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "create_schema",
     "named": true,
     "fields": {
@@ -1700,6 +1934,10 @@
           "named": true
         },
         {
+          "type": "external_name",
+          "named": true
+        },
+        {
           "type": "null_",
           "named": true
         },
@@ -1879,11 +2117,19 @@
           "named": true
         },
         {
+          "type": "integer",
+          "named": true
+        },
+        {
           "type": "parenthesized_expression",
           "named": true
         },
         {
           "type": "string_lit",
+          "named": true
+        },
+        {
+          "type": "template_parameter",
           "named": true
         }
       ]
@@ -2020,6 +2266,10 @@
           },
           {
             "type": "full_table_name",
+            "named": true
+          },
+          {
+            "type": "function_call",
             "named": true
           }
         ]
@@ -2180,7 +2430,18 @@
   {
     "type": "drop_statement",
     "named": true,
-    "fields": {},
+    "fields": {
+      "owner": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "id_",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,
@@ -2268,7 +2529,23 @@
       "required": true,
       "types": [
         {
+          "type": "LOCAL_ID_",
+          "named": true
+        },
+        {
+          "type": "OUTPUT",
+          "named": true
+        },
+        {
           "type": "as",
+          "named": true
+        },
+        {
+          "type": "constant",
+          "named": true
+        },
+        {
+          "type": "default",
           "named": true
         },
         {
@@ -2285,6 +2562,10 @@
         },
         {
           "type": "func_proc_name_server_database_schema",
+          "named": true
+        },
+        {
+          "type": "null_",
           "named": true
         },
         {
@@ -3045,6 +3326,10 @@
           "named": true
         },
         {
+          "type": "language_term",
+          "named": true
+        },
+        {
           "type": "null_clause",
           "named": true
         },
@@ -3232,6 +3517,10 @@
         {
           "type": "sqlcmd_variable",
           "named": true
+        },
+        {
+          "type": "template_parameter",
+          "named": true
         }
       ]
     }
@@ -3390,6 +3679,10 @@
           {
             "type": "full_table_name",
             "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
           }
         ]
       }
@@ -3530,6 +3823,11 @@
     }
   },
   {
+    "type": "local_id",
+    "named": false,
+    "fields": {}
+  },
+  {
     "type": "master_key",
     "named": true,
     "fields": {},
@@ -3573,6 +3871,10 @@
           },
           {
             "type": "full_table_name",
+            "named": true
+          },
+          {
+            "type": "function_call",
             "named": true
           }
         ]
@@ -3916,12 +4218,30 @@
         "required": true,
         "types": [
           {
+            "type": "OPENQUERY",
+            "named": false
+          },
+          {
+            "type": "OPENROWSET",
+            "named": false
+          },
+          {
             "type": "id_",
             "named": true
           }
         ]
       },
       "schema": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "id_",
+            "named": true
+          }
+        ]
+      },
+      "server": {
         "multiple": false,
         "required": false,
         "types": [
@@ -4139,6 +4459,10 @@
           {
             "type": "full_table_name",
             "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
           }
         ]
       }
@@ -4315,6 +4639,18 @@
         "required": false,
         "types": [
           {
+            "type": "APPLICATION ROLE",
+            "named": false
+          },
+          {
+            "type": "ASYMMETRIC KEY",
+            "named": false
+          },
+          {
+            "type": "AVAILABILITY GROUP",
+            "named": false
+          },
+          {
             "type": "CREDENTIAL",
             "named": false
           },
@@ -4327,11 +4663,27 @@
             "named": false
           },
           {
+            "type": "FULLTEXT CATALOG",
+            "named": false
+          },
+          {
+            "type": "FULLTEXT STOPLIST",
+            "named": false
+          },
+          {
             "type": "KEY",
             "named": false
           },
           {
+            "type": "MESSAGE TYPE",
+            "named": false
+          },
+          {
             "type": "MODEL",
+            "named": false
+          },
+          {
+            "type": "REMOTE SERVICE BINDING",
             "named": false
           },
           {
@@ -4343,7 +4695,19 @@
             "named": false
           },
           {
+            "type": "SEARCH PROPERTY LIST",
+            "named": false
+          },
+          {
+            "type": "SERVER ROLE",
+            "named": false
+          },
+          {
             "type": "SYMMETRIC",
+            "named": false
+          },
+          {
+            "type": "XML SCHEMA COLLECTION",
             "named": false
           },
           {
@@ -4454,6 +4818,10 @@
         },
         {
           "type": "expression",
+          "named": true
+        },
+        {
+          "type": "language_term",
           "named": true
         },
         {
@@ -4611,6 +4979,10 @@
           "named": true
         },
         {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
           "type": "string_lit",
           "named": true
         }
@@ -4738,6 +5110,10 @@
           },
           {
             "type": "full_table_name",
+            "named": true
+          },
+          {
+            "type": "function_call",
             "named": true
           }
         ]
@@ -4955,6 +5331,114 @@
     }
   },
   {
+    "type": "schema_transfer",
+    "named": true,
+    "fields": {
+      "class": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "APPLICATION ROLE",
+            "named": false
+          },
+          {
+            "type": "ASYMMETRIC KEY",
+            "named": false
+          },
+          {
+            "type": "AVAILABILITY GROUP",
+            "named": false
+          },
+          {
+            "type": "CREDENTIAL",
+            "named": false
+          },
+          {
+            "type": "DATABASE",
+            "named": false
+          },
+          {
+            "type": "EXTERNAL",
+            "named": false
+          },
+          {
+            "type": "FULLTEXT CATALOG",
+            "named": false
+          },
+          {
+            "type": "FULLTEXT STOPLIST",
+            "named": false
+          },
+          {
+            "type": "KEY",
+            "named": false
+          },
+          {
+            "type": "MESSAGE TYPE",
+            "named": false
+          },
+          {
+            "type": "MODEL",
+            "named": false
+          },
+          {
+            "type": "REMOTE SERVICE BINDING",
+            "named": false
+          },
+          {
+            "type": "SCHEMA",
+            "named": false
+          },
+          {
+            "type": "SCOPED",
+            "named": false
+          },
+          {
+            "type": "SEARCH PROPERTY LIST",
+            "named": false
+          },
+          {
+            "type": "SERVER ROLE",
+            "named": false
+          },
+          {
+            "type": "SYMMETRIC",
+            "named": false
+          },
+          {
+            "type": "XML SCHEMA COLLECTION",
+            "named": false
+          },
+          {
+            "type": "id_",
+            "named": true
+          }
+        ]
+      },
+      "schema": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "id_",
+            "named": true
+          }
+        ]
+      },
+      "securable": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "search_condition",
     "named": true,
     "fields": {},
@@ -5165,6 +5649,10 @@
         "required": false,
         "types": [
           {
+            "type": "LOCAL_ID_",
+            "named": true
+          },
+          {
             "type": "id_",
             "named": true
           }
@@ -5350,6 +5838,10 @@
         },
         {
           "type": "expression",
+          "named": true
+        },
+        {
+          "type": "integer",
           "named": true
         },
         {
@@ -5804,6 +6296,10 @@
           "named": true
         },
         {
+          "type": "table_source",
+          "named": true
+        },
+        {
           "type": "table_source_item",
           "named": true
         },
@@ -5824,6 +6320,10 @@
       "types": [
         {
           "type": "LOCAL_ID_",
+          "named": true
+        },
+        {
+          "type": "change_table",
           "named": true
         },
         {
@@ -6245,6 +6745,10 @@
           {
             "type": "full_table_name",
             "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
           }
         ]
       }
@@ -6321,6 +6825,10 @@
         },
         {
           "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "template_parameter",
           "named": true
         }
       ]
@@ -6837,6 +7345,10 @@
     "named": false
   },
   {
+    "type": "APPLICATION ROLE",
+    "named": false
+  },
+  {
     "type": "APPLY",
     "named": false
   },
@@ -6850,6 +7362,10 @@
   },
   {
     "type": "ASYMMETRIC",
+    "named": false
+  },
+  {
+    "type": "ASYMMETRIC KEY",
     "named": false
   },
   {
@@ -6878,6 +7394,10 @@
   },
   {
     "type": "AVAILABILITY",
+    "named": false
+  },
+  {
+    "type": "AVAILABILITY GROUP",
     "named": false
   },
   {
@@ -6970,6 +7490,10 @@
   },
   {
     "type": "CERTIFICATE",
+    "named": false
+  },
+  {
+    "type": "CHANGETABLE",
     "named": false
   },
   {
@@ -7273,6 +7797,10 @@
     "named": false
   },
   {
+    "type": "EXECUTABLE",
+    "named": false
+  },
+  {
     "type": "EXECUTE",
     "named": false
   },
@@ -7321,6 +7849,10 @@
     "named": false
   },
   {
+    "type": "FILETABLE",
+    "named": false
+  },
+  {
     "type": "FILLFACTOR",
     "named": false
   },
@@ -7350,6 +7882,10 @@
   },
   {
     "type": "FOR SYSTEM_TIME",
+    "named": false
+  },
+  {
+    "type": "FORCE",
     "named": false
   },
   {
@@ -7390,6 +7926,14 @@
   },
   {
     "type": "FULLTEXT",
+    "named": false
+  },
+  {
+    "type": "FULLTEXT CATALOG",
+    "named": false
+  },
+  {
+    "type": "FULLTEXT STOPLIST",
     "named": false
   },
   {
@@ -7437,7 +7981,15 @@
     "named": false
   },
   {
+    "type": "HADR",
+    "named": false
+  },
+  {
     "type": "HASH",
+    "named": false
+  },
+  {
+    "type": "HASHED",
     "named": false
   },
   {
@@ -7621,10 +8173,6 @@
     "named": false
   },
   {
-    "type": "LOCAL_ID_",
-    "named": true
-  },
-  {
     "type": "LOG",
     "named": false
   },
@@ -7673,6 +8221,10 @@
     "named": false
   },
   {
+    "type": "MESSAGE TYPE",
+    "named": false
+  },
+  {
     "type": "MINUTES",
     "named": false
   },
@@ -7694,6 +8246,10 @@
   },
   {
     "type": "MOVE",
+    "named": false
+  },
+  {
+    "type": "MUST_CHANGE",
     "named": false
   },
   {
@@ -7849,6 +8405,10 @@
     "named": false
   },
   {
+    "type": "OWNER",
+    "named": false
+  },
+  {
     "type": "PAGLOCK",
     "named": false
   },
@@ -7933,6 +8493,14 @@
     "named": false
   },
   {
+    "type": "PRIVATE",
+    "named": false
+  },
+  {
+    "type": "PRIVATE_KEY",
+    "named": false
+  },
+  {
     "type": "PROC",
     "named": false
   },
@@ -7954,6 +8522,10 @@
   },
   {
     "type": "PUBLIC",
+    "named": false
+  },
+  {
+    "type": "QUERY NOTIFICATION SUBSCRIPTION",
     "named": false
   },
   {
@@ -8025,6 +8597,10 @@
     "named": false
   },
   {
+    "type": "REGENERATE",
+    "named": false
+  },
+  {
     "type": "REGEXP_LIKE",
     "named": false
   },
@@ -8034,6 +8610,10 @@
   },
   {
     "type": "REMOTE",
+    "named": false
+  },
+  {
+    "type": "REMOTE SERVICE BINDING",
     "named": false
   },
   {
@@ -8153,6 +8733,10 @@
     "named": false
   },
   {
+    "type": "SAMPLE",
+    "named": false
+  },
+  {
     "type": "SAVE",
     "named": false
   },
@@ -8178,6 +8762,10 @@
   },
   {
     "type": "SEARCH",
+    "named": false
+  },
+  {
+    "type": "SEARCH PROPERTY LIST",
     "named": false
   },
   {
@@ -8210,6 +8798,10 @@
   },
   {
     "type": "SERVER",
+    "named": false
+  },
+  {
+    "type": "SERVER ROLE",
     "named": false
   },
   {
@@ -8277,6 +8869,10 @@
     "named": false
   },
   {
+    "type": "SPLIT",
+    "named": false
+  },
+  {
     "type": "START",
     "named": false
   },
@@ -8289,11 +8885,19 @@
     "named": false
   },
   {
+    "type": "STATUSONLY",
+    "named": false
+  },
+  {
     "type": "STOPLIST",
     "named": false
   },
   {
     "type": "STREAM",
+    "named": false
+  },
+  {
+    "type": "SUSPEND",
     "named": false
   },
   {
@@ -8373,6 +8977,10 @@
     "named": false
   },
   {
+    "type": "TIMER",
+    "named": false
+  },
+  {
     "type": "TO",
     "named": false
   },
@@ -8390,6 +8998,10 @@
   },
   {
     "type": "TRANSACTION",
+    "named": false
+  },
+  {
+    "type": "TRANSFER",
     "named": false
   },
   {
@@ -8449,6 +9061,10 @@
     "named": false
   },
   {
+    "type": "UNLOCK",
+    "named": false
+  },
+  {
     "type": "UNPIVOT",
     "named": false
   },
@@ -8470,6 +9086,10 @@
   },
   {
     "type": "USE",
+    "named": false
+  },
+  {
+    "type": "USED",
     "named": false
   },
   {
@@ -8565,6 +9185,10 @@
     "named": false
   },
   {
+    "type": "XML SCHEMA COLLECTION",
+    "named": false
+  },
+  {
     "type": "XMLDATA",
     "named": false
   },
@@ -8626,8 +9250,8 @@
     "named": true
   },
   {
-    "type": "local_id",
-    "named": false
+    "type": "language_term",
+    "named": true
   },
   {
     "type": "parameter_",
@@ -8656,6 +9280,10 @@
   },
   {
     "type": "string_lit",
+    "named": true
+  },
+  {
+    "type": "template_parameter",
     "named": true
   },
   {

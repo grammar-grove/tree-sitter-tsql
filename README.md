@@ -42,10 +42,10 @@ kept the same way.
 
 - sqlcmd substitutes `$(Name)` before the server reads the script, and SSMS does the same to a template parameter
   (`<name, type, value>`). Both parse as a name or a value, and a template parameter also as a column option. One that
-  stands for a statement, a clause, a keyword or a quoted string gives a parse error: only the substituted text can be
-  parsed.
+  stands for a statement, a clause, a keyword or a quoted string gives a parse error or is read as a name (`$(stmt)`
+  alone on a line looks like a procedure call): only the substituted text can be parsed.
 - `WINDOW`, `THROW`, `ENABLE` and `DISABLE` need `AS` to be an alias: without it they begin a clause or a statement.
-- `OPENJSON` is not accepted as a column name.
+- `OPENJSON` right after `FROM` or `JOIN` is the rowset function, so a table of that name needs a schema or brackets.
 - The date part of `DATEADD`, `DATEDIFF` and the like parses as a column name: the call is an ordinary one.
 
 ## Use
